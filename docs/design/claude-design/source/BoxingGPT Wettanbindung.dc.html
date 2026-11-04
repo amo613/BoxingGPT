@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Martian+Mono:wght@100..800&amp;display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#161513;color:#F1EEE8;font-family:Archivo,sans-serif;font-variant-numeric:tabular-nums slashed-zero;-webkit-font-smoothing:antialiased}a{color:#F1EEE8;text-decoration-color:#332F2A}a:hover{color:#D9BA76}button{font:inherit;color:inherit}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;gap:80px;padding:80px;align-items:flex-start">
+
+<div data-screen-label="12.29 Partnerkonsole Desktop" style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#958F87">12.29 Partnerkonsole · Desktop</div>
+<div style="width:1440px;background:#0B0A09;display:flex;flex-direction:column">
+  <div style="height:56px;display:flex;align-items:center;gap:24px;padding:0 28px;border-bottom:1px solid #26231F;background:#0F0E0D">
+    <span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:24px">BOXINGGPT</span>
+    <span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;color:#958F87">PARTNER · NORDWETT GMBH</span>
+    <div style="display:flex;gap:24px;margin-left:16px;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#958F87"><span style="color:#F1EEE8;padding:19px 0 17px;box-shadow:inset 0 -2px 0 #C9A55A">Feed</span><span>Keys</span><span>Format</span></div>
+    <span style="flex:1"></span>
+    <div style="width:28px;height:28px;background:#1F1D1B;display:flex;align-items:center;justify-content:center;font-family:'Martian Mono',monospace;font-size:10px">NW</div>
+  </div>
+  <div style="padding:32px 28px 48px;display:flex;flex-direction:column;gap:32px">
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;align-items:end;border-bottom:1px solid #26231F;padding-bottom:28px">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="display:flex;gap:8px;align-items:center;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#958F87"><span style="width:6px;height:6px;background:#6FD98A"></span>CONNECTED · WEBSOCKET · SINCE 17:58</span>
+        <span style="font-family:'Martian Mono',monospace;font-size:120px;font-weight:600;line-height:.9;letter-spacing:-.04em">412</span>
+        <span style="font-family:'Martian Mono',monospace;font-size:12px;color:#958F87">MESSAGES PER MINUTE · 3 LIVE BOUTS</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">{{ rate }}<div style="display:flex;justify-content:space-between;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#958F87"><span>LAST 60 MIN</span><span>MARKER = SEQUENCE GAP</span></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px">
+      <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #26231F;padding-top:10px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#958F87">LAST SEQUENCE</span><span style="font-family:'Martian Mono',monospace;font-size:24px;font-weight:600">18 442</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #26231F;padding-top:10px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#958F87">GAPS · 24 H</span><span style="font-family:'Martian Mono',monospace;font-size:24px;font-weight:600">1</span><span style="font-family:'Martian Mono',monospace;font-size:11px;color:#958F87">18 207–18 209 · RESENT</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #26231F;padding-top:10px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#958F87">MEDIAN LATENCY</span><span style="font-family:'Martian Mono',monospace;font-size:24px;font-weight:600">2.6 S</span><span style="font-family:'Martian Mono',monospace;font-size:11px;color:#958F87">CAMERA TO MESSAGE</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #26231F;padding-top:10px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#958F87">MARKET LOCKS TODAY</span><span style="font-family:'Martian Mono',monospace;font-size:24px;font-weight:600">14</span><span style="font-family:'Martian Mono',monospace;font-size:11px;color:#958F87">11 ROUND BREAKS · 3 EVENTS</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:start">
+      <div style="display:flex;flex-direction:column">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px"><span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:24px">Access keys</span><button style="height:36px;padding:0 14px;border:1px solid #332F2A;background:transparent;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase">New key</button></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 130px 100px 110px 70px;gap:12px;height:32px;align-items:center;border-bottom:1px solid #26231F;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#958F87"><span>NAME</span><span>KEY</span><span>SCOPE</span><span>LAST USED</span><span></span></div>
+        <sc-for list="{{ keys }}" as="k" hint-placeholder-count="3">
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) 130px 100px 110px 70px;gap:12px;height:40px;align-items:center;border-bottom:1px solid #1A1816;font-size:14px;color:{{ k.tc }}">
+            <span>{{ k.n }}</span><span style="font-family:'Martian Mono',monospace;font-size:12px">{{ k.k }}</span><span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.06em;color:#958F87">{{ k.s }}</span><span style="font-family:'Martian Mono',monospace;font-size:12px;color:#958F87">{{ k.u }}</span><a href="#" style="font-family:Archivo;font-stretch:76%;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;text-align:right">{{ k.a }}</a>
+          </div>
+        </sc-for>
+        <span style="padding-top:10px;font-size:12px;color:#958F87">Keys are shown once when created. Revoked keys stop working within 10 seconds.</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:24px">Message format</span><a href="#" style="font-family:Archivo;font-stretch:76%;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase">Full reference</a></div>
+        <div style="background:#0F0E0D;border:1px solid #26231F;padding:16px;font-family:'Martian Mono',monospace;font-size:12px;line-height:1.7;white-space:pre;color:#F1EEE8">{{ json }}</div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <button style="height:40px;padding:0 20px;border:0;background:#C9A55A;color:#0B0A09;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)">Send test message</button>
+          <span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.06em;color:#958F87">LAST TEST 17:52 · RECEIVED IN 180 MS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div data-screen-label="12.29 Partnerkonsole Mobile" style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#958F87">12.29 · Handy</div>
+<div style="width:390px;background:#0B0A09;display:flex;flex-direction:column">
+  <div style="height:48px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid #26231F;background:#0F0E0D;gap:10px"><span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:20px">BOXINGGPT</span><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.1em;color:#958F87">PARTNER</span></div>
+  <div style="padding:20px 16px;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid #26231F">
+    <span style="display:flex;gap:8px;align-items:center;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#958F87"><span style="width:6px;height:6px;background:#6FD98A"></span>CONNECTED</span>
+    <span style="font-family:'Martian Mono',monospace;font-size:72px;font-weight:600;line-height:.9;letter-spacing:-.04em">412</span>
+    <span style="font-family:'Martian Mono',monospace;font-size:11px;color:#958F87">MESSAGES / MIN · 1 GAP IN 24 H</span>
+    <div style="padding-top:12px">{{ rateMob }}</div>
+  </div>
+  <div style="padding:16px;display:flex;flex-direction:column">
+    <span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:20px;padding-bottom:8px">Access keys</span>
+    <sc-for list="{{ keys }}" as="k" hint-placeholder-count="3">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #1A1816;color:{{ k.tc }}"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px">{{ k.n }}</span><span style="font-family:'Martian Mono',monospace;font-size:11px;color:#958F87">{{ k.k }} · {{ k.u }}</span></div><a href="#" style="font-family:Archivo;font-stretch:76%;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:12px 0">{{ k.a }}</a></div>
+    </sc-for>
+  </div>
+  <div style="padding:0 16px 24px"><button style="width:100%;height:48px;border:0;background:#C9A55A;color:#0B0A09;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)">Send test message</button></div>
+</div>
+</div>
+
+<div data-screen-label="12.30 Integrität Desktop" style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#958F87">12.30 Integritätsmonitor · Desktop</div>
+<div style="width:1440px;background:#0B0A09;display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-rows:52px auto">
+  <div style="grid-column:1 / 3;display:flex;align-items:center;gap:24px;padding:0 28px 0 16px;border-bottom:1px solid #26231F;background:#0F0E0D">
+    <span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:24px">BOXINGGPT</span><span style="flex:1"></span>
+    <div style="display:flex;align-items:center;width:300px;height:32px;border-bottom:1px solid #332F2A;color:#958F87;font-size:13px">Search fighters, bouts</div>
+    <div style="width:28px;height:28px;background:#1F1D1B;display:flex;align-items:center;justify-content:center;font-family:'Martian Mono',monospace;font-size:10px">JS</div>
+  </div>
+  <div style="border-right:1px solid #26231F;background:#0F0E0D;display:flex;flex-direction:column;align-items:center;padding-top:12px;gap:4px">
+    <sc-for list="{{ navAdmin }}" as="n" hint-placeholder-count="5"><div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:{{ n.color }};background:{{ n.bg }};box-shadow:{{ n.bar }}">{{ n.icon }}</div></sc-for>
+  </div>
+  <div style="padding:24px 28px 48px;display:flex;flex-direction:column;gap:24px;min-width:0">
+    <div style="display:flex;align-items:flex-end;gap:24px"><h1 style="margin:0;font-family:Archivo;font-stretch:62%;font-weight:900;font-size:72px;line-height:.8;text-transform:uppercase;letter-spacing:-.02em">Integrity</h1><span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;color:#958F87;padding-bottom:4px">5 OPEN · 2 HIGH · LAST 30 DAYS</span></div>
+    <div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start">
+      <div style="display:flex;flex-direction:column">
+        <div style="display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1.3fr) 80px 110px;gap:12px;height:32px;align-items:center;border-bottom:1px solid #26231F;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#958F87"><span>DATE</span><span>BOUT</span><span>REASON</span><span>SEVERITY</span><span>REVIEW</span></div>
+        <sc-for list="{{ flags }}" as="f" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1.3fr) 80px 110px;gap:12px;min-height:48px;padding:6px 0;align-items:center;border-bottom:1px solid #1A1816;font-size:14px;background:{{ f.bg }};box-shadow:{{ f.ring }}">
+            <span style="font-family:'Martian Mono',monospace;font-size:12px;padding-left:6px">{{ f.d }}</span><span>{{ f.b }}</span><span style="font-size:13px;color:#958F87;line-height:1.4">{{ f.r }}</span>
+            <span style="display:flex;gap:6px;align-items:center;font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.08em;font-weight:600;color:{{ f.sc }}"><span style="width:6px;height:6px;background:{{ f.sd }};border:{{ f.sb }}"></span>{{ f.s }}</span>
+            <span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.08em">{{ f.st }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="background:#26231F;padding:1px;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)">
+        <div style="background:#0B0A09;padding:20px;display:flex;flex-direction:column;gap:18px;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:Archivo;font-stretch:80%;font-weight:700;font-size:16px">Brandt vs Wehrle · 19.07.2026</span><span style="display:flex;gap:6px;align-items:center;font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.08em;font-weight:600;color:#E8A33A"><span style="width:6px;height:6px;background:#E8A33A"></span>HIGH</span></div>
+          <span style="font-size:14px;line-height:1.45">Partner odds moved 31 points towards Blue 4 minutes before the bell. Our pre fight model did not move. In round 2 Red threw 9 punches, his lowest in 34 analysed rounds.</span>
+          <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#958F87">MARKET VS MODEL · RED WIN %</span>{{ oddsChart }}</div>
+          <div style="display:flex;flex-direction:column">
+            <span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#958F87;padding-bottom:6px">EVIDENCE IN VIDEO</span>
+            <sc-for list="{{ evidence }}" as="e" hint-placeholder-count="3">
+              <a href="BoxingGPT Kampfanalyse.dc.html" style="display:grid;grid-template-columns:96px 64px minmax(0,1fr);gap:12px;padding:8px 0;align-items:center;border-top:1px solid #1A1816;text-decoration:none;color:#F1EEE8">
+                <div style="aspect-ratio:16 / 9;border:1px solid #26231F;background:repeating-linear-gradient(135deg,#141311 0 6px,#121110 6px 12px)"></div>
+                <span style="font-family:'Martian Mono',monospace;font-size:12px;font-weight:600">{{ e.t }}</span><span style="font-size:13px;color:#958F87">{{ e.n }}</span>
+              </a>
+            </sc-for>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;border-top:1px solid #26231F;padding-top:16px">
+            <button style="height:40px;padding:0 18px;border:0;background:#C9A55A;color:#0B0A09;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)">Report to federation</button>
+            <button style="height:40px;padding:0 16px;border:1px solid #332F2A;background:transparent;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase">Close, no issue</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div data-screen-label="12.30 Integrität Mobile" style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#958F87">12.30 · Handy</div>
+<div style="width:390px;background:#0B0A09;display:flex;flex-direction:column">
+  <div style="height:48px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid #26231F;background:#0F0E0D"><span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:20px">BOXINGGPT</span></div>
+  <div style="padding:20px 16px 12px;display:flex;flex-direction:column;gap:6px"><h1 style="margin:0;font-family:Archivo;font-stretch:62%;font-weight:900;font-size:48px;line-height:.8;text-transform:uppercase">Integrity</h1><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#958F87">5 OPEN · 2 HIGH</span></div>
+  <sc-for list="{{ flags }}" as="f" hint-placeholder-count="6">
+    <div style="padding:12px 16px;border-top:1px solid #1A1816;display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:15px;font-weight:600">{{ f.b }}</span><span style="display:flex;gap:6px;align-items:center;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.08em;font-weight:600;color:{{ f.sc }}"><span style="width:6px;height:6px;background:{{ f.sd }};border:{{ f.sb }}"></span>{{ f.s }}</span></div>
+      <span style="font-size:13px;color:#958F87;line-height:1.4">{{ f.r }}</span>
+      <span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.06em;color:#958F87">{{ f.d }} · {{ f.st }}</span>
+    </div>
+  </sc-for>
+</div>
+</div>
+
+<div data-screen-label="12.31 Erlösaufteilung Desktop" style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#958F87">12.31 Erlösaufteilung · Desktop</div>
+<div style="width:1440px;background:#0B0A09;display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-rows:52px auto">
+  <div style="grid-column:1 / 3;display:flex;align-items:center;gap:24px;padding:0 28px 0 16px;border-bottom:1px solid #26231F;background:#0F0E0D">
+    <span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:24px">BOXINGGPT</span><span style="flex:1"></span>
+    <div style="display:flex;align-items:center;width:300px;height:32px;border-bottom:1px solid #332F2A;color:#958F87;font-size:13px">Search fighters, bouts</div>
+    <div style="width:28px;height:28px;background:#1F1D1B;display:flex;align-items:center;justify-content:center;font-family:'Martian Mono',monospace;font-size:10px">JS</div>
+  </div>
+  <div style="border-right:1px solid #26231F;background:#0F0E0D;display:flex;flex-direction:column;align-items:center;padding-top:12px;gap:4px">
+    <sc-for list="{{ navAdmin }}" as="n" hint-placeholder-count="5"><div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:{{ n.color }};background:{{ n.bg }};box-shadow:{{ n.bar }}">{{ n.icon }}</div></sc-for>
+  </div>
+  <div style="padding:24px 28px 48px;display:flex;flex-direction:column;gap:32px;min-width:0">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:12px"><h1 style="margin:0;font-family:Archivo;font-stretch:62%;font-weight:900;font-size:72px;line-height:.8;text-transform:uppercase;letter-spacing:-.02em">Revenue</h1>
+        <div style="display:flex;flex-direction:column;gap:6px;width:320px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#958F87">EVENT</span><div style="height:32px;border-bottom:1px solid #332F2A;display:flex;align-items:center;justify-content:space-between;font-size:14px">Hamburg Fight Night · 28.10.2026<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#958F87" stroke-width="1.5"><path d="M3 4.5l3 3 3-3"></path></svg></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#958F87">NET REVENUE TO SPLIT</span><span style="font-family:'Martian Mono',monospace;font-size:96px;font-weight:600;line-height:.9;letter-spacing:-.04em">€41 198</span><span style="font-family:'Martian Mono',monospace;font-size:11px;color:#958F87">PROVISIONAL · PAYOUT 11 NOV 2026</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start">
+      <div style="display:flex;flex-direction:column">
+        <span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:24px;padding-bottom:8px">How we get there</span>
+        <sc-for list="{{ calc }}" as="c" hint-placeholder-count="8">
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:12px;height:{{ c.hgt }};align-items:center;border-top:{{ c.bt }};font-size:14px">
+            <span style="color:{{ c.lc }};font-weight:{{ c.fw }}">{{ c.l }}</span>
+            <span style="font-family:'Martian Mono',monospace;font-size:13px;font-weight:600;text-align:right;color:{{ c.vc }}">{{ c.v }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:24px">Split</span>
+          <div style="display:flex;gap:2px;height:10px"><div style="width:25%;background:#F1EEE8"></div><div style="width:45%;background:#958F87"></div><div style="width:30%;background:#3C3834"></div></div>
+          <sc-for list="{{ split }}" as="s" hint-placeholder-count="3">
+            <div style="display:grid;grid-template-columns:12px minmax(0,1fr) 60px 120px;gap:12px;height:36px;align-items:center;border-bottom:1px solid #1A1816;font-size:14px"><span style="width:10px;height:10px;background:{{ s.c }}"></span><span>{{ s.l }}</span><span style="font-family:'Martian Mono',monospace;font-size:12px;color:#958F87;text-align:right">{{ s.p }}</span><span style="font-family:'Martian Mono',monospace;font-size:13px;font-weight:600;text-align:right">{{ s.v }}</span></div>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px"><span style="font-family:Archivo;font-stretch:80%;font-weight:700;font-size:16px">Fighter pool by bout</span><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#958F87">BY SHARE OF STREAM MINUTES</span></div>
+          <sc-for list="{{ pool }}" as="p" hint-placeholder-count="7">
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) 60px 110px;gap:12px;height:32px;align-items:center;border-bottom:1px solid #1A1816;font-size:14px"><span>{{ p.b }}</span><span style="font-family:'Martian Mono',monospace;font-size:12px;color:#958F87;text-align:right">{{ p.s }}</span><span style="font-family:'Martian Mono',monospace;font-size:13px;font-weight:600;text-align:right">{{ p.v }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div data-screen-label="12.31 Erlösaufteilung Mobile" style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#958F87">12.31 · Handy</div>
+<div style="width:390px;background:#0B0A09;display:flex;flex-direction:column">
+  <div style="height:48px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid #26231F;background:#0F0E0D"><span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:20px">BOXINGGPT</span></div>
+  <div style="padding:20px 16px;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid #26231F">
+    <span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#958F87">HAMBURG FIGHT NIGHT · NET TO SPLIT</span>
+    <span style="font-family:'Martian Mono',monospace;font-size:56px;font-weight:600;line-height:.9;letter-spacing:-.04em">€41 198</span>
+    <span style="font-family:'Martian Mono',monospace;font-size:11px;color:#958F87">PROVISIONAL · PAYOUT 11 NOV</span>
+  </div>
+  <div style="padding:16px;display:flex;flex-direction:column">
+    <sc-for list="{{ calc }}" as="c" hint-placeholder-count="8">
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;min-height:36px;align-items:center;border-top:{{ c.bt }};font-size:13px"><span style="color:{{ c.lc }};font-weight:{{ c.fw }}">{{ c.l }}</span><span style="font-family:'Martian Mono',monospace;font-size:13px;font-weight:600;color:{{ c.vc }}">{{ c.v }}</span></div>
+    </sc-for>
+  </div>
+  <div style="padding:0 16px 24px;display:flex;flex-direction:column;gap:8px">
+    <span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:20px">Split</span>
+    <sc-for list="{{ split }}" as="s" hint-placeholder-count="3">
+      <div style="display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;height:36px;align-items:center;border-bottom:1px solid #1A1816;font-size:14px"><span style="width:10px;height:10px;background:{{ s.c }}"></span><span>{{ s.l }} <span style="font-family:'Martian Mono',monospace;font-size:11px;color:#958F87">{{ s.p }}</span></span><span style="font-family:'Martian Mono',monospace;font-size:13px;font-weight:600">{{ s.v }}</span></div>
+    </sc-for>
+  </div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const h = React.createElement;
+const C = { text:'#F1EEE8', t2:'#958F87', line:'#26231F', strong:'#332F2A', bg2:'#141311', bg5:'#262421', warn:'#E8A33A', grid:'rgba(241,238,232,0.06)', pos:'#6FD98A', neg:'#E0557A', ghost:'#3C3834' };
+const MONO="'Martian Mono', monospace";
+function rng(seed){let s=seed;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const T=(x,y,s,o)=>h('text',Object.assign({x,y,fill:C.t2,fontFamily:MONO,fontSize:10},o||{}),s);
+const svg=(w,H,k)=>h('svg',{width:w,height:H,viewBox:`0 0 ${w} ${H}`,style:{display:'block',overflow:'visible'}},k);
+const ic=(...c)=>h('svg',{width:20,height:20,viewBox:'0 0 20 20',fill:'none',stroke:'currentColor',strokeWidth:1.5},...c);
+const I={
+  Bouts:()=>ic(h('rect',{key:1,x:3,y:4,width:14,height:12}),h('line',{key:2,x1:10,y1:4,x2:10,y2:16})),
+  Fighters:()=>ic(h('circle',{key:1,cx:10,cy:7,r:3.5}),h('path',{key:2,d:'M3.5 17c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5'})),
+  Data:()=>ic(h('line',{key:1,x1:3,y1:5,x2:17,y2:5}),h('line',{key:2,x1:3,y1:10,x2:17,y2:10}),h('line',{key:3,x1:3,y1:15,x2:17,y2:15})),
+  Models:()=>ic(h('path',{key:1,d:'M10 3l7 7-7 7-7-7z'})),
+  Admin:()=>ic(h('rect',{key:1,x:3,y:3,width:14,height:14}),h('circle',{key:2,cx:10,cy:10,r:2.5}))
+};
+const nav=a=>Object.keys(I).map(k=>({label:k,icon:I[k](),color:k===a?'#C9A55A':C.t2,bg:k===a?'rgba(201,165,90,0.08)':'transparent',bar:k===a?'inset 2px 0 0 #C9A55A':'none'}));
+function rate(w,H){
+  const r=rng(5),n=60,bw=w/n,k=[];let mx=0;const v=[];
+  for(let i=0;i<n;i++){const x=i<8?60+r()*40:300+Math.sin(i/4)*60+r()*80;v.push(x);mx=Math.max(mx,x);}
+  [.5].forEach(f=>k.push(h('line',{key:'g',x1:0,x2:w,y1:H*f,y2:H*f,stroke:C.grid})));
+  v.forEach((x,i)=>k.push(h('rect',{key:i,x:i*bw+1,y:H-x/mx*H,width:bw-2,height:x/mx*H,fill:C.text,fillOpacity:i===n-1?1:.55})));
+  const gx=37*bw+bw/2;k.push(h('path',{key:'gap',d:`M${gx} -2l5 5-5 5-5-5z`,fill:C.warn}),h('line',{key:'gl',x1:gx,x2:gx,y1:8,y2:H,stroke:C.warn,strokeDasharray:'2 2'}));
+  return svg(w,H,k);
+}
+function odds(w,H){
+  const X=t=>t/40*w,Y=p=>(1-p/100)*H,k=[];
+  [25,50,75].forEach(g=>k.push(h('line',{key:'g'+g,x1:0,x2:w,y1:Y(g),y2:Y(g),stroke:g===50?C.t2:C.grid,strokeDasharray:g===50?'3 3':'none',strokeOpacity:g===50?.6:1})));
+  const model=[],mk=[];for(let t=0;t<=40;t++){model.push([t,52]);mk.push([t,t<34?52+Math.sin(t)*1.5:52-(t-34)*5.2]);}
+  k.push(h('rect',{key:'b',x:X(36),y:0,width:X(4),height:H,fill:C.warn,fillOpacity:.12}));
+  k.push(h('path',{key:'m',d:'M'+model.map(([t,p])=>X(t)+','+Y(p)).join('L'),fill:'none',stroke:C.text,strokeWidth:2}));
+  k.push(h('path',{key:'k',d:'M'+mk.map(([t,p])=>X(t)+','+Y(p)).join('L'),fill:'none',stroke:C.t2,strokeWidth:1.5,strokeDasharray:'4 2'}));
+  k.push(T(w,Y(52)-6,'MODEL 52',{key:'t1',textAnchor:'end',fill:C.text}),T(w,Y(21)+14,'MARKET 21',{key:'t2',textAnchor:'end'}),T(0,H+12,'−40 MIN',{key:'t3'}),T(w,H+12,'BELL',{key:'t4',textAnchor:'end'}));
+  return svg(w,H+14,k);
+}
+const eur=v=>(v<0?'−':'')+'€'+Math.abs(v).toLocaleString('de-DE').replace(/\./g,' ');
+
+class Component extends DCLogic {
+  renderVals(){
+    const gross=[['Stream access, 3 104 × €9.99',31009],['Data licence, Nordwett GmbH',12000],['Sponsor overlay, ringside board',6500]];
+    const g=gross.reduce((a,b)=>a+b[1],0);
+    const fees=-1240,vat=-Math.round(31009-31009/1.19),cdn=-2120,net=g+fees+vat+cdn;
+    const calc=[...gross.map(([l,v])=>({l,v:eur(v),vc:C.text})),{l:'Gross',v:eur(g),vc:C.text,fw:600,bt:'1px solid #332F2A'},
+      {l:'Payment fees',v:eur(fees),vc:C.neg},{l:'VAT 19 % on stream access',v:eur(vat),vc:C.neg},{l:'Streaming and delivery costs',v:eur(cdn),vc:C.neg},
+      {l:'Net to split',v:eur(net),vc:C.pos,fw:600,bt:'1px solid #332F2A'}].map(c=>Object.assign({lc:C.text,fw:400,bt:'1px solid #1A1816',hgt:'36px'},c,{lc:c.fw===600?C.text:C.t2}));
+    const sp=[['Platform',.25,C.text],['Promoter, Nordring Promotions',.45,C.t2],['Fighter pool',.30,C.ghost]];
+    const poolTotal=Math.round(net*.30);
+    const pool=[['Hartmann vs Salas',.34],['Diallo vs Ricci',.22],['Petrov vs Reid',.15],['Hofmann vs Weiss',.10],['Kaya vs Berger',.06],['Haddad vs Nowak',.08],['Albers vs Mendes',.05]].map(([b,s])=>({b,s:Math.round(s*100)+' %',v:eur(Math.round(poolTotal*s))}));
+    return {
+      navAdmin:nav('Admin'),
+      rate:rate(860,150), rateMob:rate(358,80),
+      keys:[{n:'Production feed',k:'bg_live_…4f2a',s:'LIVE, EVENTS',u:'NOW',a:'Revoke',tc:C.text},{n:'Staging',k:'bg_test_…91c0',s:'TEST',u:'17:52',a:'Revoke',tc:C.text},{n:'Old production',k:'bg_live_…07de',s:'REVOKED',u:'02 OCT',a:'Delete',tc:C.t2}],
+      json:'{\n  "seq": 18442,\n  "bout": "bt_7Q2k",\n  "t": "R6 1:12.4",\n  "type": "strike",\n  "corner": "red",\n  "result": "landed",\n  "p_red": 0.674,\n  "market": "open"\n}',
+      flags:[
+        ['19.07.2026','Brandt vs Wehrle','Odds moved 31 points before bell; Red output in R2 lowest on record','HIGH','IN REVIEW'],
+        ['02.08.2026','Marchenko vs Ferreira','Scorecard 118–110 far from our 114–114','MEDIUM','OPEN'],
+        ['30.08.2026','Hartmann vs Salas','Knockdown called without clean punch in frame','LOW','OPEN'],
+        ['12.10.2026','Kaya vs Berger','Same account placed 14 bets in 3 seconds after R3 bell','HIGH','OPEN'],
+        ['17.10.2026','Lang vs Diallo','Stoppage 4 s after market reopened','MEDIUM','OPEN'],
+        ['21.09.2026','Ricci vs Nowak','Odds drift on draw','LOW','CLOSED, NO ISSUE']
+      ].map(([d,b,r,s,st],i)=>({d,b,r,s,st,sc:s==='LOW'?C.t2:s==='MEDIUM'?C.text:C.warn,sd:s==='HIGH'?C.warn:'transparent',sb:s==='HIGH'?'0':s==='MEDIUM'?'1px solid #E8A33A':'1px solid #958F87',
+        bg:i===0?'#262421':'transparent',ring:i===0?'inset 0 0 0 1px #332F2A':'none'})),
+      oddsChart:odds(520,120),
+      evidence:[{t:'R2 0:12',n:'Red stops throwing after a jab, no visible injury'},{t:'R2 1:40',n:'Red drops hands for 8 s at the ropes'},{t:'R3 2:58',n:'Corner talk, Red shakes head'}],
+      calc, split:sp.map(([l,p,c])=>({l,p:Math.round(p*100)+' %',v:eur(Math.round(net*p)),c})), pool
+    };
+  }
+}
+</script>
+</body>
+</html>

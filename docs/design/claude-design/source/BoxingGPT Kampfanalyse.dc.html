@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Martian+Mono:wght@100..800&amp;display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#161513;color:#F1EEE8;font-family:Archivo,sans-serif;font-variant-numeric:tabular-nums slashed-zero;-webkit-font-smoothing:antialiased}a{color:#F1EEE8;text-decoration-color:#332F2A}a:hover{color:#D9BA76}button{font:inherit;color:inherit}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;gap:80px;padding:80px;align-items:flex-start">
+
+<div data-screen-label="12.4 Desktop · Rounds" style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8E8981">12.4 Kampfanalyse · Desktop 1440 · Tab Rounds</div>
+<div style="width:1440px;background:#0B0A09;display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-rows:52px auto">
+  <div style="grid-column:1 / 3;display:flex;align-items:center;gap:24px;padding:0 28px 0 16px;border-bottom:1px solid #26231F;background:#0F0E0D">
+    <div style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:24px;letter-spacing:-.01em">BOXINGGPT</div>
+    <div style="flex:1"></div>
+    <div style="display:flex;align-items:center;gap:8px;width:300px;height:32px;border-bottom:1px solid #332F2A;color:#8E8981">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"></circle><line x1="10.5" y1="10.5" x2="14" y2="14"></line></svg>
+      <span style="font-size:13px;flex:1">Search fighters, bouts</span>
+      <span style="font-family:'Martian Mono',monospace;font-size:10px;color:#8E8981">/</span>
+    </div>
+    <div style="display:flex;font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;border:1px solid #26231F">
+      <span style="padding:6px 8px;background:#262421;color:#F1EEE8">EN</span><span style="padding:6px 8px;color:#8E8981">DE</span>
+    </div>
+    <div style="width:28px;height:28px;background:#1F1D1B;display:flex;align-items:center;justify-content:center;font-family:'Martian Mono',monospace;font-size:10px;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)">JS</div>
+  </div>
+  <div style="border-right:1px solid #26231F;background:#0F0E0D;display:flex;flex-direction:column;align-items:center;padding-top:12px;gap:4px">
+    <div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#C9A55A;background:rgba(201,165,90,0.08);box-shadow:inset 2px 0 0 #C9A55A"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12"></rect><line x1="10" y1="4" x2="10" y2="16"></line></svg></div>
+    <div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#8E8981"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="7" r="3.5"></circle><path d="M3.5 17c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"></path></svg></div>
+    <div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#8E8981"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="5" x2="17" y2="5"></line><line x1="3" y1="10" x2="17" y2="10"></line><line x1="3" y1="15" x2="17" y2="15"></line></svg></div>
+    <div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#8E8981"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3l7 7-7 7-7-7z"></path></svg></div>
+    <div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#8E8981"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="14" height="14"></rect><circle cx="10" cy="10" r="2.5"></circle></svg></div>
+  </div>
+
+  <div style="padding:20px 28px 32px;display:flex;flex-direction:column;gap:20px;min-width:0">
+    <div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8E8981;display:flex;gap:8px"><a href="#" style="color:#8E8981;text-decoration:none">Bouts</a><span>/</span><span style="color:#F1EEE8">Kessler vs Okafor</span></div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:24px">
+      <div style="display:flex;gap:12px">
+        <div style="width:3px;background:#FF4D3D"></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8E8981">Red corner</div>
+          <div style="font-family:Archivo;font-stretch:64%;font-weight:900;font-size:40px;line-height:.9;letter-spacing:-.02em;text-transform:uppercase">Dario Kessler</div>
+          <div style="font-family:'Martian Mono',monospace;font-size:14px;font-weight:600">21-2-0 <span style="color:#8E8981;font-weight:400">· 14 KO · GER</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
+        <div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8E8981">14 Sep 2026 · Halle Sieben, Hamburg</div>
+        <div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8E8981">Pro · Super middleweight · 12 × 3 min</div>
+        <div style="font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-top:4px">Red wins · UD 12</div>
+        <div style="font-family:'Martian Mono',monospace;font-size:11px;color:#8E8981">116–112 · 115–113 · 115–113</div>
+      </div>
+      <div style="display:flex;gap:12px;justify-content:flex-end;text-align:right">
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+          <div style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8E8981">Blue corner</div>
+          <div style="font-family:Archivo;font-stretch:64%;font-weight:900;font-size:40px;line-height:.9;letter-spacing:-.02em;text-transform:uppercase">Marcus Okafor</div>
+          <div style="font-family:'Martian Mono',monospace;font-size:14px;font-weight:600"><span style="color:#8E8981;font-weight:400">GBR · 11 KO ·</span> 18-1-1</div>
+        </div>
+        <div style="width:3px;background:#3C8CFF"></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #26231F;border-bottom:1px solid #26231F">
+      <div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8E8981;white-space:nowrap">Pre fight <span style="color:#FF4D3D;font-weight:600">Red 58 %</span> <span style="color:#6B665F">±6</span></div>
+      <div style="display:flex;gap:2px;height:6px"><div style="width:58%;background:#FF4D3D"></div><div style="width:3%;background:#3C3834"></div><div style="width:39%;background:#3C8CFF"></div></div>
+      <div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8E8981"><span style="color:#3C8CFF;font-weight:600">Blue 39 %</span> · Draw 3 %</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:24px;align-items:start">
+      <div style="display:flex;flex-direction:column;gap:0;min-width:0">
+        <div style="position:relative;aspect-ratio:16 / 9;background:repeating-linear-gradient(135deg,#141311 0 10px,#121110 10px 20px);border:1px solid #26231F;display:flex;align-items:center;justify-content:center">
+          <span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8E8981">fight video · 16:9</span>
+          <div style="position:absolute;top:12px;left:12px;display:flex;gap:8px">
+            <span style="background:#1F1D1B;padding:5px 10px;font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)">R7 · 1:42</span>
+          </div>
+          <div style="position:absolute;top:12px;right:12px;font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;color:#8E8981">1080P · 60 FPS</div>
+        </div>
+        <div style="height:40px;background:#0F0E0D;border:1px solid #26231F;border-top:0;display:flex;align-items:center;gap:16px;padding:0 12px">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="#F1EEE8"><path d="M4 2.5v11l9-5.5z"></path></svg>
+          <span style="font-family:'Martian Mono',monospace;font-size:12px">R7 1:42.3 <span style="color:#8E8981">/ 3:00</span></span>
+          <span style="font-family:'Martian Mono',monospace;font-size:11px;color:#8E8981;letter-spacing:.1em">FIGHT 19:42</span>
+          <div style="flex:1"></div>
+          <div style="display:flex;border:1px solid #26231F;font-family:'Martian Mono',monospace;font-size:11px"><span style="padding:4px 8px;color:#8E8981">0.5×</span><span style="padding:4px 8px;background:#262421">1×</span><span style="padding:4px 8px;color:#8E8981">2×</span></div>
+          <span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">← → FRAME · J K L</span>
+        </div>
+        <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding-top:16px">
+          <div style="display:flex;flex-direction:column;justify-content:space-around;height:104px;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em">
+            <div style="display:flex;gap:6px;align-items:center"><span style="width:3px;height:12px;background:#FF4D3D"></span>RED</div>
+            <div style="display:flex;gap:6px;align-items:center"><span style="width:3px;height:12px;background:#3C8CFF"></span>BLUE</div>
+          </div>
+          <div>{{ timelineDesk }}</div>
+        </div>
+        <div style="display:flex;gap:20px;flex-wrap:wrap;padding:12px 0 0 52px;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8E8981">
+          <span style="display:flex;gap:6px;align-items:center"><span style="width:2px;height:10px;background:#F1EEE8"></span>Landed</span>
+          <span style="display:flex;gap:6px;align-items:center"><span style="width:4px;height:10px;border:1px solid #F1EEE8"></span>Blocked</span>
+          <span style="display:flex;gap:6px;align-items:center"><span style="width:2px;height:10px;background:#3C3834"></span>Missed</span>
+          <span style="display:flex;gap:6px;align-items:center"><span style="width:8px;height:8px;background:#F1EEE8;transform:rotate(45deg)"></span>Knockdown</span>
+          <span style="display:flex;gap:6px;align-items:center"><span style="width:12px;height:6px;background:rgba(142,137,129,0.3)"></span>Clinch</span>
+          <span style="display:flex;gap:6px;align-items:center"><span style="width:6px;height:6px;border-radius:50%;background:#C9A55A"></span>Corrected</span>
+          <span style="flex:1"></span>
+          <span>Wheel to zoom · drag to pan</span>
+        </div>
+      </div>
+
+      <div style="background:#26231F;padding:1px;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)">
+        <div style="background:#0B0A09;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)">
+          <div style="display:flex;gap:20px;padding:0 16px;border-bottom:1px solid #26231F;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase">
+            <span style="padding:16px 0 12px;box-shadow:inset 0 -2px 0 #C9A55A">Rounds</span>
+            <span style="padding:16px 0 12px;color:#8E8981">Strikes</span>
+            <span style="padding:16px 0 12px;color:#8E8981">Ring</span>
+            <span style="padding:16px 0 12px;color:#8E8981">Forecast</span>
+            <span style="padding:16px 0 12px;color:#8E8981">Corrections</span>
+          </div>
+          <div style="padding:16px;display:flex;flex-direction:column;gap:16px">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid #FF4D3D;padding-left:10px">
+                <span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8E8981">Red landed</span>
+                <span style="font-family:'Martian Mono',monospace;font-size:24px;font-weight:600">246<span style="font-size:14px;color:#8E8981;font-weight:400"> / 720</span></span>
+                <span style="font-family:'Martian Mono',monospace;font-size:11px;color:#8E8981">34.2 % · Power 107</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid #3C8CFF;padding-left:10px">
+                <span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8E8981">Blue landed</span>
+                <span style="font-family:'Martian Mono',monospace;font-size:24px;font-weight:600">221<span style="font-size:14px;color:#8E8981;font-weight:400"> / 689</span></span>
+                <span style="font-family:'Martian Mono',monospace;font-size:11px;color:#8E8981">32.1 % · Power 83</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline">
+                <span style="font-family:Archivo;font-stretch:80%;font-weight:700;font-size:16px">Round mirror</span>
+                <span style="display:flex;gap:12px;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981"><span style="display:flex;gap:4px;align-items:center"><span style="width:8px;height:8px;background:#F1EEE8"></span>POWER</span><span style="display:flex;gap:4px;align-items:center"><span style="width:8px;height:8px;background:rgba(241,238,232,0.45)"></span>JAB</span><span style="display:flex;gap:4px;align-items:center"><span style="width:8px;height:8px;border:1px solid #8E8981"></span>THROWN</span></span>
+              </div>
+              {{ mirrorDesk }}
+              <div style="font-size:14px;line-height:1.45">Round 7: Red outlanded Blue 26 to 13 and scored a knockdown at 1:42.</div>
+            </div>
+            <div style="display:flex;flex-direction:column">
+              <div style="display:grid;grid-template-columns:36px repeat(3,minmax(0,1fr)) 12px repeat(3,minmax(0,1fr));height:28px;align-items:end;padding-bottom:6px;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">
+                <span></span><span style="grid-column:2 / 5;display:flex;gap:6px;align-items:center"><span style="width:3px;height:10px;background:#FF4D3D"></span>RED</span><span></span><span style="grid-column:6 / 9;display:flex;gap:6px;align-items:center"><span style="width:3px;height:10px;background:#3C8CFF"></span>BLUE</span>
+              </div>
+              <div style="display:grid;grid-template-columns:36px repeat(3,minmax(0,1fr)) 12px repeat(3,minmax(0,1fr));height:28px;align-items:center;border-bottom:1px solid #26231F;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981;text-align:right">
+                <span style="text-align:left">RD</span><span>THR</span><span>LND</span><span>%</span><span></span><span>THR</span><span>LND</span><span>%</span>
+              </div>
+              <sc-for list="{{ rows }}" as="row" hint-placeholder-count="12">
+                <div style="display:grid;grid-template-columns:36px repeat(3,minmax(0,1fr)) 12px repeat(3,minmax(0,1fr));height:32px;align-items:center;border-bottom:1px solid #1A1816;font-family:'Martian Mono',monospace;font-size:13px;font-weight:600;text-align:right;background:{{ row.bg }};box-shadow:{{ row.ring }}">
+                  <span style="text-align:left;font-size:11px;font-weight:400;color:#8E8981;padding-left:4px">{{ row.r }}</span>
+                  <span>{{ row.rt }}</span>
+                  <span style="display:flex;justify-content:flex-end;align-items:center;gap:4px"><sc-if value="{{ row.rlFix }}" hint-placeholder-val="{{ false }}"><span title="Corrected by J. Sommer, 15 Sep 09:12" style="width:5px;height:5px;border-radius:50%;background:#C9A55A"></span></sc-if>{{ row.rl }}</span>
+                  <span style="color:#8E8981;font-weight:400">{{ row.rp }}</span>
+                  <span></span>
+                  <span>{{ row.bt }}</span>
+                  <span style="display:flex;justify-content:flex-end">{{ row.bl }}<sc-if value="{{ row.blEst }}" hint-placeholder-val="{{ false }}"><span style="color:#6B665F;font-weight:400">&nbsp;±2</span></sc-if></span>
+                  <span style="color:#8E8981;font-weight:400">{{ row.bp }}</span>
+                </div>
+              </sc-for>
+              <div style="display:grid;grid-template-columns:36px repeat(3,minmax(0,1fr)) 12px repeat(3,minmax(0,1fr));height:32px;align-items:center;font-family:'Martian Mono',monospace;font-size:13px;font-weight:600;text-align:right;border-top:1px solid #332F2A">
+                <span style="text-align:left;font-size:10px;letter-spacing:.14em;font-weight:400;color:#8E8981;padding-left:4px">ALL</span><span>720</span><span>246</span><span style="color:#8E8981;font-weight:400">34.2</span><span></span><span>689</span><span>221</span><span style="color:#8E8981;font-weight:400">32.1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div data-screen-label="12.4 Mobile" style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8E8981">12.4 Kampfanalyse · Handy 390</div>
+<div style="width:390px;background:#0B0A09;display:flex;flex-direction:column">
+  <div style="height:48px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #26231F;background:#0F0E0D">
+    <span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:20px">BOXINGGPT</span><span style="flex:1"></span>
+    <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#F1EEE8" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"></circle><line x1="10.5" y1="10.5" x2="14" y2="14"></line></svg>
+  </div>
+  <div style="position:relative;aspect-ratio:16 / 9;background:repeating-linear-gradient(135deg,#141311 0 10px,#121110 10px 20px);border-bottom:1px solid #26231F;display:flex;align-items:center;justify-content:center">
+    <span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8E8981">fight video · pinned</span>
+    <span style="position:absolute;left:10px;bottom:10px;font-family:'Martian Mono',monospace;font-size:11px;background:#1F1D1B;padding:4px 8px">R7 · 1:42</span>
+  </div>
+  <div style="padding:12px 16px 4px">{{ timelineMob }}</div>
+  <div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px;border-top:1px solid #26231F">
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center">
+      <div style="display:flex;gap:8px"><span style="width:3px;background:#FF4D3D"></span><div><div style="font-family:Archivo;font-stretch:64%;font-weight:900;font-size:24px;line-height:.95;text-transform:uppercase">Kessler</div><div style="font-family:'Martian Mono',monospace;font-size:11px;color:#8E8981">21-2-0</div></div></div>
+      <span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">UD 12</span>
+      <div style="display:flex;gap:8px;justify-content:flex-end;text-align:right"><div><div style="font-family:Archivo;font-stretch:64%;font-weight:900;font-size:24px;line-height:.95;text-transform:uppercase">Okafor</div><div style="font-family:'Martian Mono',monospace;font-size:11px;color:#8E8981">18-1-1</div></div><span style="width:3px;background:#3C8CFF"></span></div>
+    </div>
+    <div style="display:flex;gap:2px;height:4px"><div style="width:58%;background:#FF4D3D"></div><div style="width:3%;background:#3C3834"></div><div style="width:39%;background:#3C8CFF"></div></div>
+    <div style="display:flex;justify-content:space-between;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981"><span>PRE FIGHT RED 58 %</span><span>BLUE 39 %</span></div>
+  </div>
+  <div style="display:flex;overflow:hidden;margin:0 16px;border:1px solid #26231F;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase">
+    <span style="padding:12px 14px;background:#262421">Rounds</span><span style="padding:12px 14px;color:#8E8981">Strikes</span><span style="padding:12px 14px;color:#8E8981">Ring</span><span style="padding:12px 14px;color:#8E8981">Forecast</span><span style="padding:12px 14px;color:#8E8981">Corr…</span>
+  </div>
+  <div style="padding:16px;display:flex;flex-direction:column;gap:12px">
+    {{ mirrorMob }}
+    <div style="font-size:14px;line-height:1.45">Round 7: Red outlanded Blue 26 to 13 and scored a knockdown at 1:42.</div>
+    <div style="display:flex;flex-direction:column">
+      <div style="display:grid;grid-template-columns:32px repeat(2,minmax(0,1fr)) 8px repeat(2,minmax(0,1fr));height:28px;align-items:center;border-bottom:1px solid #26231F;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981;text-align:right">
+        <span style="text-align:left">RD</span><span style="color:#FF4D3D">R LND</span><span>%</span><span></span><span style="color:#3C8CFF">B LND</span><span>%</span>
+      </div>
+      <sc-for list="{{ rows }}" as="row" hint-placeholder-count="12">
+        <div style="display:grid;grid-template-columns:32px repeat(2,minmax(0,1fr)) 8px repeat(2,minmax(0,1fr));height:32px;align-items:center;border-bottom:1px solid #1A1816;font-family:'Martian Mono',monospace;font-size:13px;font-weight:600;text-align:right;background:{{ row.bg }}">
+          <span style="text-align:left;font-size:11px;font-weight:400;color:#8E8981;padding-left:4px">{{ row.r }}</span>
+          <span>{{ row.rl }}<span style="color:#8E8981;font-weight:400">/{{ row.rt }}</span></span>
+          <span style="color:#8E8981;font-weight:400">{{ row.rp }}</span><span></span>
+          <span>{{ row.bl }}<span style="color:#8E8981;font-weight:400">/{{ row.bt }}</span></span>
+          <span style="color:#8E8981;font-weight:400">{{ row.bp }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <div style="height:60px;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #26231F;background:#0F0E0D;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#8E8981">
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#C9A55A;box-shadow:inset 0 2px 0 #C9A55A"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12"></rect><line x1="10" y1="4" x2="10" y2="16"></line></svg>Bouts</div>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="7" r="3.5"></circle><path d="M3.5 17c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"></path></svg>Fighters</div>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="5" x2="17" y2="5"></line><line x1="3" y1="10" x2="17" y2="10"></line><line x1="3" y1="15" x2="17" y2="15"></line></svg>Data</div>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3l7 7-7 7-7-7z"></path></svg>Models</div>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="14" height="14"></rect><circle cx="10" cy="10" r="2.5"></circle></svg>Admin</div>
+  </div>
+</div>
+</div>
+
+<div data-screen-label="12.13 Strikes" style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8E8981">12.13 Panel · Strikes</div>
+<div style="width:460px;background:#26231F;padding:1px;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)">
+<div style="background:#0B0A09;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)">
+  <div style="display:flex;gap:20px;padding:0 16px;border-bottom:1px solid #26231F;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase">
+    <span style="padding:16px 0 12px;color:#8E8981">Rounds</span><span style="padding:16px 0 12px;box-shadow:inset 0 -2px 0 #C9A55A">Strikes</span><span style="padding:16px 0 12px;color:#8E8981">Ring</span><span style="padding:16px 0 12px;color:#8E8981">Forecast</span><span style="padding:16px 0 12px;color:#8E8981">Corrections</span>
+  </div>
+  <div style="padding:16px;display:flex;flex-direction:column;gap:24px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:Archivo;font-stretch:80%;font-weight:700;font-size:16px">Target grid</span><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">LANDED / THROWN · ACCURACY</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="display:grid;grid-template-columns:40px 1fr 1fr;gap:2px;font-family:'Martian Mono',monospace">
+          <span style="grid-column:1 / 4;display:flex;gap:6px;align-items:center;font-size:10px;letter-spacing:.14em;padding-bottom:6px"><span style="width:3px;height:10px;background:#FF4D3D"></span>RED</span>
+          <span></span><span style="font-size:10px;letter-spacing:.14em;color:#8E8981;padding-bottom:4px">LEAD</span><span style="font-size:10px;letter-spacing:.14em;color:#8E8981;padding-bottom:4px">REAR</span>
+          <span style="font-size:10px;letter-spacing:.14em;color:#8E8981;align-self:center">HEAD</span>
+          <div style="background:rgba(255,77,61,0.14);padding:8px;display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:600">64/312</span><span style="font-size:11px;color:#8E8981">21 %</span></div>
+          <div style="background:rgba(255,77,61,0.42);padding:8px;display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:600">98/214</span><span style="font-size:11px">46 %</span></div>
+          <span style="font-size:10px;letter-spacing:.14em;color:#8E8981;align-self:center">BODY</span>
+          <div style="background:rgba(255,77,61,0.28);padding:8px;display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:600">22/58</span><span style="font-size:11px">38 %</span></div>
+          <div style="background:rgba(255,77,61,0.42);padding:8px;display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:600">62/136</span><span style="font-size:11px">46 %</span></div>
+        </div>
+        <div style="display:grid;grid-template-columns:40px 1fr 1fr;gap:2px;font-family:'Martian Mono',monospace">
+          <span style="grid-column:1 / 4;display:flex;gap:6px;align-items:center;font-size:10px;letter-spacing:.14em;padding-bottom:6px"><span style="width:3px;height:10px;background:#3C8CFF"></span>BLUE</span>
+          <span></span><span style="font-size:10px;letter-spacing:.14em;color:#8E8981;padding-bottom:4px">LEAD</span><span style="font-size:10px;letter-spacing:.14em;color:#8E8981;padding-bottom:4px">REAR</span>
+          <span style="font-size:10px;letter-spacing:.14em;color:#8E8981;align-self:center">HEAD</span>
+          <div style="background:rgba(60,140,255,0.14);padding:8px;display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:600">71/330</span><span style="font-size:11px;color:#8E8981">22 %</span></div>
+          <div style="background:rgba(60,140,255,0.28);padding:8px;display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:600">82/226</span><span style="font-size:11px">36 %</span></div>
+          <span style="font-size:10px;letter-spacing:.14em;color:#8E8981;align-self:center">BODY</span>
+          <div style="background:rgba(60,140,255,0.42);padding:8px;display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:600">19/48</span><span style="font-size:11px">40 %</span></div>
+          <div style="background:rgba(60,140,255,0.6);padding:8px;display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:600">49/85</span><span style="font-size:11px">58 %</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:Archivo;font-stretch:80%;font-weight:700;font-size:16px">Techniques thrown</span><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">RED ← → BLUE</span></div>
+      <sc-for list="{{ techniques }}" as="t" hint-placeholder-count="5">
+        <div style="display:grid;grid-template-columns:36px minmax(0,1fr) 84px minmax(0,1fr) 36px;gap:6px;align-items:center;height:24px;font-family:'Martian Mono',monospace;font-size:12px">
+          <span style="text-align:right;font-weight:600">{{ t.r }}</span>
+          <div style="display:flex;justify-content:flex-end"><div style="height:10px;background:#FF4D3D;width:{{ t.rw }}"></div></div>
+          <span style="text-align:center;font-size:10px;letter-spacing:.14em;color:#8E8981;text-transform:uppercase">{{ t.name }}</span>
+          <div><div style="height:10px;background:#3C8CFF;width:{{ t.bw }}"></div></div>
+          <span style="font-weight:600">{{ t.b }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px"><span style="font-family:Archivo;font-stretch:80%;font-weight:700;font-size:16px">Top 10 by impact</span><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">CLICK TO JUMP</span></div>
+      <div style="display:grid;grid-template-columns:76px 60px minmax(0,1fr) 60px 52px;gap:8px;white-space:nowrap;height:28px;align-items:center;border-bottom:1px solid #26231F;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981"><span>TIME</span><span>CORNER</span><span>STRIKE</span><span>TARGET</span><span style="text-align:right">IMPACT</span></div>
+      <sc-for list="{{ impacts }}" as="s" hint-placeholder-count="10">
+        <div style="display:grid;grid-template-columns:76px 60px minmax(0,1fr) 60px 52px;gap:8px;white-space:nowrap;height:32px;align-items:center;border-bottom:1px solid #1A1816;font-size:13px">
+          <span style="font-family:'Martian Mono',monospace;font-size:12px">{{ s.t }}</span>
+          <span style="display:flex;gap:6px;align-items:center;font-family:'Martian Mono',monospace;font-size:11px"><span style="width:3px;height:12px;background:{{ s.c }}"></span>{{ s.side }}</span>
+          <span>{{ s.k }}</span>
+          <span style="font-family:'Martian Mono',monospace;font-size:11px;color:#8E8981">{{ s.tg }}</span>
+          <span style="font-family:'Martian Mono',monospace;font-size:13px;font-weight:600;text-align:right">{{ s.v }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<div data-screen-label="12.14 Ring" style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8E8981">12.14 Panel · Ring</div>
+<div style="width:460px;background:#26231F;padding:1px;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)">
+<div style="background:#0B0A09;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)">
+  <div style="display:flex;gap:20px;padding:0 16px;border-bottom:1px solid #26231F;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase">
+    <span style="padding:16px 0 12px;color:#8E8981">Rounds</span><span style="padding:16px 0 12px;color:#8E8981">Strikes</span><span style="padding:16px 0 12px;box-shadow:inset 0 -2px 0 #C9A55A">Ring</span><span style="padding:16px 0 12px;color:#8E8981">Forecast</span><span style="padding:16px 0 12px;color:#8E8981">Corrections</span>
+  </div>
+  <div style="padding:16px;display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span style="font-family:Archivo;font-stretch:80%;font-weight:700;font-size:16px">Ring map</span>
+      <div style="display:flex;border:1px solid #26231F;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase"><span style="padding:6px 10px;background:#262421;white-space:nowrap">Whole fight</span><span style="padding:6px 10px;color:#8E8981;white-space:nowrap">Round 7</span></div>
+    </div>
+    <div style="display:flex;justify-content:center">{{ ringMap }}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">RING CENTER</span>
+        <div style="display:flex;gap:16px;font-family:'Martian Mono',monospace;font-size:14px;font-weight:600"><span style="display:flex;gap:6px;align-items:center"><span style="width:3px;height:14px;background:#FF4D3D"></span>62 %</span><span style="display:flex;gap:6px;align-items:center"><span style="width:3px;height:14px;background:#3C8CFF"></span>41 %</span></div></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">ON THE ROPES</span>
+        <div style="display:flex;gap:16px;font-family:'Martian Mono',monospace;font-size:14px;font-weight:600"><span style="display:flex;gap:6px;align-items:center"><span style="width:3px;height:14px;background:#FF4D3D"></span>9 %</span><span style="display:flex;gap:6px;align-items:center"><span style="width:3px;height:14px;background:#3C8CFF"></span>27 %</span></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid #26231F;padding-top:16px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:Archivo;font-stretch:80%;font-weight:700;font-size:16px">Pressure</span><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">ABOVE RED PRESSES · BELOW BLUE</span></div>
+      {{ pressure }}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:Archivo;font-stretch:80%;font-weight:700;font-size:16px">Distance</span><span style="font-family:'Martian Mono',monospace;font-size:11px;color:#8E8981">AVG 1.42 M <span style="color:#6B665F">±0.08</span></span></div>
+      {{ distance }}
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<div data-screen-label="12.16 Forecast pre fight" style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8E8981">12.16 Panel · Forecast vor dem Kampf</div>
+<div style="width:460px;background:#26231F;padding:1px;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)">
+<div style="background:#0B0A09;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)">
+  <div style="display:flex;gap:20px;padding:0 16px;border-bottom:1px solid #26231F;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase">
+    <span style="padding:16px 0 12px;color:#8E8981">Rounds</span><span style="padding:16px 0 12px;color:#8E8981">Strikes</span><span style="padding:16px 0 12px;color:#8E8981">Ring</span><span style="padding:16px 0 12px;box-shadow:inset 0 -2px 0 #C9A55A">Forecast</span><span style="padding:16px 0 12px;color:#8E8981">Corrections</span>
+  </div>
+  <div style="padding:16px;display:flex;flex-direction:column;gap:24px">
+    <div style="display:flex;border:1px solid #26231F;align-self:flex-start;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase"><span style="padding:6px 12px;background:#262421">Pre fight</span><span style="padding:6px 12px;color:#8E8981">In fight</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px;padding:8px 0 16px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;align-items:end">
+        <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981;display:flex;gap:6px;align-items:center"><span style="width:3px;height:10px;background:#FF4D3D"></span>RED · KESSLER</span><span style="font-family:'Martian Mono',monospace;font-size:72px;font-weight:600;line-height:1;color:#FF4D3D;letter-spacing:-.03em">58<span style="font-size:28px">%</span></span></div>
+        <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981;display:flex;gap:6px;align-items:center">OKAFOR · BLUE<span style="width:3px;height:10px;background:#3C8CFF"></span></span><span style="font-family:'Martian Mono',monospace;font-size:72px;font-weight:600;line-height:1;color:#3C8CFF;letter-spacing:-.03em">39<span style="font-size:28px">%</span></span></div>
+      </div>
+      <div style="display:flex;gap:2px;height:6px"><div style="width:58%;background:#FF4D3D"></div><div style="width:3%;background:#3C3834"></div><div style="width:39%;background:#3C8CFF"></div></div>
+      <div style="display:flex;justify-content:space-between;font-family:'Martian Mono',monospace;font-size:11px;color:#6B665F"><span>±6</span><span style="color:#8E8981">DRAW 3 %</span><span>±6</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font-family:Archivo;font-stretch:80%;font-weight:700;font-size:16px">Method</span>
+      <sc-for list="{{ methods }}" as="m" hint-placeholder-count="6">
+        <div style="display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:10px;align-items:center;height:22px">
+          <span style="display:flex;gap:6px;align-items:center;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981"><span style="width:3px;height:10px;background:{{ m.c }}"></span>{{ m.label }}</span>
+          <div style="height:10px;background:#141311"><div style="height:10px;background:{{ m.c }};width:{{ m.w }}"></div></div>
+          <span style="font-family:'Martian Mono',monospace;font-size:13px;font-weight:600;text-align:right">{{ m.v }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:Archivo;font-stretch:80%;font-weight:700;font-size:16px">When it ends</span><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">STOPPAGE BY ROUND</span></div>
+      <div style="display:flex;gap:10px;align-items:flex-end">
+        <div style="flex:1;display:grid;grid-template-columns:repeat(12,1fr);gap:3px;align-items:end;height:96px">
+          <sc-for list="{{ stopRounds }}" as="s" hint-placeholder-count="12">
+            <div style="display:flex;flex-direction:column;justify-content:flex-end;height:96px;gap:4px"><span style="font-family:'Martian Mono',monospace;font-size:10px;text-align:center;color:#8E8981">{{ s.v }}</span><div style="background:#8E8981;height:{{ s.h }}"></div></div>
+          </sc-for>
+        </div>
+        <div style="width:72px;display:flex;flex-direction:column;justify-content:flex-end;height:96px;gap:4px"><span style="font-family:'Martian Mono',monospace;font-size:11px;font-weight:600;text-align:center">49 %</span><div style="background:#F1EEE8;height:58px"></div></div>
+      </div>
+      <div style="display:flex;gap:10px;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981"><div style="flex:1;display:flex;justify-content:space-between"><span>R1</span><span>R6</span><span>R12</span></div><span style="width:72px;text-align:center">DISTANCE</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <span style="font-family:Archivo;font-stretch:80%;font-weight:700;font-size:16px;padding-bottom:8px">Why</span>
+      <sc-for list="{{ why }}" as="w" hint-placeholder-count="5">
+        <div style="display:grid;grid-template-columns:3px minmax(0,1fr) 40px;gap:12px;padding:10px 0;border-top:1px solid #1A1816;align-items:start">
+          <span style="background:{{ w.c }};height:100%"></span>
+          <span style="font-size:14px;line-height:1.45">{{ w.t }}</span>
+          <span style="font-family:'Martian Mono',monospace;font-size:11px;color:#8E8981;text-align:right">{{ w.v }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<div data-screen-label="12.17 Forecast in fight" style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8E8981">12.17 Panel · Kampfverlauf, synchron zum Video</div>
+<div style="width:460px;background:#26231F;padding:1px;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)">
+<div style="background:#0B0A09;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)">
+  <div style="display:flex;gap:20px;padding:0 16px;border-bottom:1px solid #26231F;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase">
+    <span style="padding:16px 0 12px;color:#8E8981">Rounds</span><span style="padding:16px 0 12px;color:#8E8981">Strikes</span><span style="padding:16px 0 12px;color:#8E8981">Ring</span><span style="padding:16px 0 12px;box-shadow:inset 0 -2px 0 #C9A55A">Forecast</span><span style="padding:16px 0 12px;color:#8E8981">Corrections</span>
+  </div>
+  <div style="padding:16px;display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;border:1px solid #26231F;align-self:flex-start;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase"><span style="padding:6px 12px;color:#8E8981">Pre fight</span><span style="padding:6px 12px;background:#262421">In fight</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981;display:flex;gap:6px;align-items:center"><span style="width:3px;height:10px;background:#FF4D3D"></span>RED WIN PROBABILITY · R7 1:42</span><span style="font-family:'Martian Mono',monospace;font-size:72px;font-weight:600;line-height:1;letter-spacing:-.03em">{{ pNow }}<span style="font-size:28px">%</span></span></div>
+      <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;padding-bottom:8px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">BLUE</span><span style="font-family:'Martian Mono',monospace;font-size:24px;font-weight:600;color:#3C8CFF">{{ pBlue }} %</span><span style="font-family:'Martian Mono',monospace;font-size:11px;color:#FF4D3D">+19.2 SINCE 1:40</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      {{ curve }}
+      <div style="display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:center"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">MARKET</span>{{ market }}</div>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">
+      <span style="display:flex;gap:6px;align-items:center"><span style="width:12px;height:8px;background:rgba(255,77,61,0.3)"></span>RED LEADS</span>
+      <span style="display:flex;gap:6px;align-items:center"><span style="width:12px;height:8px;background:rgba(60,140,255,0.3)"></span>BLUE LEADS</span>
+      <span style="display:flex;gap:6px;align-items:center"><span style="width:8px;height:8px;background:#FF4D3D;transform:rotate(45deg)"></span>KNOCKDOWN</span>
+      <span style="display:flex;gap:6px;align-items:center"><span style="width:12px;height:8px;background:repeating-linear-gradient(135deg,rgba(232,163,58,0.6) 0 2px,transparent 2px 4px)"></span>LOCKED</span>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <span style="font-family:Archivo;font-stretch:80%;font-weight:700;font-size:16px;padding-bottom:8px">Market events</span>
+      <div style="display:grid;grid-template-columns:72px minmax(0,1fr) 64px;gap:8px;height:32px;align-items:center;border-top:1px solid #1A1816;font-size:13px"><span style="font-family:'Martian Mono',monospace;font-size:12px">R7 1:42</span><span>Locked: knockdown by Red</span><span style="font-family:'Martian Mono',monospace;font-size:11px;color:#E8A33A;text-align:right">27 S</span></div>
+      <div style="display:grid;grid-template-columns:72px minmax(0,1fr) 64px;gap:8px;height:32px;align-items:center;border-top:1px solid #1A1816;font-size:13px"><span style="font-family:'Martian Mono',monospace;font-size:12px">R4 3:00</span><span>Locked: round break</span><span style="font-family:'Martian Mono',monospace;font-size:11px;color:#8E8981;text-align:right">60 S</span></div>
+      <div style="display:grid;grid-template-columns:72px minmax(0,1fr) 64px;gap:8px;height:32px;align-items:center;border-top:1px solid #1A1816;font-size:13px"><span style="font-family:'Martian Mono',monospace;font-size:12px">R1 0:00</span><span>Opened</span><span style="font-family:'Martian Mono',monospace;font-size:11px;color:#8E8981;text-align:right">OPEN</span></div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<div data-screen-label="12.15 Corrections" style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8E8981">12.15 Panel · Corrections</div>
+<div style="width:460px;background:#26231F;padding:1px;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)">
+<div style="background:#0B0A09;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)">
+  <div style="display:flex;gap:20px;padding:0 16px;border-bottom:1px solid #26231F;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase">
+    <span style="padding:16px 0 12px;color:#8E8981">Rounds</span><span style="padding:16px 0 12px;color:#8E8981">Strikes</span><span style="padding:16px 0 12px;color:#8E8981">Ring</span><span style="padding:16px 0 12px;color:#8E8981">Forecast</span><span style="padding:16px 0 12px;box-shadow:inset 0 -2px 0 #C9A55A">Corrections</span>
+  </div>
+  <div style="padding:16px;display:flex;flex-direction:column;gap:24px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:Archivo;font-stretch:80%;font-weight:700;font-size:16px">Selected event</span><span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;color:#8E8981">EVT 07-114 · CONF 0.61</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 20px">
+        <sc-for list="{{ fields }}" as="f" hint-placeholder-count="6">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8E8981">{{ f.label }}</span>
+            <div style="display:flex;align-items:center;justify-content:space-between;height:32px;border-bottom:1px solid {{ f.line }};font-size:14px"><span>{{ f.value }}</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#8E8981" stroke-width="1.5"><path d="M3 4.5l3 3 3-3"></path></svg></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size:12px;color:#8E8981;line-height:1.45">Model saw a blocked jab. Changing Result to Landed updates Round 7 totals and the forecast.</div>
+      <div style="display:flex;gap:12px">
+        <button style="height:36px;padding:0 16px;border:0;background:#C9A55A;color:#0B0A09;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)">Save correction</button>
+        <button style="height:36px;padding:0 16px;border:1px solid #332F2A;background:transparent;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase">Cancel</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px"><span style="font-family:Archivo;font-stretch:80%;font-weight:700;font-size:16px">History</span><span style="font-family:'Martian Mono',monospace;font-size:11px;color:#8E8981">4 CORRECTIONS</span></div>
+      <sc-for list="{{ corrections }}" as="c" hint-placeholder-count="4">
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid #1A1816">
+          <span style="font-size:14px;display:flex;gap:8px;align-items:center"><span style="width:5px;height:5px;border-radius:50%;background:#C9A55A"></span>{{ c.what }}</span>
+          <a href="#" style="font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:#F1EEE8">Undo</a>
+          <span style="font-family:'Martian Mono',monospace;font-size:12px;padding-left:13px"><span style="color:#8E8981">{{ c.old }}</span> → {{ c.new }}</span>
+          <span style="font-family:'Martian Mono',monospace;font-size:11px;color:#8E8981;letter-spacing:.06em;text-align:right">{{ c.who }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const h = React.createElement;
+const C = { red:'#FF4D3D', blue:'#3C8CFF', redDim:'rgba(255,77,61,0.14)', blueDim:'rgba(60,140,255,0.14)', text:'#F1EEE8', t2:'#8E8981', faint:'#6B665F', ghost:'#3C3834', line:'#26231F', strong:'#332F2A', grid:'rgba(241,238,232,0.06)', warn:'#E8A33A', gold:'#C9A55A', bg2:'#141311' };
+const MONO = "'Martian Mono', monospace";
+const RT=[58,62,55,61,49,66,70,52,57,63,59,68], RL=[18,21,17,22,15,24,26,16,19,23,20,25], RP=[7,9,6,10,6,11,14,6,8,10,8,12];
+const BT=[64,59,61,57,60,53,48,62,58,55,60,52], BL=[20,19,22,18,21,16,13,23,18,17,19,15], BP=[8,7,9,7,8,6,4,9,7,6,7,5];
+const PLAY = 6 + 102/180;
+function rng(seed){let s=seed;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const T = (x,y,s,o) => h('text', Object.assign({x,y,fill:C.t2,fontFamily:MONO,fontSize:10}, o||{}), s);
+const svg = (w,H,k) => h('svg',{width:w,height:H,viewBox:`0 0 ${w} ${H}`,style:{display:'block',overflow:'visible'}},k);
+const dia = (key,x,y,s,fill) => h('path',{key,d:`M${x} ${y-s}L${x+s} ${y}L${x} ${y+s}L${x-s} ${y}Z`,fill});
+
+function mirror(w,H,act){
+  const k=[],cw=w/12,bw=Math.round(cw*.5),mid=H/2,sc=(mid-18)/72;
+  [-40,40].forEach((v,j)=>k.push(h('line',{key:'g'+j,x1:0,x2:w,y1:mid+v*sc,y2:mid+v*sc,stroke:C.grid})));
+  for(let i=0;i<12;i++){
+    const x=i*cw+(cw-bw)/2;
+    if(i===act) k.push(h('rect',{key:'a',x:i*cw+.5,y:.5,width:cw-1,height:H-1,fill:C.bg2,stroke:C.strong}));
+    const rt=RT[i]*sc,rl=RL[i]*sc,rp=RP[i]*sc,bt=BT[i]*sc,bl=BL[i]*sc,bp=BP[i]*sc;
+    k.push(h('rect',{key:'rt'+i,x:x+.5,y:mid-rt,width:bw-1,height:rt,fill:'none',stroke:C.red,strokeOpacity:.6}));
+    k.push(h('rect',{key:'rj'+i,x,y:mid-rl,width:bw,height:rl-rp,fill:C.red,fillOpacity:.45}));
+    k.push(h('rect',{key:'rp'+i,x,y:mid-rp,width:bw,height:rp,fill:C.red}));
+    k.push(h('rect',{key:'bt'+i,x:x+.5,y:mid,width:bw-1,height:bt,fill:'none',stroke:C.blue,strokeOpacity:.6}));
+    k.push(h('rect',{key:'bj'+i,x,y:mid+bp,width:bw,height:bl-bp,fill:C.blue,fillOpacity:.45}));
+    k.push(h('rect',{key:'bp'+i,x,y:mid,width:bw,height:bp,fill:C.blue}));
+    k.push(T(i*cw+cw/2,12,'R'+(i+1),{key:'l'+i,textAnchor:'middle',fill:i===act?C.text:C.t2}));
+  }
+  k.push(h('line',{key:'m',x1:0,x2:w,y1:mid,y2:mid,stroke:C.strong}));
+  return svg(w,H,k);
+}
+
+function timeline(w,H,simple){
+  const k=[],gap=6,sw=(w-gap*11)/12,lh=H-16,mid=lh/2,r=rng(7);
+  for(let i=0;i<12;i++){
+    const x0=i*(sw+gap);
+    k.push(h('rect',{key:'s'+i,x:x0,y:0,width:sw,height:lh,fill:C.bg2,stroke:i===6?C.strong:'none'}));
+    k.push(T(x0+3,H-3,'R'+(i+1),{key:'t'+i,fill:i===6?C.text:C.t2}));
+    if(simple) continue;
+    if(i%3===1) k.push(h('rect',{key:'c'+i,x:x0+sw*(.3+r()*.4),y:mid-4,width:6+r()*8,height:8,fill:C.t2,fillOpacity:.25}));
+    [[RT,RL,RP,C.red,-1],[BT,BL,BP,C.blue,1]].forEach(([Tt,Ll,Pp,col,dir],si)=>{
+      const n=Math.round(Tt[i]/2);
+      for(let j=0;j<n;j++){
+        const px=x0+3+r()*(sw-6),u=r(),pl=Ll[i]/Tt[i];
+        let hh,el;
+        if(u<pl){const pw=r()<Pp[i]/Ll[i];hh=pw?24+r()*14:9+r()*9;el={fill:col};}
+        else if(u<pl+.25){hh=6+r()*8;el={fill:'none',stroke:col,strokeWidth:1};}
+        else {hh=4+r()*6;el={fill:col,fillOpacity:.22};}
+        const y=dir<0?mid-3-hh:mid+3;
+        k.push(h('rect',Object.assign({key:si+'_'+i+'_'+j,x:px,y,width:el.stroke?2.5:1.5,height:hh},el)));
+      }
+    });
+  }
+  const kx=6*(sw+gap)+sw*(102/180);
+  k.push(h('line',{key:'mid',x1:0,x2:w,y1:mid,y2:mid,stroke:C.line}));
+  k.push(dia('kd',kx-3,simple?mid:7,5,C.red));
+  if(!simple){[[3,.4],[9,.7]].forEach(([ri,f],j)=>k.push(h('circle',{key:'gd'+j,cx:ri*(sw+gap)+sw*f,cy:mid,r:2.5,fill:C.gold})));}
+  k.push(h('line',{key:'ph',x1:kx,x2:kx,y1:-4,y2:lh+2,stroke:C.text,strokeWidth:1}));
+  k.push(h('rect',{key:'phh',x:kx-4,y:-6,width:8,height:4,fill:C.text}));
+  return svg(w,H,k);
+}
+
+function series(){
+  const K=[58,55,51,47,45,50,54,76,77,80,84,86,90],r=rng(3),pts=[];
+  for(let i=0;i<12;i++)for(let j=0;j<24;j++){const f=j/24;let p;
+    if(i===6){p=f<.57?54+f*1.6:73+(f-.57)/.43*3;} else p=K[i]+(K[i+1]-K[i])*f;
+    pts.push([i+f,p+(r()-.5)*2.6]);}
+  pts.push([12,90]); return pts;
+}
+const SER = series();
+const pAt = t => { let best=SER[0]; for(const s of SER){ if(s[0]<=t) best=s; } return best[1]; };
+
+function curve(w,H,playT,id){
+  const k=[],X=t=>t/12*w,Y=p=>(1-p/100)*H,mid=H/2;
+  const d='M'+SER.map(([t,p])=>X(t).toFixed(1)+','+Y(p).toFixed(1)).join('L');
+  k.push(h('defs',{key:'d'},
+    h('clipPath',{id:id+'t'},h('rect',{x:0,y:0,width:w,height:mid})),
+    h('clipPath',{id:id+'b'},h('rect',{x:0,y:mid,width:w,height:H-mid})),
+    h('pattern',{id:id+'h',width:4,height:4,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},h('rect',{width:2,height:4,fill:C.warn,fillOpacity:.5}))));
+  [25,75].forEach(v=>k.push(h('line',{key:'g'+v,x1:0,x2:w,y1:Y(v),y2:Y(v),stroke:C.grid})));
+  for(let i=1;i<12;i++) k.push(h('line',{key:'r'+i,x1:X(i),x2:X(i),y1:0,y2:H,stroke:C.line}));
+  for(let i=0;i<12;i++) k.push(T(X(i)+3,11,'R'+(i+1),{key:'rl'+i}));
+  k.push(h('rect',{key:'lock',x:X(6.57),y:0,width:X(27/180),height:H,fill:'url(#'+id+'h)'}));
+  const area=d+`L${w},${mid}L0,${mid}Z`;
+  k.push(h('path',{key:'at',d:area,fill:C.redDim,clipPath:`url(#${id}t)`}));
+  k.push(h('path',{key:'ab',d:area,fill:C.blueDim,clipPath:`url(#${id}b)`}));
+  k.push(h('line',{key:'m',x1:0,x2:w,y1:mid,y2:mid,stroke:C.t2,strokeDasharray:'3 3',strokeOpacity:.7}));
+  k.push(T(w+4,mid+3,'50',{key:'ml'}));
+  k.push(h('path',{key:'line',d,fill:'none',stroke:C.text,strokeWidth:2,strokeLinejoin:'round'}));
+  k.push(dia('kd',X(6.57),Y(64),5,C.red));
+  const px=X(playT),pp=pAt(playT),py=Y(pp);
+  k.push(h('line',{key:'ph',x1:px,x2:px,y1:0,y2:H,stroke:C.text,strokeOpacity:.8}));
+  k.push(h('circle',{key:'pd',cx:px,cy:py,r:3.5,fill:C.text}));
+  const tw=108,tx=Math.min(px+8,w-tw),ty=Math.max(py-26,16),c=6;
+  k.push(h('path',{key:'tag',d:`M${tx+c} ${ty}H${tx+tw}V${ty+20-c}L${tx+tw-c} ${ty+20}H${tx}V${ty+c}Z`,fill:'#1F1D1B',stroke:C.strong}));
+  k.push(T(tx+10,ty+14,'R '+Math.round(pp),{key:'tr',fill:C.red,fontWeight:600,fontSize:11}));
+  k.push(T(tx+58,ty+14,'B '+Math.round(100-pp),{key:'tb',fill:C.blue,fontWeight:600,fontSize:11}));
+  return svg(w,H,k);
+}
+
+function market(w){
+  const X=t=>t/12*w,k=[h('rect',{key:'o',x:0,y:0,width:w,height:12,fill:C.bg2})];
+  for(let i=1;i<12;i++) k.push(h('rect',{key:'b'+i,x:X(i)-2,y:0,width:4,height:12,fill:C.ghost}));
+  k.push(h('rect',{key:'l',x:X(6.57),y:0,width:Math.max(X(27/180),4),height:12,fill:C.warn,fillOpacity:.6}));
+  return svg(w,12,k);
+}
+
+function pressure(w,H){
+  const r=rng(11),mid=H/2,n=144,pts=[];
+  for(let i=0;i<=n;i++){const t=i/n*12;let v=Math.sin(t*1.3)*.35+(t>5?.35:-.1)+(r()-.5)*.5;pts.push([i/n*w,mid-Math.max(-1,Math.min(1,v))*(mid-4)]);}
+  const d='M0,'+mid+'L'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')+`L${w},${mid}Z`;
+  const k=[h('defs',{key:'d'},h('clipPath',{id:'pt'},h('rect',{x:0,y:0,width:w,height:mid})),h('clipPath',{id:'pb'},h('rect',{x:0,y:mid,width:w,height:mid})))];
+  for(let i=1;i<12;i++) k.push(h('line',{key:'r'+i,x1:i/12*w,x2:i/12*w,y1:0,y2:H,stroke:C.line}));
+  k.push(h('path',{key:'a',d,fill:C.red,fillOpacity:.5,clipPath:'url(#pt)'}));
+  k.push(h('path',{key:'b',d,fill:C.blue,fillOpacity:.5,clipPath:'url(#pb)'}));
+  k.push(h('line',{key:'m',x1:0,x2:w,y1:mid,y2:mid,stroke:C.strong}));
+  k.push(T(2,H+12,'R1',{key:'l1'}),T(w/2,H+12,'R7',{key:'l7',textAnchor:'middle'}),T(w,H+12,'R12',{key:'l12',textAnchor:'end'}));
+  return svg(w,H+14,k);
+}
+
+function distance(w,H){
+  const r=rng(5),pts=[],pts2=[];
+  for(let i=0;i<=96;i++){const t=i/96*12;const v=1.45+Math.sin(t*.9)*.18-(t>6?.12:0)+(r()-.5)*.14;pts.push([i/96*w,H-(v-.8)/1.2*H]);pts2.push(.08);}
+  const d='M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L');
+  const band='M'+pts.map(p=>p[0].toFixed(1)+','+(p[1]-6).toFixed(1)).join('L')+'L'+pts.slice().reverse().map(p=>p[0].toFixed(1)+','+(p[1]+6).toFixed(1)).join('L')+'Z';
+  const k=[];
+  for(let i=1;i<12;i++) k.push(h('line',{key:'r'+i,x1:i/12*w,x2:i/12*w,y1:0,y2:H,stroke:C.line}));
+  k.push(h('path',{key:'b',d:band,fill:C.text,fillOpacity:.08}));
+  k.push(h('path',{key:'l',d,fill:'none',stroke:C.text,strokeWidth:2}));
+  k.push(T(w+4,10,'2.0',{key:'a'}),T(w+4,H,'0.8',{key:'b2'}));
+  return svg(w,H,k);
+}
+
+function ring(S){
+  const k=[],m=14,s=S-2*m;
+  k.push(h('rect',{key:'r',x:m,y:m,width:s,height:s,fill:C.bg2,stroke:C.strong}));
+  k.push(h('rect',{key:'r2',x:m+8,y:m+8,width:s-16,height:s-16,fill:'none',stroke:C.line}));
+  [[m,m,C.red],[S-m,m,C.t2],[m,S-m,C.t2],[S-m,S-m,C.blue]].forEach(([x,y,f],i)=>k.push(h('rect',{key:'p'+i,x:x-5,y:y-5,width:10,height:10,fill:f})));
+  k.push(h('circle',{key:'c',cx:S/2,cy:S/2,r:S*.13,fill:'none',stroke:C.t2,strokeDasharray:'3 3'}));
+  [[30,26,1],[54,44,.65],[80,64,.35]].forEach(([rx,ry,o],i)=>k.push(h('ellipse',{key:'re'+i,cx:S*.55,cy:S*.45,rx,ry,transform:`rotate(-20 ${S*.55} ${S*.45})`,fill:'none',stroke:C.red,strokeOpacity:o,strokeWidth:1.5})));
+  [[20,16,1],[38,30,.65],[58,46,.35]].forEach(([rx,ry,o],i)=>k.push(h('ellipse',{key:'be'+i,cx:S*.3,cy:S*.7,rx,ry,transform:`rotate(30 ${S*.3} ${S*.7})`,fill:'none',stroke:C.blue,strokeOpacity:o,strokeWidth:1.5})));
+  
+  return svg(S,S+4,k);
+}
+
+class Component extends DCLogic {
+  renderVals(){
+    const pc=(a,b)=>(a/b*100).toFixed(1);
+    const rows=RT.map((_,i)=>({r:'R'+(i+1),rt:RT[i],rl:RL[i],rp:pc(RL[i],RT[i]),bt:BT[i],bl:BL[i],bp:pc(BL[i],BT[i]),
+      bg:i===6?'#262421':'transparent',ring:i===6?'inset 0 0 0 1px #332F2A':'none',rlFix:i===3,blEst:i===10}));
+    const tech=[['Jab',312,330],['Cross',168,151],['Hook',152,138],['Uppercut',52,46],['Overhand',36,24]];
+    const pNow=Math.round(pAt(PLAY));
+    return {
+      rows,
+      timelineDesk: timeline(796,120,false),
+      timelineMob: timeline(358,52,true),
+      mirrorDesk: mirror(426,200,6),
+      mirrorMob: mirror(358,170,6),
+      techniques: tech.map(([name,r,b])=>({name,r,b,rw:(r/330*100)+'%',bw:(b/330*100)+'%'})),
+      impacts:[
+        ['R7 1:42','RED','Right hook','HEAD','0.94'],['R7 1:39','RED','Left hook','BODY','0.81'],['R4 2:11','BLUE','Right uppercut','HEAD','0.78'],
+        ['R10 0:47','RED','Cross','HEAD','0.74'],['R2 2:58','BLUE','Overhand right','HEAD','0.71'],['R7 2:20','RED','Cross','HEAD','0.70'],
+        ['R9 1:05','BLUE','Left hook','BODY','0.66'],['R12 2:31','RED','Right hook','BODY','0.64'],['R5 0:33','BLUE','Cross','HEAD','0.61'],['R11 1:50','RED','Uppercut','HEAD','0.60']
+      ].map(([t,side,k,tg,v])=>({t,side,k,tg,v,c:side==='RED'?C.red:C.blue})),
+      ringMap: ring(300),
+      pressure: pressure(426,80),
+      distance: distance(400,64),
+      methods:[['RED KO/TKO',31,C.red],['RED DECISION',25,C.red],['RED OTHER',2,C.red],['BLUE KO/TKO',17,C.blue],['BLUE DECISION',21,C.blue],['BLUE OTHER',1,C.blue]]
+        .map(([label,v,c])=>({label,v:v+' %',c,w:(v/35*100)+'%'})),
+      stopRounds:[2,3,4,5,5,6,6,5,5,4,3,3].map(v=>({v,h:(v/49*58)+'px'})),
+      why:[
+        {c:C.red,t:'Red lands 9 more power punches per round on average over his last 8 bouts.',v:'+7.1'},
+        {c:C.red,t:'Blue absorbed 31 % of body shots thrown at him, the highest rate in his last 5 bouts.',v:'+4.4'},
+        {c:C.blue,t:'Blue has a 6 cm reach advantage and wins 64 % of rounds fought at range.',v:'−3.8'},
+        {c:C.red,t:'Red’s output stays above 55 per round into the championship rounds.',v:'+3.2'},
+        {c:C.blue,t:'Blue has not been stopped in 20 pro bouts.',v:'−2.9'}
+      ],
+      pNow, pBlue: 100-pNow,
+      curve: curve(400,200,PLAY,'cv'),
+      market: market(340),
+      fields:[['Corner','Red'],['Type','Jab'],['Target','Head'],['Result','Blocked → Landed'],['Round','7'],['Time','1:38.6']].map(([label,value],i)=>({label,value,line:i===3?'#C9A55A':'#332F2A'})),
+      corrections:[
+        {what:'R7 · Red jab result',old:'Blocked',new:'Landed',who:'J. SOMMER · 15 SEP 09:12'},
+        {what:'R4 · Red landed count',old:'21',new:'22',who:'J. SOMMER · 15 SEP 09:05'},
+        {what:'R3 · Clinch end time',old:'2:14.0',new:'2:16.8',who:'L. ARSLAN · 14 SEP 23:41'},
+        {what:'R1 · Blue strike type',old:'Hook',new:'Overhand',who:'L. ARSLAN · 14 SEP 23:30'}
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

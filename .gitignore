@@ -1,0 +1,11 @@
+# Geheimnisse
+.env*
+
+# Eigene Git Repositories im Planungsordner (Spec 0001)
+backend/
+web/
+ml/
+
+# Werkzeuge
+.qodo/
+.DS_Store

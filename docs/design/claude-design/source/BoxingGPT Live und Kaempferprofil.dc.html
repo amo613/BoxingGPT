@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Martian+Mono:wght@100..800&amp;display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;background:#161513;color:#F1EEE8;font-family:Archivo,sans-serif;font-variant-numeric:tabular-nums slashed-zero;-webkit-font-smoothing:antialiased}a{color:#F1EEE8;text-decoration-color:#332F2A}a:hover{color:#D9BA76}button{font:inherit;color:inherit}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;gap:80px;padding:80px;align-items:flex-start">
+
+<div data-screen-label="Live Übersicht Desktop" style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8E8981">Live · Übersicht · Desktop 1440 · Profi und Amateur</div>
+<div style="width:1440px;background:#0B0A09;display:flex;flex-direction:column">
+  <div style="height:56px;display:flex;align-items:center;gap:32px;padding:0 28px;border-bottom:1px solid #26231F">
+    <span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:24px">BOXINGGPT</span>
+    <div style="display:flex;gap:24px;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#8E8981">
+      <span style="display:flex;gap:8px;align-items:center;color:#F1EEE8;padding:19px 0 17px;box-shadow:inset 0 -2px 0 #C9A55A"><span style="width:6px;height:6px;border-radius:50%;background:#F1EEE8;box-shadow:0 0 0 3px rgba(241,238,232,0.18)"></span>Live</span>
+      <span style="padding:19px 0 17px">Upcoming</span><span style="padding:19px 0 17px">Fighters</span><span style="padding:19px 0 17px">Events</span>
+    </div>
+    <span style="flex:1"></span>
+    <span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;color:#8E8981">EN · DE</span>
+    <button style="height:36px;padding:0 16px;border:1px solid #332F2A;background:transparent;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase">Sign in</button>
+  </div>
+
+  <div style="padding:32px 28px 0;display:flex;align-items:flex-end;gap:24px">
+    <h1 style="margin:0;font-family:Archivo;font-stretch:62%;font-weight:900;font-size:72px;line-height:.8;text-transform:uppercase;letter-spacing:-.02em">Live now</h1>
+    <span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;color:#8E8981;padding-bottom:4px">6 BOUTS LIVE · 4 EVENTS · 28 OCT 2026 21:48 CET</span>
+  </div>
+
+  <a href="BoxingGPT Live und Oeffentlich.dc.html" style="margin:24px 28px 0;display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:48px;padding:24px 0;border-top:1px solid #26231F;border-bottom:1px solid #26231F;text-decoration:none;color:#F1EEE8">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;gap:16px;align-items:center;font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;color:#8E8981">
+        <span style="background:#1F1D1B;padding:4px 10px;color:#F1EEE8;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)">PRO · MAIN EVENT</span>
+        <span>HAMBURG FIGHT NIGHT · HALLE SIEBEN · LIGHT HEAVY · 10 × 3 MIN</span>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:end">
+        <div style="display:flex;gap:12px"><span style="width:3px;background:#FF4D3D"></span><div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">RED</span><span style="font-family:Archivo;font-stretch:64%;font-weight:900;font-size:40px;line-height:.9;text-transform:uppercase">Leon Hartmann</span><span style="font-family:'Martian Mono',monospace;font-size:13px;font-weight:600">12-0-0 <span style="color:#8E8981;font-weight:400">· 9 KO · GER</span></span></div></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:4px"><span style="display:flex;gap:6px;align-items:center;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.08em"><span style="width:6px;height:6px;border-radius:50%;background:#F1EEE8;box-shadow:0 0 0 3px rgba(241,238,232,0.18)"></span>LIVE</span><span style="font-family:'Martian Mono',monospace;font-size:24px;font-weight:600">R6 1:12</span><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">OF 10</span></div>
+        <div style="display:flex;gap:12px;justify-content:flex-end;text-align:right"><div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">BLUE</span><span style="font-family:Archivo;font-stretch:64%;font-weight:900;font-size:40px;line-height:.9;text-transform:uppercase">Arturo Salas</span><span style="font-family:'Martian Mono',monospace;font-size:13px;font-weight:600"><span style="color:#8E8981;font-weight:400">MEX · 10 KO ·</span> 15-4-1</span></div><span style="width:3px;background:#3C8CFF"></span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid #26231F;padding-top:16px">
+        <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">LANDED</span><span style="font-family:'Martian Mono',monospace;font-size:14px;font-weight:600"><span style="color:#FF4D3D">97</span> · <span style="color:#3C8CFF">71</span></span></div>
+        <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">POWER ACC</span><span style="font-family:'Martian Mono',monospace;font-size:14px;font-weight:600"><span style="color:#FF4D3D">44 %</span> · <span style="color:#3C8CFF">31 %</span></span></div>
+        <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">KNOCKDOWNS</span><span style="font-family:'Martian Mono',monospace;font-size:14px;font-weight:600"><span style="color:#FF4D3D">1</span> · <span style="color:#3C8CFF">0</span></span></div>
+        <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">WATCHING</span><span style="font-family:'Martian Mono',monospace;font-size:14px;font-weight:600">4 812</span></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end">
+        <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">RED WIN PROBABILITY</span><span style="font-family:'Martian Mono',monospace;font-size:96px;font-weight:600;line-height:.9;letter-spacing:-.04em;color:#FF4D3D">67<span style="font-size:36px">%</span></span></div>
+        <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;padding-bottom:6px"><span style="font-family:'Martian Mono',monospace;font-size:24px;font-weight:600;color:#3C8CFF">30 %</span><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">BLUE · DRAW 3 %</span></div>
+      </div>
+      {{ featCurve }}
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;color:#8E8981">MARKET OPEN · UPDATED 0.4 S AGO</span>
+        <span style="height:40px;padding:0 20px;display:flex;align-items:center;background:#C9A55A;color:#0B0A09;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)">Watch live</span>
+      </div>
+    </div>
+  </a>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding:32px 28px 48px">
+    <sc-for list="{{ columns }}" as="col" hint-placeholder-count="2">
+      <div style="display:flex;flex-direction:column;gap:0;min-width:0">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;border-bottom:1px solid #332F2A">
+          <span style="font-family:Archivo;font-stretch:62%;font-weight:900;font-size:40px;line-height:.9;text-transform:uppercase">{{ col.title }}</span>
+          <span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;color:#8E8981">{{ col.meta }}</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;padding:16px 0 4px;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981"><span style="width:6px;height:6px;border-radius:50%;background:#F1EEE8;box-shadow:0 0 0 3px rgba(241,238,232,0.18)"></span>LIVE NOW</div>
+        <sc-for list="{{ col.live }}" as="b" hint-placeholder-count="3">
+          <a href="BoxingGPT Live und Oeffentlich.dc.html" style="display:flex;flex-direction:column;gap:10px;padding:14px 8px;margin:0 -8px;border-bottom:1px solid #1A1816;text-decoration:none;color:#F1EEE8" style-hover="background:#191816">
+            <div style="display:flex;gap:12px;align-items:center;font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.08em;color:#8E8981">
+              <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ b.event }}</span><span style="flex:1"></span>
+              <span style="white-space:nowrap;color:#F1EEE8;font-weight:600">{{ b.clock }}</span><span style="white-space:nowrap">/ {{ b.of }}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) 240px minmax(0,1fr);gap:16px;align-items:center">
+              <div style="display:flex;gap:10px;align-items:center;min-width:0"><span style="width:3px;height:32px;background:#FF4D3D;flex:none"></span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ b.red }}</span><span style="font-family:'Martian Mono',monospace;font-size:11px;color:#8E8981;white-space:nowrap">{{ b.rr }}</span></div></div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div style="display:flex;gap:2px;height:6px"><div style="background:#FF4D3D;width:{{ b.rw }}"></div><div style="background:#3C3834;width:{{ b.dw }}"></div><div style="background:#3C8CFF;width:{{ b.bw }}"></div></div>
+                <div style="display:flex;justify-content:space-between;font-family:'Martian Mono',monospace;font-size:12px;font-weight:600"><span style="color:#FF4D3D">{{ b.rp }}</span><span style="font-size:10px;font-weight:400;letter-spacing:.06em;white-space:nowrap;padding:0 8px;color:{{ b.noteC }}">{{ b.note }}</span><span style="color:#3C8CFF">{{ b.bp }}</span></div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;justify-content:flex-end;text-align:right;min-width:0"><div style="display:flex;flex-direction:column;gap:2px;align-items:flex-end;min-width:0"><span style="font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ b.blue }}</span><span style="font-family:'Martian Mono',monospace;font-size:11px;color:#8E8981;white-space:nowrap">{{ b.br }}</span></div><span style="width:3px;height:32px;background:#3C8CFF;flex:none"></span></div>
+            </div>
+          </a>
+        </sc-for>
+        <div style="padding:24px 0 4px;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">LATER TODAY</div>
+        <sc-for list="{{ col.later }}" as="b" hint-placeholder-count="2">
+          <div style="display:grid;grid-template-columns:56px minmax(0,1fr) 120px;gap:12px;height:40px;align-items:center;border-bottom:1px solid #1A1816;font-size:14px">
+            <span style="font-family:'Martian Mono',monospace;font-size:12px;font-weight:600">{{ b.t }}</span>
+            <span style="display:flex;gap:8px;align-items:center;min-width:0"><span style="width:3px;height:12px;background:#FF4D3D;flex:none"></span><span style="white-space:nowrap">{{ b.red }}</span><span style="font-family:'Martian Mono',monospace;font-size:10px;color:#8E8981">VS</span><span style="white-space:nowrap">{{ b.blue }}</span><span style="width:3px;height:12px;background:#3C8CFF;flex:none"></span></span>
+            <span style="font-family:'Martian Mono',monospace;font-size:11px;text-align:right;color:#8E8981">PRE FIGHT <span style="color:#FF4D3D;font-weight:600">{{ b.p }}</span></span>
+          </div>
+        </sc-for>
+        <div style="padding:24px 0 4px;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">JUST FINISHED</div>
+        <sc-for list="{{ col.done }}" as="b" hint-placeholder-count="2">
+          <a href="BoxingGPT Kampfanalyse.dc.html" style="display:grid;grid-template-columns:56px minmax(0,1fr) 120px;gap:12px;height:40px;align-items:center;border-bottom:1px solid #1A1816;font-size:14px;text-decoration:none;color:#F1EEE8" style-hover="background:#191816">
+            <span style="font-family:'Martian Mono',monospace;font-size:12px;color:#8E8981">{{ b.t }}</span>
+            <span style="display:flex;gap:8px;align-items:center;min-width:0"><span style="width:3px;height:12px;background:#FF4D3D;flex:none"></span><span style="white-space:nowrap">{{ b.red }}</span><span style="font-family:'Martian Mono',monospace;font-size:10px;color:#8E8981">VS</span><span style="white-space:nowrap">{{ b.blue }}</span><span style="width:3px;height:12px;background:#3C8CFF;flex:none"></span></span>
+            <span style="font-family:'Martian Mono',monospace;font-size:12px;font-weight:600;text-align:right">{{ b.res }}</span>
+          </a>
+        </sc-for>
+        <span style="padding-top:12px;font-size:12px;color:#8E8981">{{ col.foot }}</span>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</div>
+
+<div data-screen-label="Live Übersicht Mobile" style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8E8981">Live · Handy · Tab Pro</div>
+<div style="width:390px;background:#0B0A09;display:flex;flex-direction:column">
+  <div style="height:48px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid #26231F"><span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:20px">BOXINGGPT</span><span style="flex:1"></span><span style="font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase">Sign in</span></div>
+  <div style="padding:20px 16px 12px;display:flex;flex-direction:column;gap:8px">
+    <h1 style="margin:0;font-family:Archivo;font-stretch:62%;font-weight:900;font-size:48px;line-height:.8;text-transform:uppercase">Live now</h1>
+    <span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">6 BOUTS LIVE · 4 EVENTS</span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;margin:0 16px;border:1px solid #26231F;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-align:center">
+    <span style="padding:13px 0;background:#262421">Pro · 3</span><span style="padding:13px 0;color:#8E8981">Amateur · 3</span>
+  </div>
+  <a href="BoxingGPT Live und Oeffentlich.dc.html" style="margin:16px 16px 0;display:flex;flex-direction:column;gap:10px;padding-bottom:16px;border-bottom:1px solid #26231F;text-decoration:none;color:#F1EEE8">
+    <div style="aspect-ratio:16 / 9;background:repeating-linear-gradient(135deg,#141311 0 10px,#121110 10px 20px);border:1px solid #26231F;position:relative;display:flex;align-items:center;justify-content:center"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">LIVE STREAM PREVIEW</span><span style="position:absolute;top:8px;left:8px;display:flex;gap:6px;align-items:center;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em"><span style="width:6px;height:6px;border-radius:50%;background:#F1EEE8;box-shadow:0 0 0 3px rgba(241,238,232,0.18)"></span>R6 1:12 / 10</span></div>
+    <div style="display:flex;justify-content:space-between;font-family:Archivo;font-stretch:64%;font-weight:900;font-size:24px;line-height:.95;text-transform:uppercase"><span style="display:flex;gap:8px;align-items:center"><span style="width:3px;height:20px;background:#FF4D3D"></span>Hartmann</span><span style="display:flex;gap:8px;align-items:center">Salas<span style="width:3px;height:20px;background:#3C8CFF"></span></span></div>
+    <div style="display:flex;gap:2px;height:6px"><div style="width:67%;background:#FF4D3D"></div><div style="width:3%;background:#3C3834"></div><div style="width:30%;background:#3C8CFF"></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Martian Mono',monospace;font-size:40px;font-weight:600;line-height:1;color:#FF4D3D">67 %</span><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">DRAW 3 %</span><span style="font-family:'Martian Mono',monospace;font-size:16px;font-weight:600;color:#3C8CFF">30 %</span></div>
+  </a>
+  <sc-for list="{{ proLiveRest }}" as="b" hint-placeholder-count="2">
+    <a href="BoxingGPT Live und Oeffentlich.dc.html" style="padding:12px 16px;border-bottom:1px solid #1A1816;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#F1EEE8">
+      <div style="display:flex;justify-content:space-between;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.1em;color:#8E8981"><span>{{ b.eventShort }}</span><span style="color:#F1EEE8;font-weight:600">{{ b.clock }} / {{ b.of }}</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:600"><span style="display:flex;gap:8px;align-items:center"><span style="width:3px;height:14px;background:#FF4D3D"></span>{{ b.redShort }}</span><span style="display:flex;gap:8px;align-items:center">{{ b.blueShort }}<span style="width:3px;height:14px;background:#3C8CFF"></span></span></div>
+      <div style="display:flex;gap:2px;height:4px"><div style="background:#FF4D3D;width:{{ b.rw }}"></div><div style="background:#3C3834;width:{{ b.dw }}"></div><div style="background:#3C8CFF;width:{{ b.bw }}"></div></div>
+      <div style="display:flex;justify-content:space-between;font-family:'Martian Mono',monospace;font-size:12px;font-weight:600"><span style="color:#FF4D3D">{{ b.rp }}</span><span style="color:#3C8CFF">{{ b.bp }}</span></div>
+    </a>
+  </sc-for>
+  <div style="padding:20px 16px 4px;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">LATER TODAY</div>
+  <sc-for list="{{ proLater }}" as="b" hint-placeholder-count="2">
+    <div style="display:flex;gap:12px;align-items:center;height:44px;padding:0 16px;border-bottom:1px solid #1A1816;font-size:14px"><span style="font-family:'Martian Mono',monospace;font-size:12px;font-weight:600">{{ b.t }}</span><span>{{ b.redLast }} vs {{ b.blueLast }}</span><span style="flex:1"></span><span style="font-family:'Martian Mono',monospace;font-size:12px;color:#FF4D3D;font-weight:600">{{ b.p }}</span></div>
+  </sc-for>
+  <div style="height:24px"></div>
+</div>
+</div>
+
+<div data-screen-label="Kämpferprofil Desktop" style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8E8981">Kämpferprofil · Detail · Desktop 1440 · Kampfzeilen öffnen die Kampfanalyse</div>
+<div style="width:1440px;background:#0B0A09;display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-rows:52px auto">
+  <div style="grid-column:1 / 3;display:flex;align-items:center;gap:24px;padding:0 28px 0 16px;border-bottom:1px solid #26231F;background:#0F0E0D">
+    <span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:24px">BOXINGGPT</span><span style="flex:1"></span>
+    <div style="display:flex;align-items:center;gap:8px;width:300px;height:32px;border-bottom:1px solid #332F2A;color:#8E8981;font-size:13px"><span style="flex:1">Search fighters, bouts</span><span style="font-family:'Martian Mono',monospace;font-size:10px">/</span></div>
+    <div style="display:flex;font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;border:1px solid #26231F"><span style="padding:6px 8px;background:#262421">EN</span><span style="padding:6px 8px;color:#8E8981">DE</span></div>
+    <div style="width:28px;height:28px;background:#1F1D1B;display:flex;align-items:center;justify-content:center;font-family:'Martian Mono',monospace;font-size:10px">JS</div>
+  </div>
+  <div style="border-right:1px solid #26231F;background:#0F0E0D;display:flex;flex-direction:column;align-items:center;padding-top:12px;gap:4px">
+    <sc-for list="{{ navFighters }}" as="n" hint-placeholder-count="5"><div title="{{ n.label }}" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:{{ n.color }};background:{{ n.bg }};box-shadow:{{ n.bar }}">{{ n.icon }}</div></sc-for>
+  </div>
+
+  <div style="padding:20px 28px 56px;display:flex;flex-direction:column;gap:40px;min-width:0">
+    <div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8E8981;display:flex;gap:8px"><span>Fighters</span><span>/</span><span>Super middleweight</span><span>/</span><span style="color:#F1EEE8">Dario Kessler</span></div>
+
+    <div style="display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:32px;align-items:end">
+      <div style="width:200px;height:250px;background:#26231F;padding:1px;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)"><image-slot id="fighter-kessler-portrait" shape="rect" mask="polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)" placeholder="Fighter portrait" style="width:198px;height:248px;display:block;background:#141311"></image-slot></div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;gap:8px">
+          <span style="background:#1F1D1B;padding:4px 10px;font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;color:#8E8981;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)">PRO</span>
+          <span style="background:#1F1D1B;padding:4px 10px;font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;color:#8E8981;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)">ACTIVE</span>
+          <span style="background:#1F1D1B;padding:4px 10px;font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;color:#8E8981;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)">VERIFIED · BOXREC + BDB</span>
+        </div>
+        <h1 style="margin:0;font-family:Archivo;font-stretch:62%;font-weight:900;font-size:96px;line-height:.8;letter-spacing:-.035em;text-transform:uppercase">Dario Kessler</h1>
+        <span style="font-size:16px;color:#8E8981">“The Metronome” · Germany · Super middleweight · Orthodox</span>
+      </div>
+      <div style="display:flex;gap:48px;align-items:flex-end">
+        <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">RATING</span><span style="font-family:'Martian Mono',monospace;font-size:24px;font-weight:600">1712 <span style="color:#6B665F;font-size:14px;font-weight:400">±38</span></span><span style="font-family:'Martian Mono',monospace;font-size:11px;color:#8E8981">#4 SUPER MIDDLE · ▲ 1</span></div>
+        <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">RECORD W-L-D</span><span style="font-family:'Martian Mono',monospace;font-size:120px;font-weight:600;line-height:.9;letter-spacing:-.04em">21-2-0</span></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px;border-top:1px solid #26231F;border-bottom:1px solid #26231F;padding:16px 0">
+      <sc-for list="{{ bio }}" as="b" hint-placeholder-count="8">
+        <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">{{ b.l }}</span><span style="font-family:'Martian Mono',monospace;font-size:14px;font-weight:600">{{ b.v }}</span><span style="font-family:'Martian Mono',monospace;font-size:11px;color:{{ b.dc }}">{{ b.d }}</span></div>
+      </sc-for>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:48px">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:24px">Record</span>
+        <sc-for list="{{ methodRows }}" as="m" hint-placeholder-count="4">
+          <div style="display:grid;grid-template-columns:120px minmax(0,1fr) 32px;gap:12px;align-items:center">
+            <span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981;white-space:nowrap">{{ m.l }}</span>
+            <div style="height:10px;background:#141311"><div style="height:10px;background:{{ m.c }};width:{{ m.w }}"></div></div>
+            <span style="font-family:'Martian Mono',monospace;font-size:13px;font-weight:600;text-align:right">{{ m.v }}</span>
+          </div>
+        </sc-for>
+        <span style="font-size:13px;color:#8E8981">Both losses on points, never stopped. 67 % of wins inside the distance.</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:24px">Form</span><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">LAST 10 · NEWEST RIGHT</span></div>
+        <div style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px">
+          <sc-for list="{{ form }}" as="r" hint-placeholder-count="10">
+            <div style="display:flex;flex-direction:column;gap:4px"><div style="height:36px;border:{{ r.bd }};background:{{ r.bg }};display:flex;align-items:center;justify-content:center;font-family:'Martian Mono',monospace;font-size:13px;font-weight:600;color:{{ r.c }}">{{ r.res }}</div><span style="font-family:'Martian Mono',monospace;font-size:10px;color:#8E8981;text-align:center">{{ r.m }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:24px">Rating</span><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">LAST 10 BOUTS · BAND ±1 SD</span></div>
+        {{ ratingChart }}
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:24px">Career stats</span><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">9 ANALYSED BOUTS · 96 ROUNDS · VS SUPER MIDDLEWEIGHT AVERAGE</span></div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0">
+        <sc-for list="{{ career }}" as="s" hint-placeholder-count="8">
+          <div style="display:flex;flex-direction:column;gap:6px;padding:14px 16px 14px 0;border-top:1px solid #26231F">
+            <span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">{{ s.l }}</span>
+            <span style="font-family:'Martian Mono',monospace;font-size:32px;font-weight:600;line-height:1">{{ s.v }}<span style="font-size:14px;color:#6B665F;font-weight:400">{{ s.sd }}</span></span>
+            <div style="position:relative;height:6px;background:#141311;margin-top:4px"><div style="position:absolute;left:0;top:0;height:6px;background:#F1EEE8;width:{{ s.w }}"></div><div style="position:absolute;top:-3px;width:1px;height:12px;background:#8E8981;left:{{ s.avg }}"></div></div>
+            <span style="font-family:'Martian Mono',monospace;font-size:11px;color:#8E8981">{{ s.d }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:24px">By round</span><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">LANDED PER ROUND · BAND = SPREAD</span></div>
+        {{ byRound }}
+        <span style="font-size:14px;color:#8E8981">Output peaks in rounds 6 to 8 and stays above 17 landed into the championship rounds.</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:24px">Punch mix</span><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">SHARE OF THROWN · ACCURACY</span></div>
+        <sc-for list="{{ mix }}" as="m" hint-placeholder-count="5">
+          <div style="display:grid;grid-template-columns:84px minmax(0,1fr) 48px 48px;gap:12px;align-items:center;height:28px">
+            <span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">{{ m.n }}</span>
+            <div style="height:10px;background:#141311"><div style="height:10px;background:#FF4D3D;opacity:.9;width:{{ m.w }}"></div></div>
+            <span style="font-family:'Martian Mono',monospace;font-size:13px;font-weight:600;text-align:right">{{ m.s }}</span>
+            <span style="font-family:'Martian Mono',monospace;font-size:12px;color:#8E8981;text-align:right">{{ m.a }}</span>
+          </div>
+        </sc-for>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:8px">
+          <div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid #26231F;padding-top:10px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">HEAD · BODY</span><span style="font-family:'Martian Mono',monospace;font-size:14px;font-weight:600">74 % · 26 %</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid #26231F;padding-top:10px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">RING CENTER</span><span style="font-family:'Martian Mono',monospace;font-size:14px;font-weight:600">58 % <span style="color:#6B665F;font-weight:400">±6</span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px"><span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:24px">Bouts</span><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">23 BOUTS · 10 SHOWN · CLICK A ROW TO OPEN THE ANALYSIS</span></div>
+      <div style="display:grid;grid-template-columns:92px minmax(0,1.5fr) minmax(0,1fr) 44px 92px 118px 118px 64px 96px 16px;gap:12px;height:32px;align-items:center;border-bottom:1px solid #26231F;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">
+        <span>DATE ↓</span><span>OPPONENT</span><span>EVENT</span><span>RES</span><span>METHOD</span><span style="text-align:right">LANDED KESSLER</span><span style="text-align:right">LANDED OPP</span><span style="text-align:right">RATING</span><span style="text-align:right">ANALYSIS</span><span></span>
+      </div>
+      <sc-for list="{{ history }}" as="b" hint-placeholder-count="10">
+        <div style="display:flex;flex-direction:column;background:{{ b.bg }};box-shadow:{{ b.ring }}">
+          <a href="{{ b.href }}" style="display:grid;grid-template-columns:92px minmax(0,1.5fr) minmax(0,1fr) 44px 92px 118px 118px 64px 96px 16px;gap:12px;height:40px;align-items:center;border-bottom:1px solid #1A1816;font-size:14px;text-decoration:none;color:#F1EEE8" style-hover="background:#191816">
+            <span style="font-family:'Martian Mono',monospace;font-size:12px">{{ b.d }}</span>
+            <span style="display:flex;gap:8px;align-items:baseline;min-width:0"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ b.o }}</span><span style="font-family:'Martian Mono',monospace;font-size:11px;color:#8E8981;white-space:nowrap">{{ b.or }}</span></span>
+            <span style="font-size:13px;color:#8E8981;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ b.ev }}</span>
+            <span style="font-family:'Martian Mono',monospace;font-size:12px;font-weight:600;color:{{ b.rc }}">{{ b.r }}</span>
+            <span style="font-family:'Martian Mono',monospace;font-size:12px">{{ b.m }}</span>
+            <span style="font-family:'Martian Mono',monospace;font-size:12px;text-align:right;color:{{ b.sc }}">{{ b.ls }}</span>
+            <span style="font-family:'Martian Mono',monospace;font-size:12px;text-align:right;color:{{ b.sc }}">{{ b.lo }}</span>
+            <span style="font-family:'Martian Mono',monospace;font-size:12px;font-weight:600;text-align:right;color:{{ b.dc }}">{{ b.dr }}</span>
+            <span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.1em;text-align:right;color:{{ b.ac }}">{{ b.a }}</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#8E8981" stroke-width="1.5"><path d="M4.5 2.5l3.5 3.5-3.5 3.5"></path></svg>
+          </a>
+          <sc-if value="{{ b.open }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:360px minmax(0,1fr) auto;gap:32px;padding:20px 16px;border-bottom:1px solid #26231F;align-items:center">
+              <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">ROUND MIRROR · KESSLER RED, OKAFOR BLUE</span>{{ miniMirror }}</div>
+              <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px">
+                <sc-for list="{{ openStats }}" as="s" hint-placeholder-count="6">
+                  <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">{{ s.l }}</span><span style="font-family:'Martian Mono',monospace;font-size:14px;font-weight:600"><span style="color:#FF4D3D">{{ s.r }}</span> <span style="color:#8E8981;font-weight:400">·</span> <span style="color:#3C8CFF">{{ s.b }}</span></span></div>
+                </sc-for>
+              </div>
+              <a href="BoxingGPT Kampfanalyse.dc.html" style="height:40px;padding:0 20px;display:flex;align-items:center;background:#C9A55A;color:#0B0A09;text-decoration:none;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)">Open analysis</a>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+      <a href="#" style="padding-top:12px;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;align-self:flex-start">Show all 23 bouts</a>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px">
+      <div style="display:flex;flex-direction:column">
+        <span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:24px;padding-bottom:12px">Next bout</span>
+        <div style="display:flex;flex-direction:column;gap:10px;padding:14px 0;border-top:1px solid #26231F">
+          <span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;color:#8E8981">13 DEC 2026 · LANXESS ARENA, COLOGNE · 12 × 3 MIN</span>
+          <span style="font-size:16px;font-weight:600">vs Ilya Marchenko <span style="font-family:'Martian Mono',monospace;font-size:12px;color:#8E8981;font-weight:400">27-3-1 · REMATCH</span></span>
+          <div style="display:flex;gap:2px;height:6px"><div style="width:47%;background:#FF4D3D"></div><div style="width:4%;background:#3C3834"></div><div style="width:49%;background:#3C8CFF"></div></div>
+          <div style="display:flex;justify-content:space-between;font-family:'Martian Mono',monospace;font-size:12px;font-weight:600"><span style="color:#FF4D3D">KESSLER 47 % <span style="color:#6B665F;font-weight:400">±7</span></span><span style="color:#8E8981;font-weight:400;font-size:11px">DRAW 4 %</span><span style="color:#3C8CFF">49 % MARCHENKO</span></div>
+          <span style="font-size:13px;color:#8E8981">Marchenko won the first bout 115–113 on two cards, landing 37 % against 31 %.</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:24px;padding-bottom:12px">Sources</span>
+        <sc-for list="{{ sources }}" as="s" hint-placeholder-count="5">
+          <div style="display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid #1A1816"><span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">{{ s.f }}</span><span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.06em">{{ s.v }}</span></div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div data-screen-label="Kämpferprofil Mobile" style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8E8981">Kämpferprofil · Handy</div>
+<div style="width:390px;background:#0B0A09;display:flex;flex-direction:column">
+  <div style="height:48px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid #26231F;background:#0F0E0D"><span style="font-family:Archivo;font-stretch:68%;font-weight:900;font-size:20px">BOXINGGPT</span></div>
+  <div style="padding:24px 16px 20px;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid #26231F">
+    <div style="width:120px;height:150px;background:#26231F;padding:1px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)"><image-slot id="fighter-kessler-portrait-mobile" shape="rect" mask="polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)" placeholder="Portrait" style="width:118px;height:148px;display:block;background:#141311"></image-slot></div>
+    <span style="font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8E8981">PRO · GER · SUPER MIDDLE · ORTHODOX</span>
+    <h1 style="margin:0;font-family:Archivo;font-stretch:62%;font-weight:900;font-size:56px;line-height:.8;letter-spacing:-.035em;text-transform:uppercase">Dario<br>Kessler</h1>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;padding-top:6px"><span style="font-family:'Martian Mono',monospace;font-size:56px;font-weight:600;line-height:.9;letter-spacing:-.04em">21-2-0</span><span style="font-family:'Martian Mono',monospace;font-size:12px;text-align:right">1712 <span style="color:#6B665F">±38</span><br><span style="color:#8E8981">#4 · 14 KO</span></span></div>
+  </div>
+  <div style="display:flex;gap:20px;padding:0 16px;border-bottom:1px solid #26231F;font-family:Archivo;font-stretch:76%;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase"><span style="padding:14px 0 12px;color:#8E8981">Overview</span><span style="padding:14px 0 12px;box-shadow:inset 0 -2px 0 #C9A55A">Bouts</span><span style="padding:14px 0 12px;color:#8E8981">Stats</span><span style="padding:14px 0 12px;color:#8E8981">Sources</span></div>
+  <div style="padding:12px 16px;display:grid;grid-template-columns:repeat(10,1fr);gap:3px"><sc-for list="{{ form }}" as="r" hint-placeholder-count="10"><div style="height:28px;border:{{ r.bd }};background:{{ r.bg }};display:flex;align-items:center;justify-content:center;font-family:'Martian Mono',monospace;font-size:11px;font-weight:600;color:{{ r.c }}">{{ r.res }}</div></sc-for></div>
+  <sc-for list="{{ historyMob }}" as="b" hint-placeholder-count="7">
+    <a href="{{ b.href }}" style="display:grid;grid-template-columns:minmax(0,1fr) auto 12px;gap:4px 12px;align-items:center;padding:12px 16px;border-top:1px solid #1A1816;text-decoration:none;color:#F1EEE8">
+      <span style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ b.o }}</span>
+      <span style="font-family:'Martian Mono',monospace;font-size:12px;font-weight:600;text-align:right;justify-self:end;color:{{ b.rc }}">{{ b.r }} · {{ b.m }}</span>
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#8E8981" stroke-width="1.5" style="grid-row:1 / 3;grid-column:3"><path d="M4.5 2.5l3.5 3.5-3.5 3.5"></path></svg>
+      <span style="font-family:'Martian Mono',monospace;font-size:11px;color:#8E8981">{{ b.d }}</span>
+      <span style="font-family:'Martian Mono',monospace;font-size:11px;text-align:right;justify-self:end;color:{{ b.sc }}">{{ b.mob }}</span>
+    </a>
+  </sc-for>
+  <div style="height:60px;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #26231F;background:#0F0E0D;font-family:'Martian Mono',monospace;font-size:10px;text-transform:uppercase">
+    <sc-for list="{{ navFighters }}" as="n" hint-placeholder-count="5"><div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ n.color }};box-shadow:{{ n.barTop }}">{{ n.icon }}<span>{{ n.label }}</span></div></sc-for>
+  </div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const h = React.createElement;
+const C = { red:'#FF4D3D', blue:'#3C8CFF', redDim:'rgba(255,77,61,0.14)', blueDim:'rgba(60,140,255,0.14)', text:'#F1EEE8', t2:'#8E8981', faint:'#6B665F', ghost:'#3C3834', line:'#26231F', strong:'#332F2A', grid:'rgba(241,238,232,0.06)', bg2:'#141311', pos:'#6FD98A', neg:'#F2685C' };
+const MONO = "'Martian Mono', monospace";
+function rng(seed){let s=seed;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const T=(x,y,s,o)=>h('text',Object.assign({x,y,fill:C.t2,fontFamily:MONO,fontSize:10},o||{}),s);
+const svg=(w,H,k)=>h('svg',{width:w,height:H,viewBox:`0 0 ${w} ${H}`,style:{display:'block',overflow:'visible'}},k);
+const ic=(...c)=>h('svg',{width:20,height:20,viewBox:'0 0 20 20',fill:'none',stroke:'currentColor',strokeWidth:1.5},...c);
+const I={
+  Bouts:()=>ic(h('rect',{key:1,x:3,y:4,width:14,height:12}),h('line',{key:2,x1:10,y1:4,x2:10,y2:16})),
+  Fighters:()=>ic(h('circle',{key:1,cx:10,cy:7,r:3.5}),h('path',{key:2,d:'M3.5 17c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5'})),
+  Data:()=>ic(h('line',{key:1,x1:3,y1:5,x2:17,y2:5}),h('line',{key:2,x1:3,y1:10,x2:17,y2:10}),h('line',{key:3,x1:3,y1:15,x2:17,y2:15})),
+  Models:()=>ic(h('path',{key:1,d:'M10 3l7 7-7 7-7-7z'})),
+  Admin:()=>ic(h('rect',{key:1,x:3,y:3,width:14,height:14}),h('circle',{key:2,cx:10,cy:10,r:2.5}))
+};
+const nav=a=>Object.keys(I).map(k=>({label:k,icon:I[k](),color:k===a?'#C9A55A':C.t2,bg:k===a?'rgba(201,165,90,0.08)':'transparent',bar:k===a?'inset 2px 0 0 #C9A55A':'none',barTop:k===a?'inset 0 2px 0 #C9A55A':'none'}));
+
+function featCurve(w,H){
+  const K=[55,58,62,64,61,66,67.4],NOW=5+72/180,r=rng(9),pts=[],X=t=>t/10*w,Y=p=>(1-p/100)*H,mid=H/2,k=[];
+  for(let i=0;i<6;i++)for(let j=0;j<24;j++){const f=j/24;if(i+f>NOW)break;pts.push([i+f,K[i]+(K[i+1]-K[i])*f+(r()-.5)*3]);}
+  pts.push([NOW,67.4]);
+  const d='M'+pts.map(([t,p])=>X(t).toFixed(1)+','+Y(p).toFixed(1)).join('L');
+  k.push(h('defs',{key:'d'},h('clipPath',{id:'ft'},h('rect',{width:w,height:mid})),h('clipPath',{id:'fb'},h('rect',{y:mid,width:w,height:mid}))));
+  for(let i=1;i<10;i++) k.push(h('line',{key:'r'+i,x1:X(i),x2:X(i),y1:0,y2:H,stroke:C.line}));
+  for(let i=0;i<10;i++) k.push(T(X(i)+3,11,'R'+(i+1),{key:'l'+i,fill:i===5?C.text:i>5?C.ghost:C.t2}));
+  const area=d+`L${X(NOW)},${mid}L0,${mid}Z`;
+  k.push(h('path',{key:'a',d:area,fill:C.redDim,clipPath:'url(#ft)'}),h('path',{key:'b',d:area,fill:C.blueDim,clipPath:'url(#fb)'}));
+  k.push(h('line',{key:'m',x1:0,x2:w,y1:mid,y2:mid,stroke:C.t2,strokeDasharray:'3 3',strokeOpacity:.7}));
+  k.push(h('path',{key:'ln',d,fill:'none',stroke:C.text,strokeWidth:2}));
+  k.push(h('path',{key:'kd',d:`M${X(4.6)} ${Y(62)-5}l5 5-5 5-5-5z`,fill:C.red}));
+  k.push(h('circle',{key:'pt',cx:X(NOW),cy:Y(67.4),r:4,fill:C.text}));
+  return svg(w,H,k);
+}
+
+const HIST=[
+  ['14.09.2026','Marcus Okafor','18-1-1','Hamburg Fight Night','W','UD 12','246/720','221/689',24,'DONE'],
+  ['17.02.2026','Ilya Marchenko','27-3-1','Kyiv, Palace of Sports','L','SD 12','188/602','214/577',-11,'DONE'],
+  ['30.09.2025','Samir Haddad','9-1-0','Berlin, Max-Schmeling-Halle','W','TKO 4 2:41','112/236','41/198',9,'DONE'],
+  ['12.04.2025','Viktor Lang','23-4-0','Vienna, Stadthalle','W','UD 10','201/588','166/541',14,'DONE'],
+  ['08.11.2024','Ruben Costa','14-6-1','Munich, Zenith','W','KO 2 1:12','n/a','n/a',6,'NO VIDEO'],
+  ['15.06.2024','Jamal Pierce','17-2-0','Hamburg, Sporthalle','W','TKO 9 0:58','230/611','150/502',21,'DONE'],
+  ['02.02.2024','Andrzej Wolski','20-5-0','Gdańsk, Ergo Arena','L','UD 10','160/540','195/520',-13,'DONE'],
+  ['21.09.2023','Hugo Laurent','11-3-0','Düsseldorf, ISS Dome','W','KO 5 2:20','138/301','70/288',12,'RUNNING'],
+  ['13.05.2023','Fabio Neri','15-7-2','Leipzig, Arena','W','UD 10','214/602','158/566',10,'DONE'],
+  ['04.02.2023','Kemal Aydın','10-4-0','Hamburg, Edel-Optics','W','TKO 3 1:47','86/170','33/141',8,'DONE']
+];
+const RT=[58,62,55,61,49,66,70,52,57,63,59,68], RL=[18,21,17,22,15,24,26,16,19,23,20,25], BL=[20,19,22,18,21,16,13,23,18,17,19,15];
+
+function miniMirror(w,H){
+  const k=[],cw=w/12,bw=Math.round(cw*.5),mid=H/2,sc=(mid-4)/28;
+  for(let i=0;i<12;i++){const x=i*cw+(cw-bw)/2;
+    k.push(h('rect',{key:'r'+i,x,y:mid-RL[i]*sc,width:bw,height:RL[i]*sc,fill:C.red}));
+    k.push(h('rect',{key:'b'+i,x,y:mid,width:bw,height:BL[i]*sc,fill:C.blue}));}
+  k.push(h('line',{key:'m',x1:0,x2:w,y1:mid,y2:mid,stroke:C.strong}));
+  k.push(T(0,H+12,'R1',{key:'a'}),T(w,H+12,'R12',{key:'b',textAnchor:'end'}));
+  return svg(w,H+14,k);
+}
+
+function ratingChart(w,H){
+  const deltas=HIST.map(b=>b[8]).reverse();let v=1712-deltas.reduce((a,b)=>a+b,0);const vals=[v];deltas.forEach(d=>{v+=d;vals.push(v);});
+  const mn=1540,mx=1800,X=i=>i/(vals.length-1)*w,Y=x=>H-16-(x-mn)/(mx-mn)*(H-24),k=[];
+  [1650,1700].forEach(g=>k.push(h('line',{key:'g'+g,x1:0,x2:w,y1:Y(g),y2:Y(g),stroke:C.grid}),T(w+4,Y(g)+3,String(g),{key:'t'+g})));
+  const up=vals.map((x,i)=>[X(i),Y(Math.min(mx,x+50-i*2))]),dn=vals.map((x,i)=>[X(i),Y(Math.max(mn,x-50+i*2))]);
+  k.push(h('path',{key:'b',d:'M'+up.map(p=>p.join(',')).join('L')+'L'+dn.reverse().map(p=>p.join(',')).join('L')+'Z',fill:C.text,fillOpacity:.07}));
+  k.push(h('path',{key:'l',d:'M'+vals.map((x,i)=>X(i)+','+Y(x)).join('L'),fill:'none',stroke:C.text,strokeWidth:2}));
+  deltas.forEach((d,i)=>k.push(h('rect',{key:'p'+i,x:X(i+1)-3,y:Y(vals[i+1])-3,width:6,height:6,fill:d<0?C.bg2:C.text,stroke:d<0?'#958F87':'none'})));
+  k.push(T(0,H,"FEB '23",{key:'s'}),T(w,H,"SEP '26",{key:'e',textAnchor:'end'}));
+  return svg(w,H,k);
+}
+
+function byRound(w,H){
+  const v=[14.1,15.8,16.9,18.2,19.0,20.6,22.4,21.3,19.4,18.1,17.6,18.8],X=i=>i/11*w,Y=x=>H-14-(x-8)/18*(H-24),k=[];
+  [12,18,24].forEach(g=>k.push(h('line',{key:'g'+g,x1:0,x2:w,y1:Y(g),y2:Y(g),stroke:C.grid}),T(w+4,Y(g)+3,String(g),{key:'t'+g})));
+  const up=v.map((x,i)=>[X(i),Y(x+2.4+i*.12)]),dn=v.map((x,i)=>[X(i),Y(x-2.4-i*.12)]);
+  k.push(h('path',{key:'b',d:'M'+up.map(p=>p.join(',')).join('L')+'L'+dn.reverse().map(p=>p.join(',')).join('L')+'Z',fill:C.text,fillOpacity:.07}));
+  k.push(h('path',{key:'l',d:'M'+v.map((x,i)=>X(i)+','+Y(x)).join('L'),fill:'none',stroke:C.text,strokeWidth:2}));
+  v.forEach((x,i)=>k.push(T(X(i),H,'R'+(i+1),{key:'r'+i,textAnchor:i===0?'start':i===11?'end':'middle'})));
+  return svg(w,H,k);
+}
+
+const live=(event,eventShort,red,rr,blue,br,clock,of,rp,bp,note)=>{const dp=100-rp-bp;return{event,eventShort,red,rr,blue,br,clock,of,rp:rp+' %',bp:bp+' %',rw:rp+'%',dw:dp+'%',bw:bp+'%',
+  note:note||('DRAW '+dp+' %'),noteC:note?C.faint:C.t2,redShort:red.split(' ').slice(-1)[0],blueShort:blue.split(' ').slice(-1)[0]};};
+const later=(t,red,blue,p)=>({t,red,blue,p:p+' %',redLast:red.split(' ').slice(-1)[0],blueLast:blue.split(' ').slice(-1)[0]});
+
+class Component extends DCLogic {
+  renderVals(){
+    const proLive=[
+      live('HAMBURG FIGHT NIGHT · LIGHT HEAVY','HAMBURG · LIGHT HEAVY','Leon Hartmann','12-0-0 · GER','Arturo Salas','MEX · 15-4-1','R6 1:12','10',67,30),
+      live('OSAKA · EDION ARENA · SUPER BANTAM · TITLE','OSAKA · SUPER BANTAM','Yuki Tanaka','19-1-0 · JPN','Diego Morales','MEX · 24-3-0','R9 2:03','12',41,56),
+      live('ZAGREB · ARENA · WOMEN’S LIGHTWEIGHT','ZAGREB · WOMEN’S LIGHT','Ana Kovač','11-0-0 · CRO','Sara Lindqvist','SWE · 9-1-1','R3 0:40','10',52,45)
+    ];
+    const proLater=[later('22:30','Bogdan Petrov','Callum Reid',44),later('23:15','Ousmane Diallo','Matteo Ricci',61)];
+    return {
+      featCurve: featCurve(520,150),
+      proLiveRest: proLive.slice(1), proLater,
+      columns:[
+        {title:'Pro',meta:'3 LIVE · 2 LATER · 3 EVENTS',live:proLive,later:proLater,
+          done:[{t:'21:05',red:'Samir Haddad',blue:'Jakub Nowak',res:'Red TKO 5'},{t:'20:20',red:'Finn Albers',blue:'Rico Mendes',res:'Blue UD 6'}],
+          foot:'Pro bouts with a linked stream. Probabilities update after every event.'},
+        {title:'Amateur',meta:'3 LIVE · GERMAN CHAMPIONSHIPS, HALLE',live:[
+            live('ELITE MEN · 75 KG · SEMI-FINAL','ELITE MEN 75 KG','Emre Yıldız','41-8 · TSV HAMBURG','Noah Fischer','BC LEIPZIG · 37-11','R2 1:30','3',58,42,'PTS · NO DRAW'),
+            live('ELITE WOMEN · 60 KG · SEMI-FINAL','ELITE WOMEN 60 KG','Lea Brandt','28-5 · BSK DORTMUND','Mia Kowalski','SC BERLIN · 33-4','R3 2:10','3',35,65,'PTS · NO DRAW'),
+            live('ELITE MEN · 92 KG · QUARTER-FINAL','ELITE MEN 92 KG','Jonas Wehrle','34-6 · BC FREIBURG','Kai Brandt','PSV KIEL · 29-9','R1 0:22','3',50,50,'LOW CONFIDENCE')
+          ],
+          later:[later('22:10','Ahmet Kaya','Lukas Berger',55),later('22:35','Nina Hofmann','Clara Weiss',48)],
+          done:[{t:'21:22',red:'Tim Scholz',blue:'David Novak',res:'Red PTS 3:0'},{t:'21:04',red:'Selin Demir',blue:'Jana Roth',res:'Blue RSC 2'}],
+          foot:'Elite bouts only. Youth bouts and fighters under 18 are never shown.'}
+      ],
+      navFighters: nav('Fighters'),
+      bio:[
+        {l:'AGE',v:'29',d:'BORN 1997-03-02',dc:C.t2},{l:'HEIGHT',v:'185 CM',d:'+2 VS DIV AVG',dc:C.t2},{l:'REACH',v:'188 CM',d:'+3 VS DIV AVG',dc:C.t2},{l:'STANCE',v:'ORTHODOX',d:'',dc:C.t2},
+        {l:'GYM',v:'UNIVERSUM',d:'HAMBURG',dc:C.t2},{l:'TRAINER',v:'K. WEBER',d:'SINCE 2019',dc:C.t2},{l:'PRO SINCE',v:'2018',d:'AMATEUR 64-11',dc:C.t2},{l:'LAST BOUT',v:'14.09.2026',d:'44 DAYS AGO',dc:C.t2}
+      ],
+      methodRows:[['WIN KO/TKO',14,C.text],['WIN DECISION',7,C.text],['LOSS DECISION',2,'#958F87'],['LOSS KO/TKO',0,'#958F87']].map(([l,v,c])=>({l,v,c,w:(v/14*100)+'%'})),
+      form:HIST.slice().reverse().map(b=>Object.assign({res:b[4],m:b[5].split(' ')[0]},b[4]==='W'?{bg:'#262421',bd:'1px solid #262421',c:'#F1EEE8'}:{bg:'transparent',bd:'1px solid #958F87',c:'#958F87'})),
+      ratingChart: ratingChart(360,150),
+      career:[
+        ['THROWN / ROUND','60.0',' ±4.1',.60,.51,'DIV AVG 51.2'],['LANDED / ROUND','20.4',' ±2.8',.58,.45,'DIV AVG 15.9'],
+        ['JAB ACCURACY','22 %','',.22,.25,'DIV AVG 25 %'],['POWER ACCURACY','41 %','',.41,.33,'DIV AVG 33 %'],
+        ['LANDED ON HIM / RD','17.4',' ±2.6',.50,.45,'DIV AVG 15.9 · LOWER IS BETTER'],['DEFENCE','68 %','',.68,.66,'EVADED OR BLOCKED'],
+        ['BODY SHARE','26 %','',.26,.19,'DIV AVG 19 %'],['KNOCKDOWNS SCORED','11','',.55,.25,'IN 23 BOUTS · DIV AVG 5']
+      ].map(([l,v,sd,w,avg,d])=>({l,v,sd,w:(w*100)+'%',avg:(avg*100)+'%',d})),
+      byRound: byRound(640,190),
+      mix:[['JAB',43,'21 %'],['CROSS',23,'44 %'],['HOOK',21,'39 %'],['UPPERCUT',8,'36 %'],['OVERHAND',5,'28 %']].map(([n,s,a])=>({n,s:s+' %',a,w:(s/43*100)+'%'})),
+      history:HIST.map((b,i)=>({d:b[0],o:b[1],or:b[2],ev:b[3],r:b[4],m:b[5],ls:b[6],lo:b[7],dr:(b[8]>0?'+':'−')+Math.abs(b[8]),a:b[9],
+        rc:b[4]==='W'?C.text:'#958F87',dc:b[8]>0?C.text:'#958F87',sc:b[6]==='n/a'?C.faint:C.text,
+        ac:b[9]==='DONE'?C.t2:'#E8A33A',href:b[9]==='NO VIDEO'?'#':'BoxingGPT Kampfanalyse.dc.html',
+        open:i===0,bg:i===0?'#0F0E0D':'transparent',ring:i===0?'inset 0 0 0 1px #332F2A':'none'})),
+      historyMob:HIST.slice(0,7).map(b=>({d:b[0],o:'vs '+b[1],r:b[4],m:b[5].split(' ').slice(0,2).join(' '),rc:b[4]==='W'?C.text:'#958F87',
+        mob:b[6]==='n/a'?'n/a · NO VIDEO':'LANDED '+b[6].split('/')[0]+' · '+b[7].split('/')[0],sc:b[6]==='n/a'?C.faint:C.t2,
+        href:b[9]==='NO VIDEO'?'#':'BoxingGPT Kampfanalyse.dc.html'})),
+      miniMirror: miniMirror(360,84),
+      openStats:[{l:'LANDED',r:'246',b:'221'},{l:'ACCURACY',r:'34.2 %',b:'32.1 %'},{l:'POWER LANDED',r:'107',b:'83'},{l:'KNOCKDOWNS',r:'1',b:'0'},{l:'ROUNDS WON (MODEL)',r:'8',b:'4'},{l:'RING CENTER',r:'62 %',b:'41 %'}],
+      sources:[{f:'RECORD',v:'BOXREC · 15 SEP 2026'},{f:'HEIGHT',v:'BOXREC + PROMOTER · MATCH'},{f:'REACH',v:'PROMOTER ONLY'},{f:'BIRTH',v:'BDB LICENCE · VERIFIED'},{f:'STATS',v:'BOXINGGPT MODEL v0.4 · 9 BOUTS'}]
+    };
+  }
+}
+</script>
+</body>
+</html>
