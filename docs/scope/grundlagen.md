@@ -49,10 +49,10 @@ Die Umgebung, in der Modelle trainiert, gemessen, versioniert und für den Betri
 **Done when:** ein Modell lässt sich lokal trainieren, jedes Ergebnis ist mit Daten, Einstellungen und Messwerten nachvollziehbar gespeichert, und ein exportiertes Modell läuft im Backend außerhalb der Trainingsumgebung.
 **Spec:** A Fundament, gemeinsam mit Feature 1, 6 und 7
 - [x] Design it (spec): `/architect Fundament`
-- [ ] Build it: `/develop ML Werkbank`
-   - [ ] Umgebung, MLflow und DVC einrichten (AC-1, AC-2, AC-3, AC-8)
-   - [ ] Vertragstypen und Durchstich: Mini Modell trainieren, registrieren, exportieren, prüfen (AC-2, AC-4, AC-7)
-   - [ ] Veröffentlichen und im Rust Worker laden, Referenztest (AC-5, AC-6)
+- [x] Build it: `/develop ML Werkbank`
+   - [x] Umgebung, MLflow und DVC einrichten (AC-1, AC-2, AC-3, AC-8)
+   - [x] Vertragstypen und Durchstich: Mini Modell trainieren, registrieren, exportieren, prüfen (AC-2, AC-4, AC-7)
+   - [x] Veröffentlichen und im Rust Worker laden, Referenztest (AC-5, AC-6)
 - [ ] Verify it: `/check verify ML Werkbank`
 - [ ] Test it: `/test ML Werkbank`
 Spec [0001b](../specs/0001-fundament/0001-ml-werkbank.md) · Code: `ml/`, `backend/crates/vision/src/models.rs`
