@@ -16,7 +16,7 @@ pub const THUMB_H: usize = 27;
 const WIN: usize = 100;
 const STEP: usize = 50;
 const CTX: usize = 25;
-/// The shot model runs on the CPU: it keeps the GPU free and fails on CoreML.
+/// The shot model runs on the CPU (see [`crate::models::CPU_ONLY`]).
 pub const EP: Ep = Ep::Cpu;
 
 /// Streaming shot boundary detector.

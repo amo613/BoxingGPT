@@ -549,7 +549,9 @@ fn check_models(env: &Env) -> Result<()> {
     for (name, version) in &models_toml.models {
         let m = load(&env.model_dir, name, *version)?;
         for ep in [Ep::Cpu, Ep::CoreMl] {
-            if ep == Ep::CoreMl && (rt.ep != Ep::CoreMl || name == "shot-boundary") {
+            if ep == Ep::CoreMl
+                && (rt.ep != Ep::CoreMl || vision::models::CPU_ONLY.contains(&name.as_str()))
+            {
                 continue;
             }
             let tol = if ep == Ep::Cpu {

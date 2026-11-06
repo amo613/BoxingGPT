@@ -96,6 +96,10 @@ pub fn load(model_dir: &Path, name: &str, version: u32) -> Result<LoadedModel, V
     Ok(LoadedModel { dir, manifest })
 }
 
+/// Models that always run on the CPU: the shot model fails on CoreML and the
+/// strike model is tiny and differs on CoreML beyond its tolerance.
+pub const CPU_ONLY: [&str; 2] = ["shot-boundary", "strike-spotter"];
+
 /// Execution kind of the ONNX Runtime sessions.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Ep {
