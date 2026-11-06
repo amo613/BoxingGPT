@@ -1,0 +1,6 @@
+outs:
+- md5: 7eea1a1346bb693935605114798743ed.dir
+  size: 393130
+  nfiles: 21
+  hash: md5
+  path: labels

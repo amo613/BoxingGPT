@@ -1,0 +1,20 @@
+# strike-spotter v1 (Spec 0004a). Dataset list and split live in data/datasets/strike_seed_v1.json (DVC).
+dataset: data/datasets/strike_seed_v1.json
+dvc_files: [data/labels.dvc, data/datasets.dvc]
+model:
+  channels: 64
+  dilations: [1, 2, 4, 8, 16]
+  dropout: 0.1
+train:
+  steps: 4000
+  cv_steps: 2000
+  batch: 256
+  lr: 0.002
+  weight_decay: 0.01
+  pos_share: 0.3
+  focal_gamma: 2.0
+  cv_folds: 4
+  seed: 7
+export:
+  tolerance: 0.001
+  tolerance_coreml: 0.01

@@ -1,0 +1,722 @@
+[
+  {
+    "bout_video_id": "94cd4b28-a3f4-4e75-be21-c2ee8187b355",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/94cd4b28-a3f4-4e75-be21-c2ee8187b355/source.mp4",
+    "media_sha256": "c8c1281f747d45dc8889e06ef1b86a06d3daa3b4252608f52b6c13615ff6d6b2",
+    "url": "https://www.youtube.com/watch?v=41z4SImhHFE",
+    "title": "Deni Filipovic vs  Tolga Kunduraci  (-75Kg)",
+    "channel": "Alois Kraus",
+    "width": 1920,
+    "height": 1080,
+    "fps": 23.976,
+    "duration_s": 683.3,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Tolga Kunduraci",
+        "source": "germany_amateur",
+        "boxer_id": "1289342",
+        "stance": null
+      },
+      {
+        "name": "Deni Filipovic",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": null,
+      "location": null
+    },
+    "notes": "Feste erhöhte Kamera von der Tribüne, ganzer Ring sichtbar, keine Schnitte erkannt. Veranstaltung in Bayern (Banner 1. FC Nürnberg), Elite -75 kg, Upload 2025-11-13. Kampf beginnt kurz nach Videostart; Pause nach R1 vollständig sichtbar (ca. 3:10 bis 4:10, Kämpfer sitzt in der Ecke), spätere Pause wahrscheinlich vom Uploader gekürzt. Westen rot und blau, Ecke von Kunduraci im Titel nicht angegeben. Kunduraci ist in germany_amateur ohne Kampfliste, Kampf selbst steht nicht in den Daten."
+  },
+  {
+    "bout_video_id": "045e7a08-ee6e-4667-9757-23e258fc21d6",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/045e7a08-ee6e-4667-9757-23e258fc21d6/source.mp4",
+    "media_sha256": "1b715883accc8cd43d9e6f4ed526daf1286de0c0cb3e9477aa196b64ca8450fb",
+    "url": "https://www.youtube.com/watch?v=MyxqGJ_rFNQ",
+    "title": "Sultan Naeemi vs  Randy Botikali  (-70Kg)",
+    "channel": "Alois Kraus",
+    "width": 1920,
+    "height": 1080,
+    "fps": 23.976,
+    "duration_s": 665.3,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Randy Botikali",
+        "source": "germany_amateur",
+        "boxer_id": "1200264",
+        "stance": null
+      },
+      {
+        "name": "Sultan Naeemi",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": null,
+      "location": null
+    },
+    "notes": "Gleiche Veranstaltung und gleiche feste Tribünenkamera wie Kunduraci (Bayern, Banner 1. FC Nürnberg), Elite -70 kg, Upload 2025-11-13. Pause nach R1 sichtbar (ca. 3:10 bis 3:50, Kämpfer sitzt links in der Ecke), Pause nach R2 vom Uploader auf ca. 15 s gekürzt. Keine Schnitte erkannt. Kampf steht nicht in Botikalis Kampfliste."
+  },
+  {
+    "bout_video_id": "94fd88a1-61ad-4dc5-a7b6-414bbb9bd8d2",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/94fd88a1-61ad-4dc5-a7b6-414bbb9bd8d2/source.mp4",
+    "media_sha256": "e7fc508ff89a91f294e9851a159f18f60d4e8104b16f23002ddb2d52c4d3ecb4",
+    "url": "https://www.youtube.com/watch?v=dYridqs0bQI",
+    "title": "Ilyas Ismailov Boxclub Redtel rot vs. Rocco Leitmann blau Schwerin",
+    "channel": "Holger Redtel",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "duration_s": 597.8,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Rocco Leitmann",
+        "source": "germany_amateur",
+        "boxer_id": "1314156",
+        "stance": null
+      },
+      {
+        "name": "Ilyas Ismailov",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 3,
+      "round_length_s": null,
+      "result": null,
+      "location": null
+    },
+    "notes": "Referenzvideo für Tempotests: bewusst die YouTube-Fassung 1280x720 bei 30 fps geladen. Freiluftring bei Tageslicht (Sonnensegel, Häuserfassade, wechselnde Belichtung), Kamera am Ring, leichte Bewegungen, keine Schnitte. Leitmann blaue Ecke (Traktor Schwerin), Ismailov rote Ecke (Boxclub Redtel). Jugendkampf, Upload 2024-09-17; Pausen mit Trainern in der blauen Ecke bei ca. 3:40 und 6:05 sichtbar, Rundenlänge nach Pausenabstand eher 90 bis 120 s (nicht sicher)."
+  },
+  {
+    "bout_video_id": "9a9d8265-21da-4ae0-bc26-7c8590a04092",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/9a9d8265-21da-4ae0-bc26-7c8590a04092/source.mp4",
+    "media_sha256": "23e634605bddd889fbbd06cac34f8ae6c7c6d01abff9863bbd8f5353de22f033",
+    "url": "https://www.youtube.com/watch?v=SezOKIza-Io",
+    "title": "Ihksan Magomadov, Boxclub Redtel e.V., blaue Ecke  vs.  Hunter Nowlin, rote Ecke, GFC Rostock, 63kg",
+    "channel": "Holger Redtel",
+    "width": 2400,
+    "height": 1080,
+    "fps": 30.0,
+    "duration_s": 732.4,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Hunter Nowlin",
+        "source": "germany_amateur",
+        "boxer_id": "1278955",
+        "stance": null
+      },
+      {
+        "name": "Ihksan Magomadov",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 3,
+      "round_length_s": null,
+      "result": null,
+      "location": "Rostock (Veranstaltung GFC Rostock)"
+    },
+    "notes": "Halle mit Showlicht und dunklem Publikum, Kamera am Ring fast unbewegt, keine Schnitte. Erste ca. 80 s Einmarsch mit farbigem Licht. Nowlin rote Ecke (GFC Rostock), Magomadov blaue Ecke (Boxclub Redtel), 63 kg, Upload 2023-05-07. Bild 2400x1080 (20:9). Pausen bei ca. 4:35 und 9:10 sichtbar. In den Daten als 'Hunter Syperek-Nowlin' ohne Kampfliste."
+  },
+  {
+    "bout_video_id": "a568904c-8c1b-419d-933f-d543349e53f3",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/a568904c-8c1b-419d-933f-d543349e53f3/source.mp4",
+    "media_sha256": "f781d43c3afada37cc8f69bb0ec31c5df2cd9eaf69387e6054425d1eced522ed",
+    "url": "https://www.youtube.com/watch?v=iOZjgsEkcRQ",
+    "title": "Muslim Aliev blau BUS vs. Khas Akhmadov AEH LM Brandenburg Boxen, 26.03.2023 Eisenhüttenstadt",
+    "channel": "Holger Redtel",
+    "width": 2400,
+    "height": 1080,
+    "fps": 30.0,
+    "duration_s": 527.8,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Khas Akhmadov",
+        "source": "germany_amateur",
+        "boxer_id": "1493908",
+        "stance": null
+      },
+      {
+        "name": "Muslim Aliev",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2023-03-26",
+      "scheduled_rounds": 3,
+      "round_length_s": null,
+      "result": null,
+      "location": "Brandenburg, Eisenhüttenstadt (Landesmeisterschaft)"
+    },
+    "notes": "Feste Stativkamera hinter der roten Ecke, Kämpfer klein und zeitweise vom Eckpfosten verdeckt (schwieriger Fall). Akhmadov rote Ecke (AEH), Aliev blaue Ecke (BUS). Bild 2400x1080 (20:9), keine Schnitte. Pausen mit Trainer in der roten Ecke bei ca. 2:45 und 6:20. Kampf steht nicht in den Daten (dort nur U19-DM 2026)."
+  },
+  {
+    "bout_video_id": "19878a3d-e12d-480b-8399-785d3ea32379",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/19878a3d-e12d-480b-8399-785d3ea32379/source.mp4",
+    "media_sha256": "6b1f1fae1a90645a5fb8eb86dc046cca86645201d821f102dacb723ed16e7f23",
+    "url": "https://www.youtube.com/watch?v=PfYtqU8Liws",
+    "title": "Miakhdi Abukhanov rote Ecke Brandenburg/ BCR vs. Dietrich Herrmann Bayern blau/ DM Junioren 2023",
+    "channel": "Holger Redtel",
+    "width": 2400,
+    "height": 1080,
+    "fps": 30.0,
+    "duration_s": 615.0,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Dietrich Herrmann",
+        "source": "germany_amateur",
+        "boxer_id": "1231492",
+        "stance": null
+      },
+      {
+        "name": "Miakhdi Abukhanov",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 3,
+      "round_length_s": null,
+      "result": null,
+      "location": null
+    },
+    "notes": "Deutsche Meisterschaft Junioren 2023 (Upload 2023-04-22). Feste Stativkamera, magentafarbener Ringboden, Halle mit Galerie, keine Schnitte. Herrmann (Bayern) blaue Ecke, Abukhanov (Brandenburg) rote Ecke. Pausen mit Trainern in der blauen Ecke bei ca. 3:20 bis 4:00 und 7:30 bis 8:05. Bild 2400x1080 (20:9). Zuordnung über Namen und Gewichtsklasse: in den Daten 'Dietrich Hermann' (ein r, Halbschwer, 2023 Junior), Kampf selbst nicht in der Liste."
+  },
+  {
+    "bout_video_id": "23037ea0-224b-45d7-b9b3-4fb7187456ed",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/23037ea0-224b-45d7-b9b3-4fb7187456ed/source.mp4",
+    "media_sha256": "d99e53d5549d18bbdf7b3bf36408c289821a7545fee5d3ba2645babac870d3cb",
+    "url": "https://www.youtube.com/watch?v=2jnL9CTbe2Y",
+    "title": "Markt Erlbach Kampf 10",
+    "channel": "Media VDB",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 872.5,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Ahmed Sabir",
+        "source": "germany_amateur",
+        "boxer_id": "1472586",
+        "stance": null
+      },
+      {
+        "name": "Mohammad Bilal Ayyubi",
+        "source": "germany_amateur",
+        "boxer_id": "1472588",
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2026-03-28",
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": "W-UD 3/3 (Ahmed Sabir)",
+      "location": "Bayern, Markt Erlbach"
+    },
+    "notes": "Markt Erlbach Rangauhalle, Kampf 10. Aufzeichnung eines Livestreams: eine feste Kamera, Einblendungen (Titelkarte 0 bis 5 s, Profilkarten am Anfang, Namensleiste unten, Rundenanzeige oben rechts). Sabir rote Ecke, Ayyubi blaue Ecke. Pausen bei ca. 4:55 und 8:55 sichtbar. Rundenlänge aus Pausenabstand geschätzt."
+  },
+  {
+    "bout_video_id": "1efe9284-d0c0-4870-914b-30406676d8cd",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/1efe9284-d0c0-4870-914b-30406676d8cd/source.mp4",
+    "media_sha256": "61b90605bb702939fc90cd5d1e040b4fe4642cd2c8d153a5999fac035167c146",
+    "url": "https://www.youtube.com/watch?v=G7Z-rWP5C7U",
+    "title": "Markt Erlbach Kampf 24",
+    "channel": "Media VDB",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 1014.7,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Carson Spencer",
+        "source": "germany_amateur",
+        "boxer_id": "1472635",
+        "stance": null
+      },
+      {
+        "name": "Tamirlan Ermatov",
+        "source": "germany_amateur",
+        "boxer_id": "1472636",
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2026-03-28",
+      "scheduled_rounds": 3,
+      "round_length_s": null,
+      "result": "W-SD 3/3 (Carson Spencer)",
+      "location": "Bayern, Markt Erlbach"
+    },
+    "notes": "Markt Erlbach Rangauhalle, Kampf 24, gleiche feste Livestream-Kamera mit Einblendungen wie Kampf 10 (Titelkarte 0 bis 5 s, Namensleiste, Rundenanzeige). Spencer rote Ecke, Ermatov blaue Ecke, Mittelgewicht laut Einblendung. Keine Schnitte nach der Titelkarte."
+  },
+  {
+    "bout_video_id": "ba187f75-2310-4fd3-bc49-afe69ed0e2e5",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/ba187f75-2310-4fd3-bc49-afe69ed0e2e5/source.mp4",
+    "media_sha256": "b88c70e2bb10fba387563b84016a02ce397da5b55a8978effb8d3ee3d9e19165",
+    "url": "https://www.youtube.com/watch?v=ft3pSSvs1XI",
+    "title": "Markt Erlbach Kampf 08",
+    "channel": "Media VDB",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 897.8,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Kerem Arpa",
+        "source": "germany_amateur",
+        "boxer_id": "1472579",
+        "stance": null
+      },
+      {
+        "name": "Nico Müller",
+        "source": "germany_amateur",
+        "boxer_id": "1472580",
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2026-03-28",
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": "W-UD 3/3 (Kerem Arpa)",
+      "location": "Bayern, Markt Erlbach"
+    },
+    "notes": "Markt Erlbach Rangauhalle, Kampf 8, feste Livestream-Kamera mit Einblendungen. Müller rote Ecke, Arpa blaue Ecke (schwarzes Shirt). Pausen bei ca. 5:25 und 9:20 sichtbar. Rundenlänge aus Pausenabstand geschätzt."
+  },
+  {
+    "bout_video_id": "ec3aa1b4-5641-4f5d-8ec2-eb2013ad17a0",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/ec3aa1b4-5641-4f5d-8ec2-eb2013ad17a0/source.mp4",
+    "media_sha256": "df58d035f40f38799df126930a83563eb968a00392c108d81e6193aae3222040",
+    "url": "https://www.youtube.com/watch?v=sMiAq-eEUYE",
+    "title": "Markt Erlbach Kampf 17",
+    "channel": "Media VDB",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 745.9,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Nebojsa Kantar",
+        "source": "germany_amateur",
+        "boxer_id": "1013822",
+        "stance": null
+      },
+      {
+        "name": "Rainer Fuchs",
+        "source": "germany_amateur",
+        "boxer_id": "1472618",
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2026-03-28",
+      "scheduled_rounds": 3,
+      "round_length_s": null,
+      "result": "W-UD 3/3 (Nebojsa Kantar)",
+      "location": "Bayern, Markt Erlbach"
+    },
+    "notes": "Markt Erlbach Rangauhalle, Kampf 17, Superschwergewicht (ca. 100 kg), feste Livestream-Kamera mit Einblendungen. Kantar rote Ecke, Fuchs blaue Ecke. Pausen bei ca. 5:00 und 7:45 sichtbar, Rundenlänge nach Pausenabstand eher 120 s (nicht sicher)."
+  },
+  {
+    "bout_video_id": "34d963b4-c2dd-409e-812e-1eed823a5a8b",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/34d963b4-c2dd-409e-812e-1eed823a5a8b/source.mp4",
+    "media_sha256": "a6293d739f6776d751863d19dd561f80f447702c705c62561941852e61851844",
+    "url": "https://www.youtube.com/watch?v=6fL2qNXhlXQ",
+    "title": "Adam Deines VS Artur Beterbiev  FULL FIGHT",
+    "channel": "SES Boxing",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 2908.7,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Adam Deines",
+        "source": "germany_pro",
+        "boxer_id": "711755",
+        "stance": "southpaw"
+      },
+      {
+        "name": "Artur Beterbiev",
+        "source": "unmatched",
+        "boxer_id": "646981",
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2021-03-20",
+      "scheduled_rounds": 12,
+      "round_length_s": 180,
+      "result": "L-TKO 10/12 (Adam Deines)",
+      "location": "Moscow, Khodynka Ice Palace"
+    },
+    "notes": "Russische TV-Übertragung (Top-Rank-Ring, Uhr unten links) mit SES-Logo. R1 beginnt ca. 5:21. Deines Linksausleger, schwarze Hose 'ADAM'. Pausen enthalten (nach R1 ca. 50 s, danach ca. 60 s). Abbruch in R10. Gegner nicht in unseren Listen, boxer_id aus opponent_id."
+  },
+  {
+    "bout_video_id": "eb016c7f-4d77-4af7-9499-720dd094f285",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/eb016c7f-4d77-4af7-9499-720dd094f285/source.mp4",
+    "media_sha256": "67c12afda0f078fb54783eac46837050da16c2c712892de42109f57f2ad2e471",
+    "url": "https://www.youtube.com/watch?v=f39A673Yik0",
+    "title": "SES Box-Gala in Bochum: Hamsat Shadalov vs. Claudio Lionel Baldomir kompletter Kampf im Relive",
+    "channel": "SPORT BILD Fußball",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 1879.5,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Hamsat Shadalov",
+        "source": "germany_pro",
+        "boxer_id": "862388",
+        "stance": "southpaw"
+      },
+      {
+        "name": "Claudio Lionel Baldomir",
+        "source": "unmatched",
+        "boxer_id": "664761",
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2023-03-04",
+      "scheduled_rounds": 6,
+      "round_length_s": 180,
+      "result": "W-UD 6/6 (Hamsat Shadalov)",
+      "location": "Nordrhein-Westfalen, Bochum, RuhrCongress"
+    },
+    "notes": "SES-Gala Bochum (BILD-Übertragung, Re-Live). Shadalov Linksausleger. Kampf beginnt ca. 4:45, Bauchbinde mit Runde und Uhr unten rechts (in den Pausen ausgeblendet). Pausen enthalten. Hosen pink und schwarz."
+  },
+  {
+    "bout_video_id": "c8e9b1d4-e9f2-4e28-88f2-503389c3007b",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/c8e9b1d4-e9f2-4e28-88f2-503389c3007b/source.mp4",
+    "media_sha256": "70a94d7da86efef7f41ed37f8fba47ab728bf3a980bf1ac93234830577a5b2e7",
+    "url": "https://www.youtube.com/watch?v=xpQgpyBX2d8",
+    "title": "Sein letzter Kampf! Felix Sturm vs. Granit Stein 🥊💥",
+    "channel": "SPORT BILD Alles außer Fußball",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 4069.6,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Felix Sturm",
+        "source": "germany_pro",
+        "boxer_id": "31252",
+        "stance": "orthodox"
+      },
+      {
+        "name": "Granit Stein",
+        "source": "germany_pro",
+        "boxer_id": "681150",
+        "stance": "orthodox"
+      }
+    ],
+    "bout": {
+      "date": "2026-07-11",
+      "scheduled_rounds": 10,
+      "round_length_s": 180,
+      "result": "L-SD 10/10 (Felix Sturm)",
+      "location": "Baden-Württemberg, Stuttgart, Porsche-Arena"
+    },
+    "notes": "BILD-Übertragung aus der Porsche-Arena Stuttgart. Lange Vorberichte, R1 beginnt ca. 15:20; Rundenuhr unten rechts. Pausen vollständig (ca. 60 s). Beide Kämpfer in germany_pro. Hosen weiß und rot-weiß gemustert."
+  },
+  {
+    "bout_video_id": "8f22529e-fe1b-4cc7-a8b9-b2b70cb51baa",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/8f22529e-fe1b-4cc7-a8b9-b2b70cb51baa/source.mp4",
+    "media_sha256": "19890d5f3b5484ecb02f32208b506c771c504696718cb181283aa5a89fe480df",
+    "url": "https://www.youtube.com/watch?v=kip6rtmqDpM",
+    "title": "+++UNGLAUBLICHE KO-SCHLACHT+++ AGIT KABAYEL VS AGRON SMAKICI Europameisterschaft im Schwergewicht",
+    "channel": "SES Boxing",
+    "width": 1920,
+    "height": 1080,
+    "fps": 50.0,
+    "duration_s": 2182.6,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Agit Kabayel",
+        "source": "germany_pro",
+        "boxer_id": "575332",
+        "stance": "orthodox"
+      },
+      {
+        "name": "Agron Smakici",
+        "source": "unmatched",
+        "boxer_id": "574472",
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2023-03-04",
+      "scheduled_rounds": 12,
+      "round_length_s": 180,
+      "result": "W-TKO 3/12 (Agit Kabayel)",
+      "location": "Nordrhein-Westfalen, Bochum, RuhrCongress"
+    },
+    "notes": "SES-Übertragung Bochum, 1080p 50 fps. Kampf beginnt ca. 12:40 nach Hymnen und Einmarsch. Kabayel weiße Hose, Smakici rote Hose. Abbruch in R3, also R1 und R2 vollständig mit Pausen. Bauchbinde unten rechts."
+  },
+  {
+    "bout_video_id": "bcd78b76-4312-42c4-a42c-14ca5e4e72a1",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/bcd78b76-4312-42c4-a42c-14ca5e4e72a1/source.mp4",
+    "media_sha256": "3e4bd117f1fa9cc1dfde825d95d2580c11e3fb6efc6e770470386cce6bd40c58",
+    "url": "https://www.youtube.com/watch?v=F62FYDvgC-4",
+    "title": "Kampf in voller Länge: Roman Fress vs. Armend Xhoxhaj | Sport im Osten | MDR",
+    "channel": "Sport im Osten",
+    "width": 1920,
+    "height": 1080,
+    "fps": 50.0,
+    "duration_s": 3675.9,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Roman Fress",
+        "source": "germany_pro",
+        "boxer_id": "822843",
+        "stance": "orthodox"
+      },
+      {
+        "name": "Armend Xhoxhaj",
+        "source": "unmatched",
+        "boxer_id": "829793",
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2026-05-30",
+      "scheduled_rounds": 12,
+      "round_length_s": 180,
+      "result": "D-SD 12/12 (Roman Fress)",
+      "location": "Sachsen-Anhalt, Magdeburg, Messehalle"
+    },
+    "notes": "MDR 'Sport im Osten', Messehalle Magdeburg, 1080p 50 fps. R1 beginnt ca. 2:31, Uhr unten links 'Round x of 12'. Alle 12 Runden mit Pausen. Rückkampf am 2026-11-14 ist in den Daten bereits angesetzt (anderer Eintrag)."
+  },
+  {
+    "bout_video_id": "d31f948d-388f-4355-b19b-5334c8547aa5",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/d31f948d-388f-4355-b19b-5334c8547aa5/source.mp4",
+    "media_sha256": "502051953a48c198a0398b2b606253f5c47029539e8787d575dec638f2340702",
+    "url": "https://www.youtube.com/watch?v=LJiFpic6XpI",
+    "title": "Pacquiao vs Thurman FULL FIGHT: July 20, 2019 - PBC on FOX PPV",
+    "channel": "Premier Boxing Champions",
+    "width": 1920,
+    "height": 1080,
+    "fps": 29.97,
+    "duration_s": 3726.1,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Keith Thurman",
+        "source": "usa_pro",
+        "boxer_id": "426053",
+        "stance": "orthodox"
+      },
+      {
+        "name": "Manny Pacquiao",
+        "source": "unmatched",
+        "boxer_id": "6129",
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2019-07-20",
+      "scheduled_rounds": 12,
+      "round_length_s": 180,
+      "result": "L-SD 12/12 (Keith Thurman)",
+      "location": "Nevada, Las Vegas, MGM Grand, Grand Garden Arena"
+    },
+    "notes": "PBC on FOX PPV, MGM Grand Las Vegas, 29.97 fps. R1 beginnt ca. 9:16. Pacquiao Linksausleger (nicht in unseren Listen). Pausen mit Ecken, Statistikgrafiken und Studio-Einspielern. Thurman Niederschlag in R1."
+  },
+  {
+    "bout_video_id": "78279853-972e-43ec-a14f-dd92c4612cad",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/78279853-972e-43ec-a14f-dd92c4612cad/source.mp4",
+    "media_sha256": "c5aa0e632f75f6cd47f74caad3326bbcc1cb3717aa89004d977a42b4f7ed83aa",
+    "url": "https://www.youtube.com/watch?v=_WLMz2Wj5yc",
+    "title": "Dirrell vs Benavidez FULL FIGHT: September 28, 2019 - PBC on FOX PPV",
+    "channel": "Premier Boxing Champions",
+    "width": 1920,
+    "height": 1080,
+    "fps": 29.97,
+    "duration_s": 2709.8,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "David Benavidez",
+        "source": "usa_pro",
+        "boxer_id": "672259",
+        "stance": "orthodox"
+      },
+      {
+        "name": "Anthony Dirrell",
+        "source": "unmatched",
+        "boxer_id": "291908",
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2019-09-28",
+      "scheduled_rounds": 12,
+      "round_length_s": 180,
+      "result": "W-KO 9/12 (David Benavidez)",
+      "location": "California, Los Angeles, Staples Center"
+    },
+    "notes": "PBC on FOX PPV, Staples Center, 29.97 fps. R1 beginnt ca. 3:55. Benavidez rot-goldene Hose, Dirrell weiß-rote Hose. Pausen mit Grafiken ('ROUND 4' usw.) und Wiederholungen. KO in R9."
+  },
+  {
+    "bout_video_id": "e90cdfed-b04d-4b38-80be-e39cf3de3911",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/e90cdfed-b04d-4b38-80be-e39cf3de3911/source.mp4",
+    "media_sha256": "8baf0878667ec400a1fc888f441793c17b011e96b89f98e8201b35123b1061cb",
+    "url": "https://www.youtube.com/watch?v=u42EfGuF6Tg",
+    "title": "Golden Boy On ESPN: Ryan Garcia vs Jayson Velez (FULL FIGHT)",
+    "channel": "Golden Boy Boxing",
+    "width": 1920,
+    "height": 1080,
+    "fps": 29.97,
+    "duration_s": 3016.1,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Ryan Garcia",
+        "source": "usa_pro",
+        "boxer_id": "765995",
+        "stance": "orthodox"
+      },
+      {
+        "name": "Jayson Velez",
+        "source": "unmatched",
+        "boxer_id": "428653",
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2018-05-04",
+      "scheduled_rounds": 10,
+      "round_length_s": 180,
+      "result": "W-UD 10/10 (Ryan Garcia)",
+      "location": "California, Carson, StubHub Center"
+    },
+    "notes": "Golden Boy on ESPN, StubHub Center Carson, 29.97 fps. R1 beginnt ca. 5:20. Alle 10 Runden mit Pausen. In einzelnen Pausen kurze Werbe-Einblendungen mit verkleinertem Ringbild."
+  },
+  {
+    "bout_video_id": "4bd3c88e-b817-4625-a776-b460a7548e59",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/4bd3c88e-b817-4625-a776-b460a7548e59/source.mp4",
+    "media_sha256": "e83b1b61104c3d5b808773bf197a5a480d49534fcba295ac1e2ee61013a6b987",
+    "url": "https://www.youtube.com/watch?v=QASG4p5yrxI",
+    "title": "Wilder vs Fury 1 FULL FIGHT: PBC on Showtime - December 1, 2018",
+    "channel": "Premier Boxing Champions",
+    "width": 1920,
+    "height": 1080,
+    "fps": 59.94,
+    "duration_s": 3508.4,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Deontay Wilder",
+        "source": "usa_pro",
+        "boxer_id": "468841",
+        "stance": "orthodox"
+      },
+      {
+        "name": "Tyson Fury",
+        "source": "unmatched",
+        "boxer_id": "479205",
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2018-12-01",
+      "scheduled_rounds": 12,
+      "round_length_s": 180,
+      "result": "D-SD 12/12 (Deontay Wilder)",
+      "location": "California, Los Angeles, Staples Center"
+    },
+    "notes": "PBC on Showtime, Staples Center, 1080p 59.94 fps. R1 beginnt ca. 5:00, Rundenuhr unten rechts. Fury grün-goldene Hose, Wilder dunkle Hose. Niederschläge in R9 und R12. Alle 12 Runden mit Pausen."
+  },
+  {
+    "bout_video_id": "373fb9ac-f5f9-44ed-b495-3ffdd31fbfed",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/373fb9ac-f5f9-44ed-b495-3ffdd31fbfed/source.mp4",
+    "media_sha256": "fb0f482f5b4eb57b9173bb54f85dff046b5f9ab2bb5c6d98753ece947c01c118",
+    "url": "https://www.youtube.com/watch?v=QoLFysH6dLc",
+    "title": "FULL FIGHT! Shakur Stevenson dominates Robson Conceicao after being stripped of belts!",
+    "channel": "Sky Sports Boxing",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 3433.9,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Shakur Stevenson",
+        "source": "usa_pro",
+        "boxer_id": "790719",
+        "stance": "southpaw"
+      },
+      {
+        "name": "Robson Conceicao",
+        "source": "unmatched",
+        "boxer_id": "772975",
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2022-09-23",
+      "scheduled_rounds": 12,
+      "round_length_s": 180,
+      "result": "W-UD 12/12 (Shakur Stevenson)",
+      "location": "New Jersey, Newark, Prudential Center"
+    },
+    "notes": "ESPN/Top-Rank-Bild über Sky Sports (25 fps Fassung), Prudential Center Newark. R1 beginnt ca. 5:28, Uhr unten links 'Round x of 12'. Stevenson Linksausleger, dunkle Hose; Conceicao gelb-blaue Hose. Alle 12 Runden mit Pausen."
+  }
+]
