@@ -16,7 +16,7 @@ Der erste echte Weg durch alles: ein Video eines bekannten Kampfes rein, beide B
    - [ ] Schreiben und Kampfseite mit Sprung ins Video, Tempomessung (AC-2, AC-9, AC-11)
 - [ ] Verify it: `/check verify Kampfanalyse Durchstich`
 - [ ] Test it: `/test Kampfanalyse Durchstich`
-Spec [0004a](../specs/0004-bilderkennung/0004-ablauf-durchstich.md)
+Spec [0004a](../specs/0004-bilderkennung/0004-ablauf-durchstich.md) · Code: `backend/crates/{domain,media,vision,worker}`, `ml/scripts/strike_candidates.py`
 
 ## Slice 3: Lernen und Messen
 

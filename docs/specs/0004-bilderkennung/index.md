@@ -1,7 +1,7 @@
 # 0004. Bilderkennung: vom Video zu Ereignissen
 
 **Date**: 2026-10-30
-**Status**: Proposed
+**Status**: In Progress
 
 ## Summary
 

@@ -1,7 +1,7 @@
 # 0001. Fundament: Stack, ML Werkbank, Designsystem und interner Zugang
 
 **Date**: 2026-10-28
-**Status**: Proposed
+**Status**: In Progress
 
 ## Summary
 

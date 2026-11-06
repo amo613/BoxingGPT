@@ -55,7 +55,7 @@ Die Umgebung, in der Modelle trainiert, gemessen, versioniert und für den Betri
    - [ ] Veröffentlichen und im Rust Worker laden, Referenztest (AC-5, AC-6)
 - [ ] Verify it: `/check verify ML Werkbank`
 - [ ] Test it: `/test ML Werkbank`
-Spec [0001b](../specs/0001-fundament/0001-ml-werkbank.md)
+Spec [0001b](../specs/0001-fundament/0001-ml-werkbank.md) · Code: `ml/`, `backend/crates/vision/src/models.rs`
 
 ### 6. Designsystem und Oberfläche · in-progress
 Einheitliches Aussehen und Grundbausteine der Oberfläche, zuerst für interne Analyseseiten, von Anfang an auf Deutsch und Englisch. Kernbaustein ist ein Videoplayer mit Ereignismarken, weil fast jede Seite Zahlen mit Videostellen verbindet (basis: Konzept 3, jede Zahl ist nachvollziehbar).
