@@ -3,6 +3,7 @@
 Decisions (`decisions.jsonl` next to `items.json`), one object per line:
   candidate/random items: {"id": 12, "hands": ["left"]}       (empty list: no strike)
   full items:             {"id": 5, "strikes": [{"hand": "right", "slot": 3}]}   (fighter of the row)
+                          a mark with "kind": "feint" is a feint (review guide 2), not a strike
 
 Onsets are refined from the pose: the arm extension speed is traced back from
 its peak to a quarter of the peak (at most 0.3 s), which is the start of the
@@ -83,6 +84,7 @@ def main() -> None:
     ap.add_argument("--review-dir", type=Path, required=True)
     ap.add_argument("--gongs", type=float, nargs="*", default=[])
     ap.add_argument("--labeled-by", default="claude")
+    ap.add_argument("--set", default="seed_v1", help="label set folder under data/labels/strikes")
     args = ap.parse_args()
     env = load_env()
     meta_items = json.loads((args.review_dir / "items.json").read_text())
@@ -94,13 +96,14 @@ def main() -> None:
     run_dir = env.ml_data_root / "runs" / vid
     # The sheets showed A and B of this analysis; the labels keep referring to it
     # (older review folders lack the key: keep the one of an existing label file).
-    out = ROOT / "data" / "labels" / "strikes" / "seed_v1" / vid / f"{meta['round']}.json"
+    out = ROOT / "data" / "labels" / "strikes" / args.set / vid / f"{meta['round']}.json"
     previous = json.loads(out.read_text()).get("analysis_groups_key") if out.exists() else None
     gkey = str(meta.get("groups_key") or previous or groups_key(run_dir))
     f = load_fighters(run_dir, gkey)
     seq = resample_30hz(f, meta["t_start"] - 0.5, meta["t_end"] + 0.5)
     es = extension_speed(seq)
     strikes: list[dict[str, object]] = []
+    feints: list[dict[str, object]] = []
     for d in decisions:
         it = items[d["id"]]
         if it["kind"] == "full":
@@ -108,6 +111,9 @@ def main() -> None:
                 g = int(it["fighter"]) if "fighter" not in s else (0 if s["fighter"] == "A" else 1)
                 h = 0 if s["hand"] == "left" else 1
                 ts = it["t_from"] + 0.1 * int(s["slot"])
+                if s.get("kind") == "feint":
+                    feints.append({"t_s": round(ts, 3), "group": "AB"[g], "hand": ("left", "right")[h]})
+                    continue
                 t_s = refine(es, seq.t, g, h, ts - 0.1, ts + 0.35, ts, ts - 0.15)
                 t_s = min(max(t_s, ts - 0.1), ts + 0.1)
                 strikes.append({"t": t_s, "g": g, "h": h, "row": d["id"]})
@@ -195,12 +201,21 @@ def main() -> None:
         "group_checks": [],
         "analysis_groups_key": gkey,
     }
+    if int(meta.get("guide", 1)) >= 2:
+        # Only rounds reviewed with guide 2 say anything about feints.
+        label["feints"] = sorted(feints, key=lambda x: float(x["t_s"]))  # type: ignore[arg-type,return-value]
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(label, indent=1) + "\n")
     reviewed_s = {g: round(sum(b - a for a, b in w), 1) for g, w in by_group.items()}
     print(
         json.dumps(
-            {"out": str(out), "strikes": len(out_strikes), "reviewed_s": reviewed_s, "unclear_windows": len(unclear)}
+            {
+                "out": str(out),
+                "strikes": len(out_strikes),
+                "feints": len(feints),
+                "reviewed_s": reviewed_s,
+                "unclear_windows": len(unclear),
+            }
         )
     )
 

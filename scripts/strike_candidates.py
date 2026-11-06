@@ -23,6 +23,7 @@ def main() -> None:
     ap.add_argument("--mode", choices=["candidates", "full"], default="candidates")
     ap.add_argument("--threshold", type=float, default=1.5, help="extension speed in torso lengths per second")
     ap.add_argument("--random-share", type=float, default=0.1)
+    ap.add_argument("--suffix", default="", help="appended to the review folder (a second independent labelling)")
     args = ap.parse_args()
     env = load_env()
     run_dir = env.ml_data_root / "runs" / args.video_id
@@ -30,7 +31,7 @@ def main() -> None:
     f = load_fighters(run_dir)
     seq = resample_30hz(f, args.t_start, args.t_end)
     items, _ = make_items(seq, args.threshold, args.random_share, args.mode)
-    out = env.ml_data_root / "review" / args.video_id / f"r{args.round}_{args.mode}"
+    out = env.ml_data_root / "review" / args.video_id / f"r{args.round}_{args.mode}{args.suffix}"
     rows, px = (6, 150) if args.mode == "full" else (4, 190)
     sheets = render(video, f, items, out, rows, px)
     meta = {
@@ -42,6 +43,8 @@ def main() -> None:
         "threshold": args.threshold,
         "random_share": args.random_share,
         "groups_key": groups_key(run_dir),
+        # Guide 2 also marks feints (docs/review_guide.md).
+        "guide": 2,
     }
     save_items(out / "items.json", items, meta)
     (out / "sheets.json").write_text(json.dumps(sheets, indent=1))

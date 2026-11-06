@@ -16,7 +16,8 @@ crop with the yellow border is the moment the arm extended fastest
 Question per row: **does the named fighter throw a punch that starts in this
 row** (the arm extends from the guard towards the opponent and comes back)?
 - Count every thrown punch: landed, blocked or missed, jabs, crosses, hooks,
-  uppercuts, body shots. Feints that stop halfway and pushes do not count.
+  uppercuts, body shots. Feints that stop halfway and pushes are not punches
+  (full rows with guide 2 mark feints separately, see below).
 - Answer the arm colour(s): `left` (green), `right` (magenta), both if two
   punches start in the row. Empty list when there is no punch.
 - Only the named fighter counts in candidate and random rows.
@@ -31,6 +32,18 @@ fighter that starts in this second: `{"id": 5, "strikes": [{"hand": "right",
 "slot": 3}]}` where `slot` is the first crop in which the arm clearly starts to
 extend. `{"id": 5, "strikes": []}` when nothing starts. A punch that started in
 the previous second belongs to the previous row.
+
+**Feints** (guide 2: every sheet folder whose `items.json` meta has
+`"guide": 2`): mark a clear feint of the named fighter with the same fields
+plus `"kind": "feint"`, for example `{"hand": "left", "slot": 6, "kind":
+"feint"}`. A feint is a short, sharp fake: the hand (often with the shoulder or
+a dip of the body) starts towards the opponent like a punch and stops early,
+well before full extension, to draw a reaction. Not a feint: pawing or
+measuring with the lead hand (slow, repeated touching or reaching), guard
+adjustments, a punch that is blocked or falls short (that is a thrown punch),
+body or head movement without a hand action. When unsure whether it was a
+punch or a feint, decide by the extension: arm clearly extended towards the
+target means punch; stopped at half way or less means feint.
 
 ## Rules
 - When a row is too unclear to judge (fighters hidden, motion blur, cut),

@@ -11,6 +11,7 @@ import argparse
 import json
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -26,61 +27,118 @@ from boxinggpt_ml.env import ROOT, load_env
 from boxinggpt_ml.eval.strikes import count_errors, extract, f1, match
 from boxinggpt_ml.export.manifest import build_manifest, max_abs_diff, run_cpu, write_golden, write_manifest
 from boxinggpt_ml.export.registry import next_version, register
-from boxinggpt_ml.models.strike_spotter import StrikeSpotter
+from boxinggpt_ml.models.strike_spotter import Ensemble, StrikeSpotter
 from boxinggpt_ml.tracking import data_version, device, git_info, start_run
+
+PREFETCH = 3
 
 
 def focal_bce(logits: torch.Tensor, target: torch.Tensor, weight: torch.Tensor, gamma: float) -> torch.Tensor:
-    """Focal BCE on soft targets; `weight` [batch, 2] masks fighters outside reviewed time."""
+    """Focal BCE on soft targets; `weight` has the shape of the logits (0 outside reviewed time)."""
     p = torch.sigmoid(logits)
     bce = torch.nn.functional.binary_cross_entropy_with_logits(logits, target, reduction="none")
-    w = weight[:, :, None].expand_as(bce)
-    return (bce * (target - p).abs().pow(gamma) * w).sum() / w.sum().clamp(min=1.0)
+    return (bce * (target - p).abs().pow(gamma) * weight).sum() / weight.sum().clamp(min=1.0)
 
 
-def train_model(
+def build(cfg: dict[str, Any]) -> StrikeSpotter:
+    m = cfg["model"]
+    return StrikeSpotter(
+        m["channels"],
+        tuple(m["dilations"]),
+        m["dropout"],
+        bool(m.get("fuse", False)),
+        bool(m.get("feints", False)),
+        int(m.get("window", WINDOW)),
+    )
+
+
+def window_cfg(cfg: dict[str, Any]) -> tuple[int, int]:
+    """Window and lookahead in 30 Hz steps (the student exported for Rust keeps 60 and 15)."""
+    m = cfg["model"]
+    return int(m.get("window", WINDOW)), int(m.get("lookahead", LOOKAHEAD))
+
+
+def train_model(rounds: list[Round], cfg: dict[str, Any], steps: int, seed: int, log_prefix: str | None) -> Ensemble:
+    """One model per seed of `train.ensemble` (default 1), each with an EMA of its weights."""
+    t = cfg["train"]
+    members = []
+    for k in range(int(t.get("ensemble", 1))):
+        prefix = None if log_prefix is None else f"{log_prefix}m{k}_"
+        members.append(_train_one(rounds, cfg, steps, seed + 1000 * k, prefix))
+    return Ensemble(members, window_cfg(cfg)[1]).eval()
+
+
+def _train_one(
     rounds: list[Round], cfg: dict[str, Any], steps: int, seed: int, log_prefix: str | None
 ) -> StrikeSpotter:
     dev = device()
     torch.manual_seed(seed)
-    m = cfg["model"]
-    model = StrikeSpotter(m["channels"], tuple(m["dilations"]), m["dropout"]).to(dev)
+    model = build(cfg).to(dev)
     t = cfg["train"]
+    ema_decay = float(t.get("ema", 0.0))
+    ema = (
+        torch.optim.swa_utils.AveragedModel(
+            model, multi_avg_fn=torch.optim.swa_utils.get_ema_multi_avg_fn(ema_decay), use_buffers=True
+        )
+        if ema_decay > 0
+        else None
+    )
     opt = torch.optim.AdamW(model.parameters(), lr=t["lr"], weight_decay=t["weight_decay"])
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=t["lr"], total_steps=steps, pct_start=0.1)
-    samples = StrikeSamples(rounds, Augment(), pos_share=t["pos_share"], seed=seed)
+    feint_weight = float(t.get("feint_weight", 1.0))
+    col_w = torch.tensor([1.0, 1.0, feint_weight, feint_weight], device=dev)[: model.n_out]
     model.train()
     running = 0.0
+    # Batches are drawn in background threads while the device trains.
+    workers = [
+        StrikeSamples(rounds, Augment(), t["pos_share"], seed * 7919 + k, *window_cfg(cfg)) for k in range(PREFETCH)
+    ]
+    pool = ThreadPoolExecutor(PREFETCH)
+    pending = [pool.submit(workers[k].batch, t["batch"]) for k in range(PREFETCH)]
     for step in range(1, steps + 1):
-        x, y, w = samples.batch(t["batch"])
+        k = step % PREFETCH
+        x, y, w = pending[k].result()
+        pending[k] = pool.submit(workers[k].batch, t["batch"])
         xb = torch.from_numpy(x).to(dev)
-        yb = torch.from_numpy(y).to(dev)
-        wb = torch.from_numpy(w).to(dev)
-        loss = focal_bce(model.logits(xb), yb, wb, t["focal_gamma"])
+        yb = torch.from_numpy(y[..., : model.n_out]).to(dev)
+        wb = torch.from_numpy(w[..., : model.n_out]).to(dev) * col_w
+        loss = focal_bce(model.logits_all(xb), yb, wb, t["focal_gamma"])
         opt.zero_grad()
         loss.backward()
         opt.step()
         sched.step()
+        if ema is not None:
+            ema.update_parameters(model)
         running = 0.98 * running + 0.02 * float(loss.detach()) if step > 1 else float(loss.detach())
-        if log_prefix is not None and step % 100 == 0:
+        if log_prefix is not None and step % 500 == 0:
             mlflow.log_metric(f"{log_prefix}loss", running, step=step)
             print(f"{log_prefix}step {step}/{steps} loss {running:.5f}", flush=True)
-    model.eval()
-    return model
+    pool.shutdown(cancel_futures=True)
+    out = model if ema is None else ema.module
+    assert isinstance(out, StrikeSpotter)
+    return out.eval()
 
 
 @torch.no_grad()
-def predict(model: StrikeSpotter, rd: Round) -> np.ndarray:
-    """Probabilities [T, 2, 2] for every step of the round's sequence."""
+def predict_all(model: Ensemble, rd: Round) -> tuple[np.ndarray, np.ndarray | None]:
+    """Strike probabilities [T, 2, 2] (and feint probabilities) for every step of the round."""
     dev = next(model.parameters()).device
     feat = features(rd.seq.xy, rd.seq.mask)
     n = feat.shape[0]
     out = np.zeros((n, 2, 2), np.float32)
+    fe = np.zeros((n, 2, 2), np.float32) if model.feints else None
     for a in range(0, n, 1024):
         idx = range(a, min(n, a + 1024))
-        x = np.stack([window_at(feat, i) for i in idx])
-        out[a : a + len(idx)] = model(torch.from_numpy(x).to(dev)).cpu().numpy()
-    return out
+        x = np.stack([window_at(feat, i, model.window, model.lookahead) for i in idx])
+        res = model(torch.from_numpy(x).to(dev))
+        out[a : a + len(idx)] = res[0].cpu().numpy()
+        if fe is not None:
+            fe[a : a + len(idx)] = res[1].cpu().numpy()
+    return out, fe
+
+
+def predict(model: Ensemble, rd: Round) -> np.ndarray:
+    return predict_all(model, rd)[0]
 
 
 def truth(rd: Round) -> list[tuple[float, int, int]]:
@@ -135,12 +193,17 @@ def fit_platt(oof: list[tuple[np.ndarray, Round]], tau: float) -> dict[str, floa
     return {"a": float(a), "b": float(b)}
 
 
-def evaluate(model: StrikeSpotter, rounds: list[Round], tau: float) -> dict[str, float]:
+def evaluate(model: Ensemble, rounds: list[Round], tau: float) -> dict[str, float]:
     tp = fp = fn = 0
+    ftp = ffp = ffn = 0
     errs: list[float] = []
     per_kind: dict[str, list[float]] = {}
     for rd in rounds:
-        probs = predict(model, rd)
+        probs, fe = predict_all(model, rd)
+        if fe is not None and rd.has_feints and rd.feint_onsets is not None:
+            fev = extract(fe, rd.seq.t, 0.5, rd.reviewed & rd.seq.live[:, None])
+            a, b, c, _ = match(fev, rd.feint_onsets, tol=0.3)
+            ftp, ffp, ffn = ftp + a, ffp + b, ffn + c
         ev = extract(probs, rd.seq.t, tau, rd.reviewed & rd.seq.live[:, None])
         true = truth(rd)
         a, b, c, _ = match(ev, true)
@@ -158,38 +221,32 @@ def evaluate(model: StrikeSpotter, rounds: list[Round], tau: float) -> dict[str,
     }
     for k, v in per_kind.items():
         out[f"count_error_mean_{k}"] = float(np.mean(v))
+    if ftp + ffn > 0:
+        out["feint_f1"] = f1(ftp, ffp, ffn)
     return out
 
 
-class Exported(torch.nn.Module):
-    def __init__(self, m: StrikeSpotter) -> None:
-        super().__init__()
-        self.m = m
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.m(x)
-
-
-def export(model: StrikeSpotter, rounds: list[Round], out: Path, cfg: dict[str, Any]) -> list[dict[str, np.ndarray]]:
+def export(model: Ensemble, rounds: list[Round], out: Path, cfg: dict[str, Any]) -> list[dict[str, np.ndarray]]:
     model = model.cpu().eval()
     rd = rounds[0]
     feat = features(rd.seq.xy, rd.seq.mask)
     idx = np.flatnonzero(rd.reviewed.any(axis=1))
     picks = [int(idx[len(idx) * k // 4]) for k in (1, 2, 3)] if len(idx) >= 3 else [0, 1, 2]
     feeds = [{"x": window_at(feat, i)[None]} for i in picks]
+    names = ["probs", "feints"] if model.feints else ["probs"]
     torch.onnx.export(
-        Exported(model),
+        model,
         (torch.from_numpy(feeds[0]["x"]),),
         str(out / "model.onnx"),
         input_names=["x"],
-        output_names=["probs"],
+        output_names=names,
         opset_version=17,
         dynamo=True,
     )
     outs = run_cpu(out / "model.onnx", feeds)
     with torch.no_grad():
         for f, o in zip(feeds, outs, strict=True):
-            ref = {"probs": model(torch.from_numpy(f["x"])).numpy()}
+            ref = {k: v.numpy() for k, v in zip(names, model(torch.from_numpy(f["x"])), strict=True)}
             d = max_abs_diff(ref, o)
             if d > cfg["export"]["tolerance"]:
                 raise SystemExit(f"export parity failed: {d:.2e}")
@@ -200,7 +257,9 @@ def export(model: StrikeSpotter, rounds: list[Round], out: Path, cfg: dict[str, 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", type=Path, default=ROOT / "configs" / "strike_spotter.yaml")
-    ap.add_argument("--smoke", action="store_true", help="tiny run in a separate experiment, nothing registered")
+    ap.add_argument("--smoke", action="store_true", help="run in a separate experiment, nothing registered")
+    ap.add_argument("--save-teacher", type=Path, help="save the final ensemble here (pseudo labels), no export")
+    ap.add_argument("--no-cv", action="store_true", help="skip cross validation (tau from the config)")
     args = ap.parse_args()
     cfg = yaml.safe_load(args.config.read_text())
     env = load_env()
@@ -210,6 +269,14 @@ def main() -> None:
     ]
     rounds_test = [
         load_round(ROOT / e["labels"], env.ml_data_root, e["kind"]) for e in ds["rounds"] if e["split"] == "test"
+    ]
+    # Teacher labels (scripts/pseudo_labels.py), never from test videos; train only.
+    test_videos = {r.video_id for r in rounds_test}
+    rounds_pseudo = [
+        load_round(f, env.ml_data_root, "pseudo")
+        for d in cfg.get("pseudo", [])
+        for f in sorted((ROOT / d).glob("*/*.json"))
+        if f.parent.name not in test_videos
     ]
     dvc_files = [ROOT / p for p in cfg["dvc_files"]]
     dver = data_version(dvc_files) if all(p.exists() for p in dvc_files) else "unversioned"
@@ -228,6 +295,8 @@ def main() -> None:
         **{f"train_{k}": v for k, v in t.items()},
         "labels_train": sum(len(r.onsets) for r in rounds_train),
         "labels_test": sum(len(r.onsets) for r in rounds_test),
+        "rounds_pseudo": len(rounds_pseudo),
+        "labels_pseudo": sum(len(r.onsets) for r in rounds_pseudo),
     }
     started = time.time()
     experiment = "strike-spotter-smoke" if args.smoke else "strike-spotter"
@@ -235,21 +304,29 @@ def main() -> None:
         videos = sorted({r.video_id for r in rounds_train})
         folds = [videos[k :: t["cv_folds"]] for k in range(t["cv_folds"])]
         oof: list[tuple[np.ndarray, Round]] = []
-        for k, held in enumerate(folds):
-            tr = [r for r in rounds_train if r.video_id not in held]
+        for k, held in enumerate([] if args.no_cv else folds):
+            tr = [r for r in rounds_train + rounds_pseudo if r.video_id not in held]
             va = [r for r in rounds_train if r.video_id in held]
             print(f"cv fold {k + 1}/{len(folds)}: train {len(tr)} rounds, validate {len(va)}", flush=True)
             m = train_model(tr, cfg, t["cv_steps"], t["seed"] + k, f"cv{k}_")
             oof += [(predict(m, r), r) for r in va]
-        tau, cv_f1 = choose_tau(oof)
-        platt = fit_platt(oof, tau)
-        mlflow.log_metrics({"cv_event_f1": cv_f1, "tau": tau, "platt_a": platt["a"], "platt_b": platt["b"]})
-        print(f"cv: tau {tau:.2f}, event F1 {cv_f1:.3f}, platt {platt}", flush=True)
-        model = train_model(rounds_train, cfg, t["steps"], t["seed"], "final_")
+        if oof:
+            tau, cv_f1 = choose_tau(oof)
+            platt = fit_platt(oof, tau)
+            mlflow.log_metrics({"cv_event_f1": cv_f1, "tau": tau, "platt_a": platt["a"], "platt_b": platt["b"]})
+            print(f"cv: tau {tau:.2f}, event F1 {cv_f1:.3f}, platt {platt}", flush=True)
+        else:
+            tau, platt = float(t.get("tau", 0.5)), {"a": 1.0, "b": 0.0}
+        model = train_model(rounds_train + rounds_pseudo, cfg, t["steps"], t["seed"], "final_")
         metrics = {f"test_{k}": v for k, v in evaluate(model, rounds_test, tau).items()}
         metrics.update({f"train_{k}": v for k, v in evaluate(model, rounds_train, tau).items()})
         mlflow.log_metrics(metrics)
         print(json.dumps(metrics, indent=1), flush=True)
+        if args.save_teacher is not None:
+            args.save_teacher.parent.mkdir(parents=True, exist_ok=True)
+            torch.save(model.cpu(), args.save_teacher)
+            print(f"teacher saved to {args.save_teacher}", flush=True)
+            return
         version = next_version("strike-spotter")
         commit, dirty = git_info()
         with tempfile.TemporaryDirectory() as tmp:

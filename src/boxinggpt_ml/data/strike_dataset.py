@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -22,36 +23,58 @@ class Round:
     kind: str  # amateur_fixed | tv
     round: int
     seq: Seq30
-    target: np.ndarray  # [T, 2, 2] bell targets
+    target: np.ndarray  # [T, 2, 4] bell targets: strike left, right, feint left, right
     onsets: list[tuple[float, int, int]]  # (t_s, fighter, hand)
     reviewed: np.ndarray  # [T, 2] bool: evaluated step inside a reviewed window of that fighter
     t_start: float
     t_end: float
+    has_feints: bool = False  # reviewed with guide 2 (feints marked)
+    feint_onsets: list[tuple[float, int, int]] | None = None
+    weight: float = 1.0  # loss weight of the round (pseudo labels lower)
 
 
 def load_round(label_file: Path, ml_data_root: Path, kind: str) -> Round:
     lab = json.loads(label_file.read_text())
-    f = load_fighters(ml_data_root / "runs" / lab["bout_video_id"], lab.get("analysis_groups_key"))
+    f = _fighters(ml_data_root / "runs" / lab["bout_video_id"], lab.get("analysis_groups_key"))
     t0, t1 = float(lab["t_start_s"]), float(lab["t_end_s"])
     seq = resample_30hz(f, t0 - PAD_S, t1 + PAD_S)
     n = len(seq.t)
-    target = np.zeros((n, 2, 2), np.float32)
+    target = np.zeros((n, 2, 4), np.float32)
     onsets: list[tuple[float, int, int]] = []
+    feint_onsets: list[tuple[float, int, int]] = []
     steps = np.arange(n)
-    for s in lab["strikes"]:
-        g = 0 if s["group"] == "A" else 1
-        h = 0 if s["hand"] == "left" else 1
-        pos = (float(s["t_s"]) - seq.t[0]) * RATE_HZ
-        bell = np.exp(-0.5 * ((steps - pos) / SIGMA_STEPS) ** 2)
-        target[:, g, h] = np.maximum(target[:, g, h], bell)
-        onsets.append((float(s["t_s"]), g, h))
+    has_feints = "feints" in lab
+    for col, key, out in ((0, "strikes", onsets), (2, "feints", feint_onsets)):
+        for s in lab.get(key, []):
+            g = 0 if s["group"] == "A" else 1
+            h = 0 if s["hand"] == "left" else 1
+            pos = (float(s["t_s"]) - seq.t[0]) * RATE_HZ
+            bell = np.exp(-0.5 * ((steps - pos) / SIGMA_STEPS) ** 2)
+            target[:, g, col + h] = np.maximum(target[:, g, col + h], bell)
+            out.append((float(s["t_s"]), g, h))
     reviewed = np.zeros((n, 2), bool)
     by_group = lab.get("reviewed_windows_by_group") or {"A": lab["reviewed_windows"], "B": lab["reviewed_windows"]}
     for g, key in enumerate("AB"):
         for a, b in by_group[key]:
             reviewed[:, g] |= (seq.t >= a) & (seq.t <= b)
     reviewed &= ((seq.t >= t0) & (seq.t <= t1))[:, None]
-    return Round(lab["bout_video_id"], kind, int(lab["round"]), seq, target, onsets, reviewed, t0, t1)
+    return Round(
+        lab["bout_video_id"],
+        kind,
+        int(lab["round"]),
+        seq,
+        target,
+        onsets,
+        reviewed,
+        t0,
+        t1,
+        has_feints,
+        feint_onsets,
+        float(lab.get("weight", 1.0)),
+    )
+
+
+_fighters = lru_cache(maxsize=4)(load_fighters)
 
 
 @dataclass
@@ -64,38 +87,6 @@ class Augment:
     noise: float = 0.01
     drop_point: float = 0.05
     drop_frame: float = 0.05
-
-
-def _augment_window(
-    xy: np.ndarray, mask: np.ndarray, tgt: np.ndarray, rng: np.random.Generator, a: Augment
-) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Augment raw keypoints of a window ([T, 2, 17, 2] in pixels) and its target [2, 2]."""
-    xy = xy.copy()
-    mask = mask.copy()
-    tgt = tgt.copy()
-    centre = np.where(mask[..., None], xy, np.nan).reshape(-1, 2)
-    c = np.nanmean(centre, axis=0) if np.isfinite(centre).any() else np.zeros(2)
-    p = xy - c
-    if rng.random() < a.p_mirror:
-        p[..., 0] = -p[..., 0]
-        p = p[:, :, MIRROR]
-        mask = mask[:, :, MIRROR]
-        tgt = tgt[:, ::-1]
-    ang = np.deg2rad(rng.uniform(-a.rot_deg, a.rot_deg))
-    rot = np.array([[np.cos(ang), -np.sin(ang)], [np.sin(ang), np.cos(ang)]])
-    s = rng.uniform(*a.scale)
-    persp = np.diag([1.0 + rng.uniform(-a.perspective, a.perspective), 1.0])
-    p = p @ (rot @ persp).T * s
-    scale_px = np.nanmax(np.abs(np.where(mask[..., None], p, np.nan))) if mask.any() else 1.0
-    p += rng.normal(0, a.noise * max(float(scale_px), 1.0), p.shape)
-    xy = p + c
-    mask &= rng.random(mask.shape) >= a.drop_point
-    drop = rng.random(xy.shape[0]) < a.drop_frame
-    for i in np.flatnonzero(drop):
-        if i > 0:
-            xy[i] = xy[i - 1]
-            mask[i] = mask[i - 1]
-    return xy, mask, tgt
 
 
 def stretch_time(xy: np.ndarray, mask: np.ndarray, factor: float, anchor: int) -> tuple[np.ndarray, np.ndarray]:
@@ -116,7 +107,17 @@ def stretch_time(xy: np.ndarray, mask: np.ndarray, factor: float, anchor: int) -
 class StrikeSamples:
     """Draws training windows from labelled rounds."""
 
-    def __init__(self, rounds: list[Round], aug: Augment | None, pos_share: float = 0.3, seed: int = 0) -> None:
+    def __init__(
+        self,
+        rounds: list[Round],
+        aug: Augment | None,
+        pos_share: float = 0.3,
+        seed: int = 0,
+        window: int = WINDOW,
+        lookahead: int = LOOKAHEAD,
+    ) -> None:
+        self.window = window
+        self.lookahead = lookahead
         self.rounds = rounds
         self.aug = aug
         self.rng = np.random.default_rng(seed)
@@ -126,38 +127,119 @@ class StrikeSamples:
             (r, i) for (r, i) in self.index if (rounds[r].target[i] * rounds[r].reviewed[i][:, None]).max() > 0.5
         ]
 
-    def window(self, r: int, i: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-        rd = self.rounds[r]
-        tgt = rd.target[i]
-        weight = rd.reviewed[i].astype(np.float32)
-        # One extra step in front so the first wrist speed of the window is real,
-        # as in the streaming features of the worker.
-        end = i + LOOKAHEAD + 1
-        start = end - WINDOW - 1
-        a, b = max(start, 0), min(end, len(rd.seq.t))
-        xy = np.zeros((WINDOW + 1, 2, 17, 2), np.float32)
-        mask = np.zeros((WINDOW + 1, 2, 17), bool)
-        xy[a - start : b - start] = rd.seq.xy[a:b]
-        mask[a - start : b - start] = rd.seq.mask[a:b]
-        if self.aug is not None:
-            st = self.rng.uniform(*self.aug.stretch)
-            xy, mask = stretch_time(xy, mask, st, anchor=WINDOW - LOOKAHEAD)
-            xy, mask, tgt = _augment_window(xy, mask, tgt, self.rng, self.aug)
-        feat = features(xy, mask)[1:]
-        return feat, tgt.astype(np.float32), weight
-
     def batch(self, size: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """A batch of features [B, 60, 2, 60], targets [B, 2, 4] and weights [B, 2, 4] (vectorised)."""
         n_pos = int(size * self.pos_share) if self.pos else 0
         picks = [self.pos[j] for j in self.rng.integers(0, len(self.pos), n_pos)] if n_pos else []
         picks += [self.index[j] for j in self.rng.integers(0, len(self.index), size - n_pos)]
-        xs, ys, ws = zip(*(self.window(r, i) for r, i in picks), strict=True)
-        return np.stack(xs), np.stack(ys), np.stack(ws)
+        if not hasattr(self, "_big_xy"):
+            self._stack()
+        r = np.array([p[0] for p in picks])
+        i = np.array([p[1] for p in picks])
+        row = self._offset[r] + i  # row of the evaluated step in the stacked arrays
+        past = self.window - self.lookahead
+        idx = row[:, None] + np.arange(-past, self.lookahead + 1)[None, :]  # [B, window + 1]
+        xy = self._big_xy[idx]
+        mask = self._big_mask[idx]
+        tgt = self._big_tgt[row].copy()
+        weight = self._big_w[row].copy()
+        if self.aug is not None:
+            xy, mask, tgt = _augment_batch(xy, mask, tgt, self.rng, self.aug, past)
+        b, n = xy.shape[:2]
+        feat = features(xy.reshape(b * n, 2, 17, 2), mask.reshape(b * n, 2, 17))
+        return feat.reshape(b, n, 2, -1)[:, 1:], tgt.astype(np.float32), weight
+
+    def _stack(self) -> None:
+        """All rounds in one array with zero padding around each (for one gather per batch)."""
+        front, back = self.window + 1, self.lookahead + 1
+        xs, ms, ts, ws, offs = [], [], [], [], []
+        n = 0
+        for rd in self.rounds:
+            t_len = len(rd.seq.t)
+            offs.append(n + front)
+            xy = np.zeros((front + t_len + back, 2, 17, 2), np.float32)
+            m = np.zeros((front + t_len + back, 2, 17), bool)
+            xy[front : front + t_len] = rd.seq.xy
+            m[front : front + t_len] = rd.seq.mask
+            tg = np.zeros((front + t_len + back, 2, 4), np.float32)
+            tg[front : front + t_len] = rd.target
+            rev = rd.reviewed.astype(np.float32) * rd.weight
+            w = np.stack([rev, rev, rev * rd.has_feints, rev * rd.has_feints], axis=2)
+            wp = np.zeros((front + t_len + back, 2, 4), np.float32)
+            wp[front : front + t_len] = w
+            xs.append(xy)
+            ms.append(m)
+            ts.append(tg)
+            ws.append(wp)
+            n += front + t_len + back
+        self._big_xy = np.concatenate(xs)
+        self._big_mask = np.concatenate(ms)
+        self._big_tgt = np.concatenate(ts)
+        self._big_w = np.concatenate(ws)
+        self._offset = np.array(offs)
 
 
-def all_windows(rd: Round) -> tuple[np.ndarray, np.ndarray]:
+def _augment_batch(
+    xy: np.ndarray, mask: np.ndarray, tgt: np.ndarray, rng: np.random.Generator, a: Augment, anchor: int
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Augment a batch of raw keypoints [B, T, 2, 17, 2] (pixels) and its targets [B, 2, 4]:
+    time stretch around the evaluated step `anchor`, mirror with hand swap,
+    rotation, scale, perspective squeeze, noise, dropped points and frames."""
+    b, t_len = xy.shape[:2]
+    fac = rng.uniform(*a.stretch, size=b)
+    src = anchor + (np.arange(t_len)[None, :] - anchor) / fac[:, None]
+    inside = (src >= 0) & (src <= t_len - 1)
+    src = np.clip(src, 0, t_len - 1)
+    i0 = np.floor(src).astype(int)
+    i1 = np.clip(i0 + 1, 0, t_len - 1)
+    w = (src - i0)[:, :, None, None, None]
+    bi = np.arange(b)[:, None]
+    w = w.astype(np.float32)
+    xy = xy[bi, i0] * (1 - w) + xy[bi, i1] * w
+    mask = mask[bi, i0] & mask[bi, i1] & inside[:, :, None, None]
+    # Centre per sample.
+    cnt = mask.sum(axis=(1, 2, 3))
+    c = ((xy * mask[..., None]).sum(axis=(1, 2, 3)) / np.maximum(cnt, 1)[:, None]).astype(np.float32)
+    p = xy - c[:, None, None, None, :]
+    # Mirror with hand swap.
+    mir = rng.random(b) < a.p_mirror
+    pm = p[:, :, :, MIRROR].copy()
+    pm[..., 0] = -pm[..., 0]
+    p = np.where(mir[:, None, None, None, None], pm, p)
+    mask = np.where(mir[:, None, None, None], mask[:, :, :, MIRROR], mask)
+    tgt = np.where(mir[:, None, None], tgt[:, :, [1, 0, 3, 2]], tgt)
+    # Rotation, scale, perspective squeeze.
+    ang = np.deg2rad(rng.uniform(-a.rot_deg, a.rot_deg, size=b))
+    cos, sin = np.cos(ang), np.sin(ang)
+    rot = np.stack([np.stack([cos, -sin], 1), np.stack([sin, cos], 1)], 1)  # [B, 2, 2]
+    persp = np.zeros((b, 2, 2))
+    persp[:, 0, 0] = 1.0 + rng.uniform(-a.perspective, a.perspective, size=b)
+    persp[:, 1, 1] = 1.0
+    m = ((rot @ persp) * rng.uniform(*a.scale, size=b)[:, None, None]).astype(np.float32)
+    mm = m[:, None, None, None]  # [B, 1, 1, 1, 2, 2]
+    p = np.stack(
+        [p[..., 0] * mm[..., 0, 0] + p[..., 1] * mm[..., 0, 1], p[..., 0] * mm[..., 1, 0] + p[..., 1] * mm[..., 1, 1]],
+        axis=-1,
+    )
+    # Keypoint noise relative to the size of the pose.
+    size_px = np.where(mask[..., None], np.abs(p), 0.0).max(axis=(1, 2, 3, 4))
+    noise = (a.noise * np.maximum(size_px, 1.0)).astype(np.float32)[:, None, None, None, None]
+    p = p + rng.standard_normal(p.shape, dtype=np.float32) * noise
+    xy = (p + c[:, None, None, None, :]).astype(np.float32)
+    mask = mask & (rng.random(mask.shape) >= a.drop_point)
+    # Dropped frames repeat the previous frame.
+    keep = rng.random((b, t_len)) >= a.drop_frame
+    keep[:, 0] = True
+    src_i = np.maximum.accumulate(np.where(keep, np.arange(t_len)[None, :], 0), axis=1)
+    xy = xy[bi, src_i]
+    mask = mask[bi, src_i]
+    return xy, mask, tgt
+
+
+def all_windows(rd: Round, window: int = WINDOW, lookahead: int = LOOKAHEAD) -> tuple[np.ndarray, np.ndarray]:
     """Windows for every reviewed step of a round (no augmentation), with step indices."""
     feat = features(rd.seq.xy, rd.seq.mask)
     idx = np.flatnonzero(rd.reviewed.any(axis=1))
-    return np.stack([window_at(feat, int(i)) for i in idx]) if len(idx) else np.zeros(
-        (0, WINDOW, 2, 60), np.float32
+    return np.stack([window_at(feat, int(i), window, lookahead) for i in idx]) if len(idx) else np.zeros(
+        (0, window, 2, 60), np.float32
     ), idx

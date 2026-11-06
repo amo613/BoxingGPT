@@ -1,16 +1,23 @@
-"""`strike-spotter` v1: causal dilated temporal convolution on keypoint features.
+"""`strike-spotter`: causal dilated temporal convolution on keypoint features.
 
 Input `[batch, 60, 2, 60]` (30 Hz window of 2 s, fighters, features); a shared
-encoder per fighter; output `[batch, 2, 2]`: per fighter the probability that a
-left or right arm extension starts 0.5 s before the window end.
+encoder per fighter. Output `probs` `[batch, 2, 2]`: per fighter the
+probability that a left or right arm extension starts 0.5 s before the window
+end; with the feint head a second output `feints` of the same shape.
+
+`fuse` lets each fighter's head also see the opponent's encoding (own and
+opponent state at the evaluated step), so a reaction of the opponent can
+support a punch and the opponent's own punch does not fire for the wrong fighter.
 """
 
 from __future__ import annotations
 
+from typing import cast
+
 import torch
 from torch import nn
 
-from boxinggpt_ml.data.strike_features import N_FEAT, WINDOW
+from boxinggpt_ml.data.strike_features import LOOKAHEAD, N_FEAT, WINDOW
 
 
 class CausalBlock(nn.Module):
@@ -34,19 +41,56 @@ class CausalBlock(nn.Module):
 
 
 class StrikeSpotter(nn.Module):
-    def __init__(self, channels: int = 64, dilations: tuple[int, ...] = (1, 2, 4, 8, 16), dropout: float = 0.1) -> None:
+    def __init__(
+        self,
+        channels: int = 64,
+        dilations: tuple[int, ...] = (1, 2, 4, 8, 16),
+        dropout: float = 0.1,
+        fuse: bool = False,
+        feints: bool = False,
+        window: int = WINDOW,
+    ) -> None:
         super().__init__()
+        self.window = window
+        self.fuse = fuse
+        self.feints = feints
+        self.n_out = 4 if feints else 2
         self.inp = nn.Conv1d(N_FEAT, channels, 1)
         self.blocks = nn.Sequential(*[CausalBlock(channels, d, dropout) for d in dilations])
-        self.head = nn.Conv1d(channels, 2, 1)
+        if fuse:
+            self.mix = nn.Sequential(nn.Linear(2 * channels, channels), nn.GELU(), nn.Dropout(dropout))
+        self.out = nn.Linear(channels, self.n_out)
 
-    def logits(self, x: torch.Tensor) -> torch.Tensor:
-        """Logits `[batch, 2 fighters, 2 hands]` at the last step of the window."""
+    def logits_all(self, x: torch.Tensor) -> torch.Tensor:
+        """Logits `[batch, 2 fighters, n_out]` (strike left, right, then feint left, right)."""
         b = x.shape[0]
         # [b, T, 2, F] -> [b * 2, F, T]: the same encoder for both fighters.
-        z = x.permute(0, 2, 3, 1).reshape(b * 2, N_FEAT, WINDOW)
-        z = self.head(self.blocks(self.inp(z)))[:, :, -1]
-        return z.reshape(b, 2, 2)
+        z = x.permute(0, 2, 3, 1).reshape(b * 2, N_FEAT, self.window)
+        h = self.blocks(self.inp(z))[:, :, -1].reshape(b, 2, -1)
+        if self.fuse:
+            h = self.mix(torch.cat([h, h.flip(1)], dim=2))
+        return self.out(h)
+
+    def logits(self, x: torch.Tensor) -> torch.Tensor:
+        """Strike logits `[batch, 2 fighters, 2 hands]`."""
+        return self.logits_all(x)[..., :2]
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """Strike probabilities `[batch, 2, 2]`."""
         return torch.sigmoid(self.logits(x))
+
+
+class Ensemble(nn.Module):
+    """Mean probabilities of several models (exported as one graph)."""
+
+    def __init__(self, models: list[StrikeSpotter], lookahead: int = LOOKAHEAD) -> None:
+        super().__init__()
+        self.lookahead = lookahead
+        self.models = nn.ModuleList(models)
+        self.feints = all(m.feints for m in models)
+        self.window = models[0].window
+
+    def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, ...]:
+        members = cast(list[StrikeSpotter], list(self.models))
+        p = torch.stack([torch.sigmoid(m.logits_all(x)) for m in members]).mean(0)
+        return (p[..., :2], p[..., 2:4]) if self.feints else (p[..., :2],)

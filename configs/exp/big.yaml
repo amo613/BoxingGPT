@@ -1,0 +1,10 @@
+dataset: data/datasets/strike_seed_v1.json
+dvc_files: [data/labels.dvc, data/datasets.dvc]
+model:
+  channels: 128
+  dilations: [1, 2, 4, 8, 16]
+  dropout: 0.2
+  fuse: true
+train: {steps: 8000, cv_steps: 8000, batch: 256, lr: 0.002, weight_decay: 0.02, pos_share: 0.3,
+  focal_gamma: 2.0, cv_folds: 4, seed: 7, ema: 0.999}
+export: {tolerance: 0.001, tolerance_coreml: 0.01}
