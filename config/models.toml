@@ -1,0 +1,6 @@
+# Model versions the worker runs (name = version), loaded from MODEL_DIR/<name>/<version>/.
+# The worker refuses to start when a model is missing or its checksum differs.
+[models]
+person-detector = 2
+pose = 1
+shot-boundary = 1

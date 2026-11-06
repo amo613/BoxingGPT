@@ -1,0 +1,109 @@
+# All thresholds and weights of the analysis chain (Spec 0004), one section per stage.
+# A change in a section invalidates the cache of that stage and of every stage after it.
+
+[decode]
+max_height = 1080            # ANALYSIS_DECODE_HEIGHT overrides, never above the video height
+max_posed_persons = 4        # pose for the largest persons per frame
+top_excluded = 0.142857      # foot point in the top seventh of the frame: no pose
+
+[detect]
+min_score = 0.35
+nms_iou = 0.7
+
+[pose]
+min_keypoint_score = 0.3
+min_usable_points = 10
+gap_reset_s = 0.3            # smoothing restarts after a gap this long
+[pose.one_euro]              # in frame heights per second
+min_cutoff = 2.5
+beta = 1.0
+d_cutoff = 1.0
+
+[track]
+track_thresh = 0.4
+det_thresh = 0.4
+match_thresh = 0.8
+second_match_thresh = 0.5
+buffer_s = 2.0
+split_distance = 0.55
+split_after = 15
+appearance_weight = 0.1
+
+[shots]
+threshold = 0.5
+flash_max_distance = 0.15    # Bhattacharyya distance of frame colours before and 0.3 s after
+flash_check_s = 0.3
+
+[segments]
+# Rule until segment-classifier v1 exists: a shot is live_ring when most frames show
+# two persons with usable pose at fighter size.
+min_live_share = 0.5
+min_box_height = 0.15
+max_box_height = 0.95
+min_shot_s = 1.0
+
+[groups]
+fighters_small_px = 100.0
+# Box score = guard + facing + near (window roles.window_s) + share of frames with
+# fast arm movement relative to the own body (window activity_window_s): 0 to 4.
+active_speed_torso = 2.0
+activity_window_s = 3.0
+init_min_activity = 0.1
+init_confirm_s = 10.0
+init_confirm_share = 0.3
+# Once groups exist, fighters are chosen per frame by appearance and box score.
+candidate_min_score = 2.0
+accept_distance = 0.8
+score_weight = 0.3
+[groups.roles]
+guard_wrist_to_head_max = 1.5
+facing_cos_min = 0.5
+near_distance_max = 6.0
+window_s = 1.0
+fighter_min_score = 2.0
+referee_max_score = 1.0
+referee_between_every_s = 60.0
+[groups.assign]
+switch_margin = 0.1
+switch_hold_s = 0.5
+centroid_window_s = 60.0
+ambiguous_below = 0.2
+foreign_above = 0.8
+foreign_hold_s = 30.0
+init_both_visible_s = 1.0
+[groups.stance]
+window_s = 2.0
+switch_hold_s = 1.0
+
+[audio]
+sample_rate = 16000
+n_mels = 64
+win_s = 0.025
+hop_s = 0.01
+fmin = 50.0
+fmax = 8000.0
+peak_db_above_median = 12.0
+peak_min_gap_s = 2.0
+
+[rounds]
+fight_distance_max_torso = 6.0
+move_speed_min_torso = 0.3
+break_distance_min_torso = 8.0
+break_distance_hold_s = 20
+sitting_margin_torso = 0.2
+extra_persons_min = 2
+off_ring_share_min = 0.5
+default_round_length_s = 180.0
+length_pull_s = 15.0
+gong_snap_s = 3.0
+min_break_s = 30
+min_round_s = 30
+
+[corners]
+confirmed_min_confidence = 0.9
+red_hue_bins = [17, 0]       # 340° to 20°
+blue_hue_bins = [10, 11, 12] # 200° to 260°
+
+[overlay]
+trail_s = 0.3
+flash_s = 0.5

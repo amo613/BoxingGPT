@@ -1,0 +1,285 @@
+{
+  "$defs": {
+    "Calibration": {
+      "description": "Calibration applied after the model (`kind` is `platt`, `temperature` or `isotonic`).",
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "values": true
+      },
+      "required": [
+        "kind",
+        "values"
+      ],
+      "type": "object"
+    },
+    "ColorOrder": {
+      "description": "Channel order the model expects.",
+      "enum": [
+        "rgb",
+        "bgr"
+      ],
+      "type": "string"
+    },
+    "Dim": {
+      "anyOf": [
+        {
+          "format": "int64",
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "One axis of a tensor shape: a fixed size or a named dynamic axis."
+    },
+    "ModelFormat": {
+      "description": "File format of a model.",
+      "enum": [
+        "onnx",
+        "logistic_json"
+      ],
+      "type": "string"
+    },
+    "Preprocessing": {
+      "description": "Preprocessing of the model input; backend and training read it only from here.",
+      "properties": {
+        "color_order": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ColorOrder"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "image_size": {
+          "description": "Input size `[h, w]` for image models.",
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "mean": {
+          "description": "Per channel mean, applied to pixel values in 0..255: `(p - mean) / std`.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "params": {
+          "additionalProperties": {
+            "format": "double",
+            "type": "number"
+          },
+          "description": "Model specific numbers (crop padding, SimCC split ratio, thresholds such as `tau_left`).",
+          "type": "object"
+        },
+        "resize": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Resize"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "std": {
+          "description": "Per channel standard deviation in 0..255 units.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "window_s": {
+          "description": "Time window in seconds of temporal models.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Resize": {
+      "description": "How an image is brought to `image_size`.",
+      "oneOf": [
+        {
+          "const": "letterbox",
+          "description": "Keep the aspect ratio and pad (grey 114).",
+          "type": "string"
+        },
+        {
+          "const": "stretch",
+          "description": "Stretch to the size.",
+          "type": "string"
+        },
+        {
+          "const": "affine_crop",
+          "description": "Crop a padded box around a person (top down pose models).",
+          "type": "string"
+        }
+      ]
+    },
+    "TensorSpec": {
+      "description": "Name, shape and element type of a model input or output.",
+      "properties": {
+        "dtype": {
+          "description": "Element type, for example `float32`.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "shape": {
+          "items": {
+            "$ref": "#/$defs/Dim"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "shape",
+        "dtype"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Description file `model.json` that every model ships with (Spec 0001b).",
+  "properties": {
+    "calibrated_until": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "calibration": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Calibration"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_at": {
+      "description": "Export time (ISO 8601).",
+      "type": "string"
+    },
+    "data_version": {
+      "type": "string"
+    },
+    "format": {
+      "$ref": "#/$defs/ModelFormat",
+      "default": "onnx"
+    },
+    "git_commit": {
+      "type": "string"
+    },
+    "git_dirty": {
+      "type": "boolean"
+    },
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/TensorSpec"
+      },
+      "type": "array"
+    },
+    "mlflow_run_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "onnxruntime_version": {
+      "type": "string"
+    },
+    "opset": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "outputs": {
+      "items": {
+        "$ref": "#/$defs/TensorSpec"
+      },
+      "type": "array"
+    },
+    "preprocessing": {
+      "$ref": "#/$defs/Preprocessing"
+    },
+    "schema_version": {
+      "description": "Version of this format, now 1.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "sha256": {
+      "description": "sha256 of the model file.",
+      "type": "string"
+    },
+    "tolerance": {
+      "format": "double",
+      "type": "number"
+    },
+    "tolerance_coreml": {
+      "format": "double",
+      "type": "number"
+    },
+    "train_until": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "name",
+    "version",
+    "mlflow_run_id",
+    "git_commit",
+    "git_dirty",
+    "data_version",
+    "onnxruntime_version",
+    "inputs",
+    "outputs",
+    "preprocessing",
+    "sha256",
+    "tolerance",
+    "tolerance_coreml",
+    "created_at"
+  ],
+  "title": "ModelManifest",
+  "type": "object"
+}
