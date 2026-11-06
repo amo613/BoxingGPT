@@ -11,6 +11,7 @@ mod env;
 mod groups_stage;
 mod overlay_stage;
 mod pass;
+mod reid_stage;
 mod rounds_stage;
 mod stages;
 mod strikes_stage;
@@ -29,7 +30,7 @@ use vision::models::{Ep, ModelsToml, Runtime, load};
 
 use crate::cache::{Cache, media_sha256, stage_key};
 use crate::config::AnalysisConfig;
-use crate::data::{DetectData, FramesData, PoseData, ShotsData, TrackData};
+use crate::data::{DetectData, FramesData, PoseData, ReidData, ShotsData, TrackData};
 use crate::env::Env;
 use crate::overlay_stage::{OverlayInput, StrikeMark};
 
@@ -308,14 +309,50 @@ fn analyze(
     let segs = stages::segments(&frames, &det, &pose, &tr, &shots, &cfg);
     let live = stages::live_mask(frames.index.len(), &segs);
     stages.insert("segments".into(), json!({"count": segs.len(), "live_ring": segs.iter().filter(|s| s.kind == "live_ring").count(), "source": "rule_v0"}));
+    // reid (only once a person-reid version is configured)
+    let mut k_reid: Option<String> = None;
+    let reid = if let Ok(v) = models_toml.version("person-reid") {
+        let m = load(&env.model_dir, "person-reid", v)?;
+        let k = stage_key(
+            "reid",
+            CODE_VERSION,
+            &json!({"track": k_track, "model": m.id(), "ep": ep.as_str(), "cfg": &cfg.reid}),
+        );
+        let data = if cache.has(&k) {
+            stages.insert("reid".into(), json!({"key": k, "cache_hit": true}));
+            ReidData::load(&cache.dir(&k).join("reid.npz"))?
+        } else {
+            let t = Instant::now();
+            let mut emb = vision::reid::ReidEmbedder::new(&rt, &m, ep)?;
+            let data = reid_stage::run(
+                video, &info, window, &frames, &det, &pose, &tr, &mut emb, &cfg.reid,
+            )?;
+            let w = cache.begin(&k)?;
+            data.save(&w.path("reid.npz"))?;
+            w.commit(
+                "reid",
+                json!({"model": m.id(), "embeddings": data.det.len()}),
+            )?;
+            stages.insert(
+                "reid".into(),
+                json!({"key": k, "cache_hit": false, "seconds": t.elapsed().as_secs_f64(), "embeddings": data.det.len()}),
+            );
+            data
+        };
+        k_reid = Some(k);
+        Some(data)
+    } else {
+        None
+    };
     // groups
     let k_groups = stage_key(
         "groups",
         CODE_VERSION,
-        &json!({"track": k_track, "segments": serde_json::to_value(&segs)?, "cfg": [&cfg.groups, &cfg.corners]}),
+        &json!({"track": k_track, "reid": k_reid, "segments": serde_json::to_value(&segs)?, "cfg": [&cfg.groups, &cfg.corners]}),
     );
     let t = Instant::now();
-    let gr = groups_stage::run(&frames, &det, &pose, &tr, &live, &cfg).context("groups")?;
+    let gr = groups_stage::run(&frames, &det, &pose, &tr, &live, reid.as_ref(), &cfg)
+        .context("groups")?;
     if !cache.has(&k_groups) {
         let w = cache.begin(&k_groups)?;
         groups_stage::write_fighters(
@@ -374,8 +411,43 @@ fn analyze(
         "audio".into(),
         json!({"key": k_audio, "warnings": audio_warnings}),
     );
-    // rounds (no gong-detector yet: no gongs)
-    let gongs: Vec<f64> = Vec::new();
+    // gongs (only once a gong-detector version is configured)
+    let gongs: Vec<f64> = if let Ok(v) = models_toml.version("gong-detector") {
+        let m = load(&env.model_dir, "gong-detector", v)?;
+        let k = stage_key(
+            "gongs",
+            CODE_VERSION,
+            &json!({"audio": k_audio, "model": m.id()}),
+        );
+        if cache.has(&k) {
+            stages.insert("gongs".into(), json!({"key": k, "cache_hit": true}));
+            serde_json::from_slice(&std::fs::read(cache.dir(&k).join("gongs.json"))?)?
+        } else {
+            let t = Instant::now();
+            let found = match media::decode::decode_audio(video, &info, window)? {
+                Some(samples) => {
+                    let mel = vision::gong::log_mel(&samples);
+                    let mut det =
+                        vision::gong::GongDetector::new(&rt, &m, vision::models::Ep::Cpu)?;
+                    det.gongs(&mel, 10)?
+                        .into_iter()
+                        .map(|g| g + window.start_s)
+                        .collect()
+                }
+                None => Vec::new(),
+            };
+            let w = cache.begin(&k)?;
+            std::fs::write(w.path("gongs.json"), serde_json::to_vec(&found)?)?;
+            w.commit("gongs", json!({"model": m.id(), "count": found.len()}))?;
+            stages.insert(
+                "gongs".into(),
+                json!({"key": k, "cache_hit": false, "count": found.len(), "seconds": t.elapsed().as_secs_f64()}),
+            );
+            found
+        }
+    } else {
+        Vec::new()
+    };
     let rounds = rounds_stage::run(
         &frames,
         &det,

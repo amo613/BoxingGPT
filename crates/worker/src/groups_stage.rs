@@ -5,16 +5,18 @@ use std::collections::{HashMap, VecDeque};
 use std::path::Path;
 
 use anyhow::{Result, bail};
-use domain::appearance::{Appearance, Centroid, HUE_BINS, SAT_BINS, distance};
+use domain::appearance::{Appearance, Centroid, HUE_BINS, SAT_BINS};
 use domain::events::{Group, Stance};
-use domain::groups::{FighterObs, GroupTracker, StanceTracker, box_parts, stance_vote};
+use domain::groups::{
+    Candidate, IdentityTracker, StanceTracker, box_parts, mean_embedding, stance_vote,
+};
 use domain::keypoints::kp;
 use domain::pose::{Pose, dist};
 use ndarray::{Array1, Array2, Array4};
 use serde_json::{Value, json};
 
 use crate::config::AnalysisConfig;
-use crate::data::{DetectData, FramesData, PoseData, TrackData, npz_create};
+use crate::data::{DetectData, FramesData, PoseData, ReidData, TrackData, npz_create};
 
 /// Result of the stage.
 pub struct GroupsResult {
@@ -58,6 +60,7 @@ pub fn run(
     pose: &PoseData,
     tr: &TrackData,
     live: &[bool],
+    reid: Option<&ReidData>,
     cfg: &AnalysisConfig,
 ) -> Result<GroupsResult> {
     let pr = cfg.pose.rules();
@@ -157,12 +160,40 @@ pub fn run(
         }
         scores.push(sc);
     }
-    // Before the groups exist: the two persons with the highest box score.
+    // Re identification rows per detection and the boxer probability per
+    // person: running mean of its track's samples so far (causal).
+    let det_emb: HashMap<u32, usize> = reid
+        .map(|r| r.det.iter().enumerate().map(|(i, d)| (*d, i)).collect())
+        .unwrap_or_default();
+    let mut track_boxer: HashMap<i64, f32> = HashMap::new();
+    let boxer: Vec<Vec<Option<f32>>> = persons
+        .iter()
+        .map(|ps| {
+            ps.iter()
+                .map(|p| {
+                    let sample = reid
+                        .zip(det_emb.get(&(p.det as u32)))
+                        .map(|(r, &i)| r.boxer[i])
+                        .filter(|b| b.is_finite());
+                    if let Some(b) = sample {
+                        let e = track_boxer.entry(p.track).or_insert(b);
+                        *e = 0.7 * *e + 0.3 * b;
+                    }
+                    track_boxer.get(&p.track).copied()
+                })
+                .collect()
+        })
+        .collect();
+    // Before the groups exist: the two persons with the highest box score
+    // (weighted by their boxer probability when known).
+    let init_score = |f: usize, i: usize| -> f32 { scores[f][i].0 * boxer[f][i].unwrap_or(1.0) };
     let top2 = |f: usize| -> Vec<usize> {
         let mut idx: Vec<usize> = (0..persons[f].len()).collect();
-        idx.sort_by(|a, b| scores[f][*b].0.total_cmp(&scores[f][*a].0));
+        idx.sort_by(|a, b| init_score(f, *b).total_cmp(&init_score(f, *a)));
         idx.into_iter()
-            .filter(|i| scores[f][*i].0 >= rr.fighter_min_score)
+            .filter(|i| {
+                scores[f][*i].0 >= rr.fighter_min_score && boxer[f][*i].is_none_or(|b| b >= 0.5)
+            })
             .take(2)
             .collect()
     };
@@ -234,9 +265,26 @@ pub fn run(
     };
     let ca = Centroid::mean_of(left.1.0.iter().copied());
     let cb = Centroid::mean_of(right.1.0.iter().copied());
-    let mut gt = GroupTracker::new(cfg.groups.assign.clone(), ca, cb);
+    // Re identification prototypes from the first chunk.
+    let emb_of = |d: usize| -> Option<&[f32]> {
+        let r = reid?;
+        det_emb.get(&(d as u32)).map(|&i| r.emb[i].as_slice())
+    };
+    let proto = |track: i64| -> Option<Vec<f32>> {
+        mean_embedding(
+            (c0..c1)
+                .flat_map(|g| persons[g].iter())
+                .filter(|p| p.track == track)
+                .filter_map(|p| emb_of(p.det)),
+        )
+    };
+    let mut it = IdentityTracker::new(
+        cfg.groups.assign.clone(),
+        [ca, cb],
+        [proto(left.0), proto(right.0)],
+    );
     let mut warnings = Vec::new();
-    let init_ambiguous = gt.ambiguous();
+    let init_ambiguous = it.ambiguous();
     if init_ambiguous {
         warnings.push("ambiguous_groups".to_string());
     }
@@ -252,74 +300,67 @@ pub fn run(
     let mut colour_n = [0usize; 2];
     let mut heights = Vec::new();
     let mut fighters: Vec<Vec<usize>> = Vec::with_capacity(n);
+    // Running embedding per track (the last samples, half weight each).
+    let mut track_emb: HashMap<i64, (f64, Vec<f32>)> = HashMap::new();
     for f in 0..n {
         let t = frames.t[f];
-        // Fighters of this frame: the best pair (or single person) by distance to
-        // the group centroids, preferring high box scores.
         let ps = &persons[f];
-        let cost = |i: usize, g: Group| -> Option<f32> {
-            let (score, _) = scores[f][i];
-            if score < gc.candidate_min_score {
-                return None;
-            }
-            let d = distance(&pose.app[ps[i].pose], &gt.centroids()[g.index()].appearance)?;
-            (d <= gc.accept_distance).then_some(d + gc.score_weight * (4.0 - score) / 4.0)
-        };
-        let mut best: (f32, Vec<usize>) = (f32::MAX, Vec::new());
-        for i in 0..ps.len() {
-            for j in 0..ps.len() {
-                if i == j {
-                    continue;
+        for p in ps {
+            if let Some(e) = emb_of(p.det) {
+                let entry = track_emb.entry(p.track).or_insert_with(|| (t, e.to_vec()));
+                for (a, b) in entry.1.iter_mut().zip(e) {
+                    *a = 0.5 * *a + 0.5 * b;
                 }
-                if let (Some(a), Some(b)) = (cost(i, Group::A), cost(j, Group::B))
-                    && a + b < best.0
-                {
-                    best = (a + b, vec![i, j]);
-                }
+                let norm = entry.1.iter().map(|x| x * x).sum::<f32>().sqrt().max(1e-9);
+                entry.1.iter_mut().for_each(|x| *x /= norm);
+                entry.0 = t;
             }
         }
-        if best.1.is_empty() {
-            // One fighter: the best single match, at the cost of a missing partner.
-            for i in 0..ps.len() {
-                for g in [Group::A, Group::B] {
-                    if let Some(c) = cost(i, g)
-                        && c + gc.accept_distance < best.0
-                    {
-                        best = (c + gc.accept_distance, vec![i]);
-                    }
-                }
-            }
-        }
-        fighters.push(best.1);
-        let obs: Vec<FighterObs> = fighters[f]
+        let idx: Vec<usize> = (0..ps.len())
+            .filter(|&i| scores[f][i].0 >= gc.candidate_min_score)
+            .collect();
+        let cands: Vec<Candidate> = idx
             .iter()
-            .map(|&i| FighterObs {
-                track: persons[f][i].track as u64,
-                appearance: &pose.app[persons[f][i].pose],
+            .map(|&i| Candidate {
+                track: ps[i].track as u64,
+                appearance: &pose.app[ps[i].pose],
+                reid: track_emb
+                    .get(&ps[i].track)
+                    .filter(|(te, _)| t - te <= gc.reid_max_age_s)
+                    .map(|(_, v)| v.as_slice()),
+                score: scores[f][i].0,
+                boxer: boxer[f][i],
             })
             .collect();
-        let assigned = gt.assign(t, &obs);
-        for (a, &i) in assigned.iter().zip(fighters[f].iter()) {
-            let p = &persons[f][i];
-            group[p.det] = a.group.index() as i8;
-            fighter_pose[f][a.group.index()] = p.pose as i32;
-            fighter_det[f][a.group.index()] = p.det as i32;
+        let pick = it.assign(t, &cands);
+        fighters.push(pick.iter().flatten().map(|&k| idx[k]).collect());
+        for (gi, k) in pick.iter().enumerate() {
+            let Some(k) = k else { continue };
+            let p = &persons[f][idx[*k]];
+            group[p.det] = gi as i8;
+            fighter_pose[f][gi] = p.pose as i32;
+            fighter_det[f][gi] = p.det as i32;
             heights.push(det.bbox[p.det][3]);
             let app = &pose.app[p.pose];
             for h in [app.gloves.as_ref(), app.torso.as_ref()]
                 .into_iter()
                 .flatten()
             {
-                colour[a.group.index()][0] += hue_share(h, &cfg.corners.red_hue_bins);
-                colour[a.group.index()][1] += hue_share(h, &cfg.corners.blue_hue_bins);
-                colour_n[a.group.index()] += 1;
+                colour[gi][0] += hue_share(h, &cfg.corners.red_hue_bins);
+                colour[gi][1] += hue_share(h, &cfg.corners.blue_hue_bins);
+                colour_n[gi] += 1;
             }
         }
         for g in [Group::A, Group::B] {
             let own = fighter_pose[f][g.index()];
             let opp = fighter_pose[f][g.other().index()];
             let vote = if own >= 0 && opp >= 0 {
-                stance_vote(&tr.smooth[own as usize], &tr.smooth[opp as usize], &pr)
+                stance_vote(
+                    &tr.smooth[own as usize],
+                    &tr.smooth[opp as usize],
+                    &pr,
+                    &cfg.groups.stance,
+                )
             } else {
                 None
             };
@@ -385,27 +426,16 @@ pub fn run(
             };
         }
     }
-    for f in 0..n {
-        for (i, p) in persons[f].iter().enumerate() {
-            role[p.det] = if fighters[f].contains(&i) {
-                1
-            } else if referee(p.track) {
-                2
-            } else {
-                0
-            };
-        }
-    }
     for g in 0..2 {
         if colour_n[g] > 0 {
             colour[g][0] /= colour_n[g] as f64;
             colour[g][1] /= colour_n[g] as f64;
         }
     }
-    if !init_ambiguous && gt.ambiguous() {
+    if !init_ambiguous && it.ambiguous() {
         warnings.push("ambiguous_groups".to_string());
     }
-    if gt.multiple_bouts_suspected {
+    if it.multiple_bouts_suspected {
         warnings.push("multiple_bouts_suspected".to_string());
     }
     heights.sort_by(f32::total_cmp);
@@ -419,6 +449,7 @@ pub fn run(
         "init_tracks": {"A": left.0, "B": right.0},
         "median_fighter_height_px": median_h,
         "frames_with_both": fighter_pose.iter().filter(|p| p[0] >= 0 && p[1] >= 0).count(),
+        "reid": reid.is_some(),
         "frames": n,
     });
     Ok(GroupsResult {

@@ -136,8 +136,14 @@ pub fn run(
         let mut order: Vec<usize> = (0..dets.len())
             .filter(|&i| dets[i].bbox[1] + dets[i].bbox[3] > foot_min)
             .collect();
+        // Largest first, but persons cut off by the bottom edge (spectators in
+        // front of a far camera) only after everyone standing fully in the picture.
+        let bottom = size.1 as f32 * cfg.decode.bottom_cut;
+        let cut = |i: usize| dets[i].bbox[1] + dets[i].bbox[3] > bottom;
         order.sort_by(|&a, &b| {
-            (dets[b].bbox[2] * dets[b].bbox[3]).total_cmp(&(dets[a].bbox[2] * dets[a].bbox[3]))
+            cut(a).cmp(&cut(b)).then(
+                (dets[b].bbox[2] * dets[b].bbox[3]).total_cmp(&(dets[a].bbox[2] * dets[a].bbox[3])),
+            )
         });
         order.truncate(cfg.decode.max_posed_persons);
         let boxes: Vec<[f32; 4]> = order.iter().map(|&i| dets[i].bbox).collect();

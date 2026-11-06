@@ -3,8 +3,9 @@
 
 [decode]
 max_height = 1080            # ANALYSIS_DECODE_HEIGHT overrides, never above the video height
-max_posed_persons = 4        # pose for the largest persons per frame
+max_posed_persons = 8        # pose for the largest persons per frame (cut off ones last)
 top_excluded = 0.142857      # foot point in the top seventh of the frame: no pose
+bottom_cut = 0.98            # foot point below this share of the height: cut off, posed last
 
 [detect]
 min_score = 0.35
@@ -51,10 +52,10 @@ activity_window_s = 3.0
 init_min_activity = 0.1
 init_confirm_s = 10.0
 init_confirm_share = 0.3
-# Once groups exist, fighters are chosen per frame by appearance and box score.
-candidate_min_score = 2.0
-accept_distance = 0.8
-score_weight = 0.3
+# Once groups exist, fighters are chosen per frame by colour, re identification
+# and box score ([groups.assign]).
+candidate_min_score = 1.5
+reid_max_age_s = 1.0
 [groups.roles]
 guard_wrist_to_head_max = 1.5
 facing_cos_min = 0.5
@@ -64,16 +65,31 @@ fighter_min_score = 2.0
 referee_max_score = 1.0
 referee_between_every_s = 60.0
 [groups.assign]
-switch_margin = 0.1
-switch_hold_s = 0.5
+hsv_weight = 1.0
+reid_weight = 1.0
+score_weight = 0.3
+role_weight = 0.5
+role_min = 0.2
+accept = 1.0
+reid_reject = 0.6
+smooth_s = 0.4
+stay_bonus = 0.05
+update_max = 0.6
+update_margin = 0.15
 centroid_window_s = 60.0
 ambiguous_below = 0.2
-foreign_above = 0.8
 foreign_hold_s = 30.0
 init_both_visible_s = 1.0
 [groups.stance]
-window_s = 2.0
-switch_hold_s = 1.0
+window_s = 4.0
+switch_hold_s = 3.0
+min_votes = 10
+min_margin = 0.15            # torso lengths between the feet along the line to the opponent
+min_distance = 1.0           # no vote in a clinch
+min_side_view = 0.6          # no vote when the camera looks along the line between the fighters
+
+[reid]
+rate_hz = 2.0                # embeddings of every posed person, twice per second
 
 [audio]
 sample_rate = 16000
@@ -98,6 +114,9 @@ length_pull_s = 15.0
 gong_snap_s = 3.0
 min_break_s = 30
 min_round_s = 30
+split_over_length = 1.3       # a run this many round lengths long is split at an end and a start gong
+gong_break_min_s = 30.0
+gong_break_max_s = 100.0
 
 [corners]
 confirmed_min_confidence = 0.9

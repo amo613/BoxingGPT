@@ -281,6 +281,60 @@ impl TrackData {
     }
 }
 
+/// Appearance embeddings of sampled person boxes (`reid` stage), stored as
+/// `i8` per value with one scale per row.
+#[derive(Clone, Debug, Default)]
+pub struct ReidData {
+    /// Detection index of each embedding.
+    pub det: Vec<u32>,
+    /// L2 normalised embeddings.
+    pub emb: Vec<Vec<f32>>,
+    /// Probability that the box shows a boxer (NaN without the model output).
+    pub boxer: Vec<f32>,
+}
+
+impl ReidData {
+    pub fn save(&self, path: &Path) -> Result<()> {
+        let dim = self.emb.first().map_or(0, Vec::len);
+        let mut q = Array2::<i8>::zeros((self.emb.len(), dim));
+        let mut scale = Vec::with_capacity(self.emb.len());
+        for (i, e) in self.emb.iter().enumerate() {
+            let m = e.iter().fold(0.0f32, |a, x| a.max(x.abs())).max(1e-9);
+            scale.push(m / 127.0);
+            for (j, x) in e.iter().enumerate() {
+                q[[i, j]] = (x / m * 127.0).round() as i8;
+            }
+        }
+        let mut w = npz_writer(path)?;
+        w.add_array("det", &Array1::from(self.det.clone()))?;
+        w.add_array("emb", &q)?;
+        w.add_array("scale", &Array1::from(scale))?;
+        w.add_array("boxer", &Array1::from(self.boxer.clone()))?;
+        w.finish()?;
+        Ok(())
+    }
+
+    pub fn load(path: &Path) -> Result<Self> {
+        let mut r = npz_reader(path)?;
+        let det: Array1<u32> = r.by_name("det")?;
+        let q: Array2<i8> = r.by_name("emb")?;
+        let scale: Array1<f32> = r.by_name("scale")?;
+        let boxer: Array1<f32> = r.by_name("boxer")?;
+        let emb = (0..q.shape()[0])
+            .map(|i| {
+                let v: Vec<f32> = q.row(i).iter().map(|x| *x as f32 * scale[i]).collect();
+                let n = v.iter().map(|x| x * x).sum::<f32>().sqrt().max(1e-9);
+                v.into_iter().map(|x| x / n).collect()
+            })
+            .collect();
+        Ok(Self {
+            det: det.to_vec(),
+            emb,
+            boxer: boxer.to_vec(),
+        })
+    }
+}
+
 /// Write named f32/i64/u8 arrays of the fighter export used by the ML workbench.
 pub fn npz_create(path: &Path) -> Result<NpzWriter<File>> {
     npz_writer(path)

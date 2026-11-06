@@ -50,6 +50,11 @@ pub struct RoundRules {
     pub min_break_s: usize,
     /// Rounds shorter than this are dropped.
     pub min_round_s: usize,
+    /// A run longer than this times the round length is split at a gong pair…
+    pub split_over_length: f64,
+    /// …whose second gong (next start) follows the first (end) by this many seconds.
+    pub gong_break_min_s: f64,
+    pub gong_break_max_s: f64,
 }
 
 impl Default for RoundRules {
@@ -62,6 +67,9 @@ impl Default for RoundRules {
             sitting_margin_torso: 0.2,
             extra_persons_min: 2,
             off_ring_share_min: 0.5,
+            split_over_length: 1.3,
+            gong_break_min_s: 30.0,
+            gong_break_max_s: 100.0,
             default_round_length_s: 180.0,
             length_pull_s: 15.0,
             gong_snap_s: 3.0,
@@ -175,8 +183,37 @@ pub fn build_rounds(
         runs.push((s0, lf + 1));
     }
     let length = round_length_s.unwrap_or(rules.default_round_length_s);
+    // Breaks the states missed (replays, close ups between rounds): an end gong
+    // followed by a start gong a break later splits a run that is far too long.
+    let mut split: Vec<(usize, usize)> = Vec::new();
+    for (mut s0, s1) in runs {
+        while (s1 - s0) as f64 > rules.split_over_length * length {
+            let lo = t0 + s0 as f64 + 0.5 * length;
+            let pair = gongs
+                .iter()
+                .copied()
+                .filter(|g| *g >= lo && *g < t0 + s1 as f64)
+                .find_map(|g1| {
+                    gongs
+                        .iter()
+                        .copied()
+                        .find(|g2| {
+                            g2 - g1 >= rules.gong_break_min_s
+                                && g2 - g1 <= rules.gong_break_max_s
+                                && *g2 < t0 + s1 as f64
+                        })
+                        .map(|g2| (g1, g2))
+                });
+            let Some((g1, g2)) = pair else { break };
+            let e = ((g1 - t0).ceil().max(0.0) as usize).max(s0 + 1);
+            let b = ((g2 - t0).floor().max(0.0) as usize).min(s1);
+            split.push((s0, e));
+            s0 = b;
+        }
+        split.push((s0, s1));
+    }
     let mut out = Vec::new();
-    for (s0, s1) in runs {
+    for (s0, s1) in split {
         if s1 - s0 < rules.min_round_s {
             continue;
         }
@@ -264,6 +301,22 @@ mod tests {
         assert_eq!(r[0].start_s, 8.5);
         assert_eq!(r[0].end_s, 111.0);
         assert!(r[0].start_gong && r[0].end_gong);
+    }
+
+    #[test]
+    fn gong_pair_splits_merged_rounds() {
+        // Two rounds whose break looked like fighting (replays): one run of 420 s.
+        let st = seq(&[(Fighting, 420), (Break, 60)]);
+        let r = build_rounds(
+            &st,
+            0.0,
+            &[0.5, 180.5, 240.5, 420.0],
+            Some(180.0),
+            &RoundRules::default(),
+        );
+        assert_eq!(r.len(), 2);
+        assert_eq!(r[0].end_s, 180.5);
+        assert_eq!(r[1].start_s, 240.5);
     }
 
     #[test]

@@ -17,6 +17,8 @@ pub struct DecodeCfg {
     pub max_height: u32,
     pub max_posed_persons: usize,
     pub top_excluded: f32,
+    /// A box whose foot point lies below this share of the height is cut off by the bottom edge.
+    pub bottom_cut: f32,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -63,15 +65,19 @@ pub struct GroupsCfg {
     /// The first pair must keep boxing in at least half of the following seconds.
     pub init_confirm_s: f64,
     pub init_confirm_share: f64,
-    /// After the groups exist: candidates need this box score…
+    /// After the groups exist: candidates need this box score.
     pub candidate_min_score: f32,
-    /// …and an appearance distance to their group of at most this.
-    pub accept_distance: f32,
-    /// Weight of a low box score against the appearance distance.
-    pub score_weight: f32,
+    /// A track's embedding counts this long after its last sample.
+    pub reid_max_age_s: f64,
     pub roles: RoleRules,
     pub assign: GroupRules,
     pub stance: StanceRules,
+}
+
+/// Section `[reid]`: sampling of the appearance embeddings.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct ReidCfg {
+    pub rate_hz: f64,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -97,6 +103,7 @@ pub struct AnalysisConfig {
     pub shots: ShotsCfg,
     pub segments: SegmentsCfg,
     pub groups: GroupsCfg,
+    pub reid: ReidCfg,
     pub audio: AudioConfig,
     pub rounds: RoundRules,
     pub corners: CornersCfg,
