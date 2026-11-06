@@ -15,20 +15,20 @@ class Calibration(BaseModel):
 
 
 class ColorOrder(StrEnum):
-    rgb = 'rgb'
-    bgr = 'bgr'
+    rgb = "rgb"
+    bgr = "bgr"
 
 
 class Dim(RootModel[int | str]):
     root: int | str = Field(
         ...,
-        description='One axis of a tensor shape: a fixed size or a named dynamic axis.',
+        description="One axis of a tensor shape: a fixed size or a named dynamic axis.",
     )
 
 
 class ModelFormat(StrEnum):
-    onnx = 'onnx'
-    logistic_json = 'logistic_json'
+    onnx = "onnx"
+    logistic_json = "logistic_json"
 
 
 class ImageSizeItem(RootModel[conint(ge=0)]):
@@ -36,13 +36,13 @@ class ImageSizeItem(RootModel[conint(ge=0)]):
 
 
 class Resize(StrEnum):
-    letterbox = 'letterbox'
-    stretch = 'stretch'
-    affine_crop = 'affine_crop'
+    letterbox = "letterbox"
+    stretch = "stretch"
+    affine_crop = "affine_crop"
 
 
 class TensorSpec(BaseModel):
-    dtype: str = Field(..., description='Element type, for example `float32`.')
+    dtype: str = Field(..., description="Element type, for example `float32`.")
     name: str
     shape: list[Dim]
 
@@ -51,33 +51,29 @@ class Preprocessing(BaseModel):
     color_order: ColorOrder | None = None
     image_size: list[ImageSizeItem] | None = Field(
         None,
-        description='Input size `[h, w]` for image models.',
+        description="Input size `[h, w]` for image models.",
         max_length=2,
         min_length=2,
     )
     mean: list[float] | None = Field(
         None,
-        description='Per channel mean, applied to pixel values in 0..255: `(p - mean) / std`.',
+        description="Per channel mean, applied to pixel values in 0..255: `(p - mean) / std`.",
     )
     params: dict[str, float] | None = Field(
         None,
-        description='Model specific numbers (crop padding, SimCC split ratio, thresholds such as `tau_left`).',
+        description="Model specific numbers (crop padding, SimCC split ratio, thresholds such as `tau_left`).",
     )
     resize: Resize | None = None
-    std: list[float] | None = Field(
-        None, description='Per channel standard deviation in 0..255 units.'
-    )
-    window_s: float | None = Field(
-        None, description='Time window in seconds of temporal models.'
-    )
+    std: list[float] | None = Field(None, description="Per channel standard deviation in 0..255 units.")
+    window_s: float | None = Field(None, description="Time window in seconds of temporal models.")
 
 
 class ModelManifest(BaseModel):
     calibrated_until: str | None = None
     calibration: Calibration | None = None
-    created_at: str = Field(..., description='Export time (ISO 8601).')
+    created_at: str = Field(..., description="Export time (ISO 8601).")
     data_version: str
-    format: ModelFormat | None = 'onnx'
+    format: ModelFormat | None = "onnx"
     git_commit: str
     git_dirty: bool
     inputs: list[TensorSpec]
@@ -87,10 +83,8 @@ class ModelManifest(BaseModel):
     opset: conint(ge=0) | None = None
     outputs: list[TensorSpec]
     preprocessing: Preprocessing
-    schema_version: conint(ge=0) = Field(
-        ..., description='Version of this format, now 1.'
-    )
-    sha256: str = Field(..., description='sha256 of the model file.')
+    schema_version: conint(ge=0) = Field(..., description="Version of this format, now 1.")
+    sha256: str = Field(..., description="sha256 of the model file.")
     tolerance: float
     tolerance_coreml: float
     train_until: str | None = None

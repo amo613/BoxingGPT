@@ -63,3 +63,18 @@ def test_peak_rule_and_matching() -> None:
     assert (tp, fp, fn) == (1, 1, 1)
     assert f1(1, 1, 1) == 0.5
     assert count_errors([Event(1.0, 0, 0, 0.9)], [(1.0, 0, 0), (1.5, 0, 1)]) == [0.5, 0.0]
+
+
+def test_stretch_keeps_the_evaluated_step() -> None:
+    from boxinggpt_ml.data.strike_dataset import stretch_time
+    from boxinggpt_ml.data.strike_features import LOOKAHEAD, WINDOW
+
+    n = WINDOW + 1
+    xy = np.zeros((n, 2, 17, 2), np.float32)
+    xy[:, 0, 0, 0] = np.arange(n)
+    mask = np.ones((n, 2, 17), bool)
+    anchor = WINDOW - LOOKAHEAD
+    for factor in (0.8, 1.25):
+        out, m = stretch_time(xy, mask, factor, anchor)
+        assert out[anchor, 0, 0, 0] == anchor
+        assert m[anchor].all()

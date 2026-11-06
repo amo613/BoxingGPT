@@ -12,7 +12,7 @@ import numpy as np
 from boxinggpt_ml.data.fighters import MIRROR, RATE_HZ, Seq30, load_fighters, resample_30hz
 from boxinggpt_ml.data.strike_features import LOOKAHEAD, WINDOW, features, window_at
 
-SIGMA_STEPS = 1.0  # bell of about two frames around each labelled onset
+SIGMA_STEPS = 2.0  # bell of two frames (sigma) around each labelled onset
 PAD_S = (WINDOW - LOOKAHEAD) / RATE_HZ + 0.2
 
 
@@ -62,7 +62,7 @@ class Augment:
     perspective: float = 0.1
     stretch: tuple[float, float] = (0.8, 1.25)
     noise: float = 0.01
-    drop_point: float = 0.1
+    drop_point: float = 0.05
     drop_frame: float = 0.05
 
 
@@ -98,17 +98,18 @@ def _augment_window(
     return xy, mask, tgt
 
 
-def _stretch(xy: np.ndarray, mask: np.ndarray, factor: float) -> tuple[np.ndarray, np.ndarray]:
-    """Resample a sequence in time around its last step (factor > 1 slows down)."""
+def stretch_time(xy: np.ndarray, mask: np.ndarray, factor: float, anchor: int) -> tuple[np.ndarray, np.ndarray]:
+    """Resample a sequence in time around step `anchor` (the evaluated step, so the
+    target stays aligned); factor > 1 slows down. Steps without source are masked."""
     n = xy.shape[0]
-    src = (n - 1) - (np.arange(n)[::-1] / factor)
-    src = src[::-1]
+    src = anchor + (np.arange(n) - anchor) / factor
+    inside = (src >= 0) & (src <= n - 1)
+    src = np.clip(src, 0, n - 1)
     i0 = np.clip(np.floor(src).astype(int), 0, n - 1)
     i1 = np.clip(i0 + 1, 0, n - 1)
     w = (src - i0)[:, None, None, None]
     out = xy[i0] * (1 - w) + xy[i1] * w
-    m = mask[i0] & mask[i1]
-    m[src < 0] = False
+    m = mask[i0] & mask[i1] & inside[:, None, None]
     return out.astype(np.float32), m
 
 
@@ -140,7 +141,7 @@ class StrikeSamples:
         mask[a - start : b - start] = rd.seq.mask[a:b]
         if self.aug is not None:
             st = self.rng.uniform(*self.aug.stretch)
-            xy, mask = _stretch(xy, mask, st)
+            xy, mask = stretch_time(xy, mask, st, anchor=WINDOW - LOOKAHEAD)
             xy, mask, tgt = _augment_window(xy, mask, tgt, self.rng, self.aug)
         feat = features(xy, mask)[1:]
         return feat, tgt.astype(np.float32), weight

@@ -61,7 +61,7 @@ def train_model(
         loss.backward()
         opt.step()
         sched.step()
-        running = 0.98 * running + 0.02 * float(loss) if step > 1 else float(loss)
+        running = 0.98 * running + 0.02 * float(loss.detach()) if step > 1 else float(loss.detach())
         if log_prefix is not None and step % 100 == 0:
             mlflow.log_metric(f"{log_prefix}loss", running, step=step)
             print(f"{log_prefix}step {step}/{steps} loss {running:.5f}", flush=True)
@@ -103,7 +103,7 @@ def peaks_with_truth(probs: np.ndarray, rd: Round) -> tuple[np.ndarray, np.ndarr
 
 def choose_tau(oof: list[tuple[np.ndarray, Round]]) -> tuple[float, float]:
     best = (0.5, -1.0)
-    for tau in np.arange(0.1, 0.91, 0.02):
+    for tau in np.arange(0.02, 0.91, 0.02):
         tp = fp = fn = 0
         for probs, rd in oof:
             ev = extract(probs, rd.seq.t, float(tau), rd.reviewed)
