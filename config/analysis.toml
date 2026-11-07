@@ -6,6 +6,7 @@ max_height = 1080            # ANALYSIS_DECODE_HEIGHT overrides, never above the
 max_posed_persons = 8        # pose for the largest persons per frame (cut off ones last)
 top_excluded = 0.142857      # foot point in the top seventh of the frame: no pose
 bottom_cut = 0.98            # foot point below this share of the height: cut off, posed last
+detect_every = 2             # detector on every 2nd frame, keypoint boxes of the frame before in between
 
 [detect]
 min_score = 0.35
@@ -65,7 +66,7 @@ fighter_min_score = 2.0
 referee_max_score = 1.0
 referee_between_every_s = 60.0
 [groups.assign]
-hsv_weight = 1.0
+hsv_weight = 0.5
 reid_weight = 1.0
 score_weight = 0.3
 role_weight = 0.5

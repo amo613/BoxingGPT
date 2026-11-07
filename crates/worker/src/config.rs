@@ -19,6 +19,18 @@ pub struct DecodeCfg {
     pub top_excluded: f32,
     /// A box whose foot point lies below this share of the height is cut off by the bottom edge.
     pub bottom_cut: f32,
+    /// The person detector runs on every n-th frame; in between, the posed
+    /// persons follow boxes around their keypoints of the frame before.
+    #[serde(default = "one", skip_serializing_if = "is_one")]
+    pub detect_every: usize,
+}
+
+fn one() -> usize {
+    1
+}
+
+fn is_one(v: &usize) -> bool {
+    *v == 1
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]

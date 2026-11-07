@@ -2,7 +2,8 @@
 # The worker refuses to start when a model is missing or its checksum differs.
 [models]
 person-detector = 2
-pose = 1
+pose = 2
 shot-boundary = 1
 strike-spotter = 2
 person-reid = 3
+gong-detector = 1

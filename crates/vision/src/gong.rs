@@ -102,7 +102,7 @@ impl GongDetector {
     pub fn new(rt: &Runtime, model: &LoadedModel, ep: Ep) -> Result<Self, VisionError> {
         let p = &model.manifest.preprocessing.params;
         Ok(Self {
-            session: rt.session(model, ep, 1)?,
+            session: rt.session(model, ep, 2)?,
             input: Array4::zeros((1, 1, PATCH, N_MELS)),
             tau: p.get("tau").copied().unwrap_or(0.5) as f32,
             min_gap_s: p.get("min_gap_s").copied().unwrap_or(2.0),

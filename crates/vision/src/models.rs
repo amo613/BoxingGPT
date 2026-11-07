@@ -154,6 +154,8 @@ impl Runtime {
     ) -> Result<Session, VisionError> {
         let mut b = Session::builder(&self.env).map_err(ort_err)?;
         b = b.with_intra_threads(intra_threads).map_err(ort_err)?;
+        // Several analyses and the labelling tools share the CPU: idle threads sleep.
+        b = b.with_intra_op_spinning(false).map_err(ort_err)?;
         b = b
             .with_optimization_level(ort::session::builder::GraphOptimizationLevel::All)
             .map_err(ort_err)?;

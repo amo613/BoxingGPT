@@ -70,6 +70,9 @@ enum Cmd {
     CheckModels,
 }
 
+/// Gong probabilities every 0.25 s (log mel frames of 10 ms).
+const GONG_HOP_FRAMES: usize = 25;
+
 fn main() -> Result<()> {
     tracing_subscriber::fmt()
         .with_env_filter(
@@ -417,7 +420,7 @@ fn analyze(
         let k = stage_key(
             "gongs",
             CODE_VERSION,
-            &json!({"audio": k_audio, "model": m.id()}),
+            &json!({"audio": k_audio, "model": m.id(), "hop_frames": GONG_HOP_FRAMES}),
         );
         if cache.has(&k) {
             stages.insert("gongs".into(), json!({"key": k, "cache_hit": true}));
@@ -429,7 +432,7 @@ fn analyze(
                     let mel = vision::gong::log_mel(&samples);
                     let mut det =
                         vision::gong::GongDetector::new(&rt, &m, vision::models::Ep::Cpu)?;
-                    det.gongs(&mel, 10)?
+                    det.gongs(&mel, GONG_HOP_FRAMES)?
                         .into_iter()
                         .map(|g| g + window.start_s)
                         .collect()

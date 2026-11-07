@@ -6,12 +6,13 @@ use std::time::Instant;
 
 use anyhow::{Context, Result, anyhow};
 use domain::appearance::{HIST_LEN, Hist, bin, normalised, rgb_to_hsv};
+use domain::pose::Pose;
 use media::Window;
 use media::decode::{Frame, VideoDecoder};
 use media::probe::MediaInfo;
 use vision::appearance::extract;
 use vision::camera::CameraMotion;
-use vision::detect::{PersonDetector, Prepared};
+use vision::detect::{Detection, PersonDetector, Prepared};
 use vision::image_ops::area_downscale;
 use vision::pose::PoseEstimator;
 use vision::shots::{ShotBoundary, THUMB_H, THUMB_W};
@@ -50,6 +51,32 @@ fn thumb_hist(thumb: &[u8]) -> Hist {
         h[bin(hh, s, v)] += 1.0;
     }
     normalised(h).unwrap_or([0.0; HIST_LEN])
+}
+
+/// Box around the confident keypoints of a pose (x, y, w, h), widened a little
+/// for arms that move on; `None` with fewer than four confident points.
+fn keypoint_box(p: &Pose, min_score: f32, size: (u32, u32)) -> Option<[f32; 4]> {
+    let pts: Vec<(f32, f32)> = p
+        .iter()
+        .filter(|k| k.score >= min_score)
+        .map(|k| (k.x, k.y))
+        .collect();
+    if pts.len() < 4 {
+        return None;
+    }
+    let (mut x0, mut y0, mut x1, mut y1) = (f32::MAX, f32::MAX, f32::MIN, f32::MIN);
+    for (x, y) in pts {
+        x0 = x0.min(x);
+        y0 = y0.min(y);
+        x1 = x1.max(x);
+        y1 = y1.max(y);
+    }
+    let (w, h) = (x1 - x0, y1 - y0);
+    let x0 = (x0 - 0.15 * w).max(0.0);
+    let y0 = (y0 - 0.12 * h).max(0.0);
+    let x1 = (x1 + 0.15 * w).min(size.0 as f32);
+    let y1 = (y1 + 0.05 * h).min(size.1 as f32);
+    (x1 > x0 && y1 > y0).then_some([x0, y0, x1 - x0, y1 - y0])
 }
 
 /// Run the pass over `window` of `video`.
@@ -121,6 +148,8 @@ pub fn run(
     let foot_min = size.1 as f32 * cfg.decode.top_excluded;
     let started = Instant::now();
     let mut last_log = Instant::now();
+    // Boxes of the posed persons for frames without a detector run.
+    let mut follow: Vec<Detection> = Vec::new();
     let total = ((window.end_s.unwrap_or(info.duration_s) - window.start_s) * info.fps()
         / step as f64)
         .max(1.0);
@@ -132,7 +161,13 @@ pub fn run(
     } in frame_rx
     {
         let img = &frame.image;
-        let dets = detector.detect_prepared(&prepared)?;
+        let every = cfg.decode.detect_every.max(1);
+        let dets: Vec<Detection> =
+            if every == 1 || frames.index.len().is_multiple_of(every) || follow.is_empty() {
+                detector.detect_prepared(&prepared)?
+            } else {
+                follow.clone()
+            };
         let mut order: Vec<usize> = (0..dets.len())
             .filter(|&i| dets[i].bbox[1] + dets[i].bbox[3] > foot_min)
             .collect();
@@ -152,6 +187,16 @@ pub fn run(
         } else {
             poser.estimate(img, &boxes)?
         };
+        follow = order
+            .iter()
+            .zip(poses.iter())
+            .filter_map(|(k, p)| {
+                keypoint_box(p, cfg.pose.min_keypoint_score, size).map(|b| Detection {
+                    bbox: b,
+                    score: dets[*k].score,
+                })
+            })
+            .collect();
         let base = detect.bbox.len() as u32;
         for (k, p) in order.iter().zip(poses.iter()) {
             pose.det.push(base + *k as u32);
