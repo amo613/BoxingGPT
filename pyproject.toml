@@ -25,6 +25,7 @@ dependencies = [
 [project.scripts]
 contracts-sync = "boxinggpt_ml.contracts_tool:sync"
 contracts-check = "boxinggpt_ml.contracts_tool:check"
+pretrain-strike-encoder = "boxinggpt_ml.train.pretrain_encoder:main"
 train-strike-spotter = "boxinggpt_ml.train.strike_spotter:main"
 
 [build-system]

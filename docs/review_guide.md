@@ -49,3 +49,23 @@ target means punch; stopped at half way or less means feint.
 - When a row is too unclear to judge (fighters hidden, motion blur, cut),
   answer as best you can and add `"unclear": true`.
 - Do not guess from earlier rows; judge each row on its own crops.
+
+## Dispute rows (adjudication, 12 crops, 0.05 s apart)
+
+Folders `r<N>_adjudicate` hold rows where two labellings, or a labelling and
+the model, disagree. Each row shows the named fighter (`#7 B 242.60s`) from
+0.25 s before to 0.30 s after the moment in question; the yellow crop (slot 5)
+is that moment, the slot number and offset stand above each crop. The
+question is always: **does the named fighter start a thrown punch within
+±0.25 s of the yellow crop?** Judge carefully and independently: earlier
+labels may be wrong in either direction. Render larger native frames yourself
+whenever the crops are not enough (they usually are not for close exchanges).
+
+- Punch: `{"id": 7, "punch": true, "hand": "left", "slot": 4}` (slot = first
+  crop where the arm clearly starts to extend; hand = arm colour drawn).
+- No punch: `{"id": 7, "punch": false}`; a clear feint instead:
+  `{"id": 7, "punch": false, "feint": true, "hand": "left"}`.
+- Two different punches in the row: answer the one closest to the yellow crop.
+
+The same rules as above decide what is a punch (thrown, landed, blocked or
+missed) and what is not (pawing, measuring, pushes, holding).

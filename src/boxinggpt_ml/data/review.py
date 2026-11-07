@@ -182,6 +182,30 @@ def _crop_box(
     return xa, ya, int(side), int(side)
 
 
+def _follow_boxes(
+    f: Fighters, idxs: list[int], fighter: int, img_w: int, img_h: int, k: float
+) -> list[tuple[int, int, int, int]] | None:
+    """Per slot square crops of one size that follow the fighter; slots without
+    a box take the nearest slot's centre (no jumps in zoom)."""
+    if fighter < 0:
+        return None
+    b = f.bbox[idxs, fighter] * k
+    ok = np.isfinite(b[:, 0])
+    if not ok.any():
+        return None
+    side = float(min(max(1.3 * np.median(b[ok, 3]), np.median(b[ok, 2]) * 1.6) * 1.1, img_w, img_h))
+    cx = b[:, 0] + b[:, 2] / 2
+    cy = b[:, 1] + b[:, 3] / 2
+    good = np.flatnonzero(ok)
+    out = []
+    for j in range(len(idxs)):
+        n = good[np.argmin(np.abs(good - j))]
+        xa = int(np.clip(cx[n] - side / 2, 0, img_w - side))
+        ya = int(np.clip(cy[n] - side / 2, 0, img_h - side))
+        out.append((xa, ya, int(side), int(side)))
+    return out
+
+
 def _draw_person(
     img: np.ndarray, kp: np.ndarray, g: int, focus: bool, k: float, box: tuple[int, int, int, int], px: int
 ) -> None:
@@ -234,6 +258,7 @@ def render(
             need.setdefault(int(f.frame_index[i]), []).append((it.id, slot))
     crops: dict[tuple[int, int], np.ndarray] = {}
     boxes = {it.id: _crop_box(f, plan[n], it.fighter, vid_w, vid_h, k) for n, it in enumerate(items)}
+    follow = {it.id: _follow_boxes(f, plan[n], it.fighter, vid_w, vid_h, k) for n, it in enumerate(items)}
     by_id = {it.id: (it, plan[n]) for n, it in enumerate(items)}
     if need:
         first, last = min(need), max(need)
@@ -246,9 +271,8 @@ def render(
             for item_id, slot in need.get(pos, []):
                 it, idxs = by_id[item_id]
                 fi = idxs[slot]
-                box = boxes[item_id]
-                if it.fighter >= 0 and np.isfinite(f.bbox[fi, it.fighter, 0]):
-                    box = _crop_box(f, [fi], it.fighter, vid_w, vid_h, k)
+                fb = follow[item_id]
+                box = fb[slot] if fb is not None else boxes[item_id]
                 xa, ya, side, _ = box
                 crop = cv2.resize(frame[ya : ya + side, xa : xa + side], (px, px), interpolation=cv2.INTER_AREA)
                 for g in range(2):
@@ -277,6 +301,8 @@ def render(
                 label = f"{it.frame_times[slot] - (it.t_from if it.kind == 'full' else it.t_center):+.1f}"
                 if it.kind == "full":
                     label = f"{slot}"
+                elif it.kind == "dispute":
+                    label = f"{slot}  {it.frame_times[slot] - it.t_center:+.2f}"
                 cv2.putText(row, label, (slot * px + 4, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (200, 200, 200), 1)
             rows.append(row)
         sheet = np.vstack(rows)

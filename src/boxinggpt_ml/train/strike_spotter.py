@@ -73,7 +73,14 @@ def _train_one(
 ) -> StrikeSpotter:
     dev = device()
     torch.manual_seed(seed)
-    model = build(cfg).to(dev)
+    model = build(cfg)
+    pre = cfg["model"].get("pretrained")
+    if pre:
+        # Encoder from self supervised pretraining (pretrain-strike-encoder).
+        missing = model.load_state_dict(torch.load(ROOT / pre, weights_only=False)["state"], strict=False)
+        if any(k.startswith(("inp.", "blocks.")) for k in missing.missing_keys):
+            raise SystemExit(f"pretrained encoder {pre} does not fit the model")
+    model = model.to(dev)
     t = cfg["train"]
     ema_decay = float(t.get("ema", 0.0))
     ema = (

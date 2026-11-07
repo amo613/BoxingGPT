@@ -32,7 +32,7 @@ def main() -> None:
     seq = resample_30hz(f, args.t_start, args.t_end)
     items, _ = make_items(seq, args.threshold, args.random_share, args.mode)
     out = env.ml_data_root / "review" / args.video_id / f"r{args.round}_{args.mode}{args.suffix}"
-    rows, px = (6, 150) if args.mode == "full" else (4, 190)
+    rows, px = (5, 200) if args.mode == "full" else (4, 190)
     sheets = render(video, f, items, out, rows, px)
     meta = {
         "video_id": args.video_id,

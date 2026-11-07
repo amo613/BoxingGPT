@@ -19,6 +19,7 @@ def main() -> None:
     ap.add_argument("--name", required=True)
     ap.add_argument("--sets", nargs="+", required=True, help="folders under data/labels/strikes")
     ap.add_argument("--test", nargs="+", required=True, help="video ids whose rounds are test")
+    ap.add_argument("--exclude", nargs="*", default=[], help="video ids left out completely")
     args = ap.parse_args()
     kinds = {
         v["bout_video_id"]: v["kind"]
@@ -26,10 +27,15 @@ def main() -> None:
         for v in json.loads(f.read_text())
     }
     rounds = []
+    seen: set[tuple[str, int]] = set()  # the first set listed wins (clean before v2)
     for s in args.sets:
         for f in sorted((ROOT / "data/labels/strikes" / s).glob("*/*.json")):
             lab = json.loads(f.read_text())
             vid = lab["bout_video_id"]
+            key = (vid, lab["round"])
+            if vid in args.exclude or key in seen:
+                continue
+            seen.add(key)
             rounds.append(
                 {
                     "labels": str(f.relative_to(ROOT)),
@@ -43,7 +49,7 @@ def main() -> None:
                 }
             )
     test_kinds = {r["kind"] for r in rounds if r["split"] == "test"}
-    if test_kinds != {"amateur_fixed", "tv"}:
+    if not args.exclude and test_kinds != {"amateur_fixed", "tv"}:
         raise SystemExit(f"the test videos must hold amateur and TV rounds, got {sorted(test_kinds)}")
     out = ROOT / "data/datasets" / f"{args.name}.json"
     out.parent.mkdir(parents=True, exist_ok=True)

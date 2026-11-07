@@ -1,0 +1,110 @@
+[
+ {
+  "bout_video_id": "afa57587-6785-4405-9318-073d90814088",
+  "kind": "tv",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/afa57587-6785-4405-9318-073d90814088/source.mp4",
+  "media_sha256": "6ea68f850d13f6db964fbc399e41389971330247b200e1b43d9987cbbca97cfa",
+  "url": "https://www.youtube.com/watch?v=stJH6XgImoU",
+  "title": "Davis vs Martin FULL FIGHT: June 15, 2024 | PBC on Prime Video",
+  "channel": "Premier Boxing Champions",
+  "width": 1920,
+  "height": 1080,
+  "fps": 59.94,
+  "duration_s": 2607.6,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Frank Martin",
+    "source": "usa_pro",
+    "boxer_id": "814937",
+    "stance": "southpaw"
+   },
+   {
+    "name": "Gervonta Davis",
+    "source": "unmatched",
+    "boxer_id": "643387",
+    "stance": "southpaw"
+   }
+  ],
+  "bout": {
+   "date": "2024-06-15",
+   "scheduled_rounds": 12,
+   "round_length_s": 180,
+   "result": "L-KO 8/12 (Frank Martin)",
+   "location": "Nevada, Las Vegas, MGM Grand, Grand Garden Arena"
+  },
+  "notes": "PBC on Prime Video, WBA-Leichtgewicht-WM, MGM Grand Garden Arena, 1080p 59.94 fps. Vorberichte, Tale of the Tape und Einmärsche bis ca. 5:25. R1 beginnt bei ca. 5:30 (Rundenuhr unten links 'x of 12', zählt von 3:00 herunter). Runden starten genau alle 240 s (R2 9:30, R3 13:30, R4 17:30, R5 21:30, R6 25:30, R7 29:30, R8 33:30), Pausen also vollständig ca. 60 s, mit Eckenbildern, Zeitlupen-Wiederholungen und Grafiken (u. a. Wettquoten-Einblendung, Übergangsgrafik 'DAVIS X MARTIN'). Davis gewinnt durch KO in R8 (Martin am Boden ca. 36:00), danach Interviews bis Videoende. Davis Linksausleger: schwarze Hose mit bunten Kreuzen, weiße Handschuhe, viele Tattoos, Zöpfe. Martin Linksausleger: hell-lila Hose, silbergraue Handschuhe. Beide Linksausleger (Davis auch im Bild)."
+ },
+ {
+  "bout_video_id": "74748b8a-b738-46a9-89d4-7bed215dceb1",
+  "kind": "tv",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/74748b8a-b738-46a9-89d4-7bed215dceb1/source.mp4",
+  "media_sha256": "c476c308033685552d0832a8db97e3e7adc41092199fb550a3e46471265a2626",
+  "url": "https://www.youtube.com/watch?v=zkD5eO_pxYE",
+  "title": "ERMAL HADRIBEAJ VS. BOHDAN SHTONDA | FULL FIGHT",
+  "channel": "Universum Boxing",
+  "width": 1920,
+  "height": 1080,
+  "fps": 29.97,
+  "duration_s": 3229.8,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Ermal Hadribeaj",
+    "source": "usa_pro",
+    "boxer_id": "887713",
+    "stance": "southpaw"
+   },
+   {
+    "name": "Bohdan Shtonda",
+    "source": "unmatched",
+    "boxer_id": "941477",
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": "2024-01-27",
+   "scheduled_rounds": 10,
+   "round_length_s": 180,
+   "result": "W-UD 10/10 (Ermal Hadribeaj)",
+   "location": "Nordrhein-Westfalen, Cologne, Motorworld"
+  },
+  "notes": "Universum Boxing Night #10 (eigene Übertragung von Universum Boxing), WBC International Halbmittelgewicht, Motorworld Köln, weißer Ringboden, 1080p 29.97 fps. Ringsprecher und Einmärsche bis ca. 6:55, R1 beginnt bei ca. 7:01 (Rundenuhr unten rechts 'x/10' mit Namen, zählt von 3:00 herunter, nicht durchgehend eingeblendet). R10 beginnt ca. 44:10, also etwas mehr als 9 x 240 s nach R1: Pausen nicht gekürzt, mit Eckenbildern, Nahaufnahmen und Wiederholungen. Alle 10 Runden, danach Urteil und Interviews. Hadribeaj Linksausleger: schwarze Hose mit rotem Bund und weißem Muster, schwarze Handschuhe, dunkle Haare und Bart. Shtonda: weiß-goldene Hose mit Aufschrift 'SHTONDA', weiße Handschuhe, blonde kurze Haare."
+ },
+ {
+  "bout_video_id": "1bae6b7d-d35e-4d14-afb0-a0adddeb8692",
+  "kind": "tv",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/1bae6b7d-d35e-4d14-afb0-a0adddeb8692/source.mp4",
+  "media_sha256": "a42af6d553be908dbdf71be279f192476862c0549247781650bdd57f45d3eda1",
+  "url": "https://www.youtube.com/watch?v=24k_yhzAexQ",
+  "title": "Boots Ennis vs Eimantas Stanionis | Full Unification Fight | Matchroom Boxing",
+  "channel": "Matchroom Boxing",
+  "width": 1920,
+  "height": 1080,
+  "fps": 25.0,
+  "duration_s": 2182.8,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Jaron Ennis",
+    "source": "usa_pro",
+    "boxer_id": "756515",
+    "stance": "orthodox"
+   },
+   {
+    "name": "Eimantas Stanionis",
+    "source": "unmatched",
+    "boxer_id": "791796",
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": "2025-04-12",
+   "scheduled_rounds": 12,
+   "round_length_s": 180,
+   "result": "W-RTD 6/12 (Jaron Ennis)",
+   "location": "New Jersey, Atlantic City, Boardwalk Hall"
+  },
+  "notes": "Matchroom/DAZN-Übertragung, Weltergewicht-Vereinigung IBF/WBA, Boardwalk Hall Atlantic City, blauer Ringboden, 1080p 25 fps. Video beginnt kurz vor dem Kampf, R1 beginnt bei ca. 0:46 (Rundenuhr unten links 'ROUND x OF 12', zählt von 3:00 herunter). Runden starten genau alle 240 s (R2 4:46, R3 8:46, R4 12:46, R5 16:46, R6 20:46), Pausen also vollständig ca. 60 s mit Eckenbildern und Wiederholungen. Stanionis gibt nach R6 auf (RTD), danach Interviews bis Videoende. Ennis Rechtsausleger: grau-grüne Fransenhose mit Aufschrift 'BOOTS', pinke Handschuhe. Stanionis: schwarze Hose mit Bund in Gelb-Grün-Rot, dunkle Handschuhe, kurze helle Haare."
+ }
+]
