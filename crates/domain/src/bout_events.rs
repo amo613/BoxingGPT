@@ -25,6 +25,10 @@ pub struct FrameView {
     pub referee: Option<BoxXywh>,
     /// Live ring picture (not a replay, close up or graphic).
     pub live: bool,
+    /// Inside a found round (not the break between rounds).
+    pub in_round: bool,
+    /// Picture height in the pixels of the poses (0: unknown).
+    pub height: f32,
 }
 
 /// Thresholds of the event rules (section `[events]` of `analysis.toml`).
@@ -40,15 +44,28 @@ pub struct EventRules {
     pub break_after_s: f64,
     /// A body point lower than this many torso lengths above the floor touches it.
     pub floor_torso: f32,
-    /// A knockdown needs floor contact this long.
+    /// A knockdown needs floor contact this long ...
     pub knockdown_min_s: f64,
-    /// Floor contact gaps shorter than this do not end it.
+    /// ... seen in frames covering at least this long (bridged gaps do not count).
+    pub knockdown_seen_s: f64,
+    /// Frames that show the fighter up end floor contact after this long in a row.
     pub knockdown_gap_s: f64,
-    /// The opponent must have thrown a strike this long before the floor contact
-    /// (no counting model yet: without a strike it is a slip).
+    /// Frames that cannot judge the floor (no pose, no ankles, cut, half up) end
+    /// floor contact only after this long.
+    pub knockdown_unseen_s: f64,
+    /// Up: every judged body point at least this many torso lengths above the floor.
+    pub stand_torso: f32,
+    /// The opponent must have thrown a strike this long before the fighter was
+    /// last seen up (no counting model yet: without a strike a short fall is a slip).
     pub knockdown_strike_s: f64,
-    /// Reference torso length from standing frames this long before.
+    /// Floor contact this long inside a round is a knockdown even without a seen
+    /// strike (the strike often falls into a cut).
+    pub knockdown_alone_s: f64,
+    /// Reference torso length: standing frames up to this long before the last one.
     pub floor_window_s: f64,
+    /// Ankles this close to the bottom edge (share of the picture height) are not
+    /// trusted as the floor: close ups cut the legs off and the pose model invents them.
+    pub floor_edge: f32,
 }
 
 impl Default for EventRules {
@@ -60,9 +77,14 @@ impl Default for EventRules {
             break_after_s: 1.0,
             floor_torso: 0.15,
             knockdown_min_s: 1.0,
+            knockdown_seen_s: 0.5,
             knockdown_gap_s: 0.3,
-            knockdown_strike_s: 2.0,
+            knockdown_unseen_s: 1.5,
+            stand_torso: 0.5,
+            knockdown_strike_s: 3.0,
+            knockdown_alone_s: 3.0,
             floor_window_s: 5.0,
+            floor_edge: 0.04,
         }
     }
 }
@@ -245,13 +267,59 @@ fn median(v: &mut [f32]) -> Option<f32> {
     Some(v[v.len() / 2])
 }
 
+/// Longest frame step that counts as seen floor contact (longer steps are gaps).
+const MAX_STEP_S: f64 = 0.1;
+
+/// An open floor contact of one fighter.
+#[derive(Clone, Copy, Debug)]
+struct Fall {
+    start: f64,
+    /// Last frame with floor contact.
+    end: f64,
+    score_sum: f32,
+    n: usize,
+    /// Time covered by frames that show the floor contact (bridged gaps excluded).
+    seen: f64,
+    /// Last time the fighter was seen up before the fall.
+    up_before: Option<f64>,
+}
+
+/// Floor state of a fighter in one frame.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Floor {
+    /// A body point touches the floor (best score of the touching points).
+    Down(f32),
+    /// Every judged body point is well above the floor.
+    Up,
+    /// Not judged: no pose, no ankles, not live, or half way.
+    Unseen,
+}
+
+const FLOOR_POINTS: [usize; 8] = [
+    kp::L_KNEE,
+    kp::R_KNEE,
+    kp::L_WRIST,
+    kp::R_WRIST,
+    kp::L_HIP,
+    kp::R_HIP,
+    kp::L_SHOULDER,
+    kp::R_SHOULDER,
+];
+
 /// Knockdowns: knee, wrist, hip or shoulder of a fighter within `floor_torso`
-/// torso lengths above the floor for at least `knockdown_min_s`. The floor is the
-/// fighter's own lowest ankle in the same frame, so camera pans and zooms do not
-/// move it; when his ankles are not seen (cut off by a close up) the frame is not
-/// judged. The torso length is the median of his standing frames in the last
-/// `floor_window_s`. Without a counting model, a knockdown needs a strike of the
-/// opponent in the `knockdown_strike_s` before (otherwise it is a slip).
+/// torso lengths above the floor for at least `knockdown_min_s`, inside a round,
+/// and actually seen in frames covering `knockdown_seen_s` of it.
+/// The floor is the fighter's own lowest ankle in the same frame, so camera pans
+/// and zooms do not move it; when his ankles are not seen, lie at the bottom edge
+/// of the picture (`floor_edge`) or below his box (both invented by close ups),
+/// the frame is not judged.
+/// The torso length is the larger of his current one and the median of his last
+/// standing frames (`floor_window_s` up to the last one; a lying torso looks short).
+/// Frames that are not judged end floor contact only after `knockdown_unseen_s`
+/// (television cuts to close ups right after a knockdown), frames that show him
+/// up only after `knockdown_gap_s` of them in a row (single pose glitches do not). Without a counting model, a knockdown needs a
+/// strike of the opponent in the `knockdown_strike_s` before the fighter was last
+/// seen up, or floor contact of at least `knockdown_alone_s` (a slip is short).
 /// `strikes` are (time, group) of thrown strikes.
 pub fn knockdowns(
     r: &PoseRules,
@@ -269,50 +337,118 @@ pub fn knockdowns(
                 standing(r, p).map(|t| (f.t, t))
             })
             .collect();
-        let hit: Vec<Option<f32>> = frames
-            .iter()
-            .map(|f| {
-                if !f.live {
-                    return None;
-                }
-                let p = f.pose[g].as_ref()?;
-                let a = stand.partition_point(|s| s.0 < f.t - rules.floor_window_s);
-                let b = stand.partition_point(|s| s.0 < f.t);
-                let recent = &stand[a..b];
-                let torso = median(&mut recent.iter().map(|s| s.1).collect::<Vec<_>>())?;
-                let floor = ankle_y(r, p)?;
-                let limit = floor - rules.floor_torso * torso;
-                [
-                    kp::L_KNEE,
-                    kp::R_KNEE,
-                    kp::L_WRIST,
-                    kp::R_WRIST,
-                    kp::L_HIP,
-                    kp::R_HIP,
-                    kp::L_SHOULDER,
-                    kp::R_SHOULDER,
-                ]
-                .into_iter()
-                .filter(|&i| r.point(p, i).is_some_and(|q| q.1 >= limit))
-                .map(|i| p[i].score)
-                .reduce(f32::max)
-            })
-            .collect();
-        let group = if g == 0 { Group::A } else { Group::B };
-        for s in spans(frames, &hit, rules.knockdown_gap_s, rules.knockdown_min_s) {
-            let actor = group.other();
-            let hit_before = strikes.iter().any(|&(t, sg)| {
-                sg == actor && t <= s.start_s && t >= s.start_s - rules.knockdown_strike_s
+        let state = |f: &FrameView| -> Floor {
+            if !f.in_round {
+                return Floor::Up;
+            }
+            let Some(p) = f.pose[g].as_ref().filter(|_| f.live) else {
+                return Floor::Unseen;
+            };
+            // His last standing frames, however long ago (a knockdown can last).
+            let b = stand.partition_point(|s| s.0 < f.t);
+            let reference = b.checked_sub(1).and_then(|last| {
+                let a = stand.partition_point(|s| s.0 < stand[last].0 - rules.floor_window_s);
+                median(&mut stand[a..b].iter().map(|s| s.1).collect::<Vec<_>>())
             });
-            if hit_before {
+            let torso = match (reference, r.torso_length(p)) {
+                (Some(x), Some(y)) => x.max(y),
+                (x, y) => match x.or(y) {
+                    Some(t) => t,
+                    None => return Floor::Unseen,
+                },
+            };
+            // Invented ankles: at the bottom edge of the picture or below the person's box.
+            let below_box =
+                |y: f32| f.bbox[g].is_some_and(|b| y > b[1] + b[3] + rules.floor_torso * torso);
+            let Some(floor) = ankle_y(r, p).filter(|&y| {
+                (f.height <= 0.0 || y < f.height * (1.0 - rules.floor_edge)) && !below_box(y)
+            }) else {
+                return Floor::Unseen;
+            };
+            let heights: Vec<(f32, f32)> = FLOOR_POINTS
+                .into_iter()
+                .filter_map(|i| r.point(p, i).map(|q| ((floor - q.1) / torso, p[i].score)))
+                .collect();
+            let touch = heights
+                .iter()
+                .filter(|h| h.0 <= rules.floor_torso)
+                .map(|h| h.1)
+                .reduce(f32::max);
+            match touch {
+                Some(c) => Floor::Down(c),
+                None if !heights.is_empty() && heights.iter().all(|h| h.0 >= rules.stand_torso) => {
+                    Floor::Up
+                }
+                None => Floor::Unseen,
+            }
+        };
+        let group = if g == 0 { Group::A } else { Group::B };
+        let actor = group.other();
+        let mut cur: Option<Fall> = None;
+        let mut last_up: Option<f64> = None;
+        let close = |c: Fall, out: &mut Vec<Knockdown>| {
+            if c.end - c.start < rules.knockdown_min_s || c.seen < rules.knockdown_seen_s {
+                return;
+            }
+            let from = c.up_before.unwrap_or(c.start) - rules.knockdown_strike_s;
+            let struck = strikes
+                .iter()
+                .any(|&(t, sg)| sg == actor && t >= from && t <= c.start);
+            if struck || c.end - c.start >= rules.knockdown_alone_s {
                 out.push(Knockdown {
-                    t_video_s: s.start_s,
+                    t_video_s: c.start,
                     target: group,
-                    actor: Some(actor),
-                    end_s: s.end_s,
-                    confidence: s.confidence,
+                    actor: struck.then_some(actor),
+                    end_s: c.end,
+                    confidence: c.score_sum / c.n as f32,
                 });
             }
+        };
+        // Start of the current run of frames showing him up (single glitches do not end a fall).
+        let mut up_since: Option<f64> = None;
+        let mut prev_t: Option<f64> = None;
+        for f in frames {
+            let step = prev_t.map_or(0.0, |p| (f.t - p).min(MAX_STEP_S));
+            prev_t = Some(f.t);
+            match state(f) {
+                Floor::Down(score) => {
+                    up_since = None;
+                    let c = cur.get_or_insert(Fall {
+                        start: f.t,
+                        end: f.t,
+                        score_sum: 0.0,
+                        n: 0,
+                        seen: 0.0,
+                        up_before: last_up,
+                    });
+                    c.end = f.t;
+                    c.score_sum += score;
+                    c.n += 1;
+                    c.seen += step;
+                }
+                Floor::Up => {
+                    let since = *up_since.get_or_insert(f.t);
+                    if let Some(c) = cur
+                        && f.t - since >= rules.knockdown_gap_s
+                    {
+                        close(c, &mut out);
+                        cur = None;
+                    }
+                    last_up = Some(f.t);
+                }
+                Floor::Unseen => {
+                    up_since = None;
+                    if let Some(c) = cur
+                        && f.t - c.end > rules.knockdown_unseen_s
+                    {
+                        close(c, &mut out);
+                        cur = None;
+                    }
+                }
+            }
+        }
+        if let Some(c) = cur {
+            close(c, &mut out);
         }
     }
     out.sort_by(|a, b| a.t_video_s.total_cmp(&b.t_video_s));
@@ -358,6 +494,8 @@ mod tests {
             bbox: [Some(ba), Some(bb)],
             referee: None,
             live: true,
+            in_round: true,
+            height: 0.0,
         }
     }
 
@@ -485,10 +623,112 @@ mod tests {
         assert_eq!(k[0].actor, Some(Group::A));
         assert!((k[0].t_video_s - 3.0).abs() < 0.05);
         // Without a strike before it is a slip.
-        assert!(knockdowns(&r, &rules, &frames, &[(0.2, Group::A)]).is_empty());
+        assert!(knockdowns(&r, &rules, &frames, &[(-1.0, Group::A)]).is_empty());
         // Half a second on the floor is too short.
         let short: Vec<FrameView> = frames.iter().filter(|f| f.t < 3.5).cloned().collect();
         assert!(knockdowns(&r, &rules, &short, &[(2.5, Group::A)]).is_empty());
+    }
+
+    /// Lying on the floor: hips, shoulders, knees and wrists at ankle height.
+    fn lying(x: f32) -> Pose {
+        let mut p = upright(x);
+        for (k, y) in [
+            (kp::L_SHOULDER, 395.0),
+            (kp::R_SHOULDER, 395.0),
+            (kp::L_HIP, 398.0),
+            (kp::R_HIP, 398.0),
+            (kp::L_KNEE, 399.0),
+            (kp::R_KNEE, 399.0),
+            (kp::L_WRIST, 390.0),
+            (kp::R_WRIST, 390.0),
+        ] {
+            p[k].y = y;
+        }
+        p
+    }
+
+    #[test]
+    fn a_long_knockdown_after_a_cut_counts_without_a_seen_strike() {
+        let r = PoseRules::default();
+        let rules = EventRules::default();
+        // Standing, then a cut (no poses) in which the strike lands, then lying,
+        // with a second without ankles in between.
+        let mut frames = at(0.0, 3.0, apart_frame);
+        frames.extend(at(3.0, 5.0, |t| {
+            let mut f = apart_frame(t);
+            f.pose = [None, None];
+            f
+        }));
+        frames.extend(at(5.0, 9.0, |t| {
+            let mut f = apart_frame(t);
+            let mut p = lying(300.0);
+            if (6.0..7.0).contains(&t) {
+                for k in [kp::L_ANKLE, kp::R_ANKLE] {
+                    p[k].score = 0.0;
+                }
+            }
+            // A single pose glitch that looks upright.
+            if (7.5..7.54).contains(&t) {
+                p = upright(300.0);
+            }
+            f.pose[1] = Some(p);
+            f
+        }));
+        let k = knockdowns(&r, &rules, &frames, &[]);
+        assert_eq!(k.len(), 1);
+        assert_eq!(k[0].target, Group::B);
+        assert_eq!(k[0].actor, None);
+        assert!((k[0].t_video_s - 5.0).abs() < 0.05);
+        assert!(k[0].end_s > 8.9);
+        // A strike before the cut names the actor.
+        let k = knockdowns(&r, &rules, &frames, &[(2.5, Group::A)]);
+        assert_eq!(k[0].actor, Some(Group::A)); // Ankles at the bottom edge of the picture (a close up invents them) are no floor.
+        let edge: Vec<FrameView> = frames
+            .iter()
+            .cloned()
+            .map(|mut f| {
+                f.height = 410.0;
+                f
+            })
+            .collect();
+        assert!(knockdowns(&r, &rules, &edge, &[(2.5, Group::A)]).is_empty()); // Ankles below the person's box are invented too.
+        let boxed: Vec<FrameView> = frames
+            .iter()
+            .cloned()
+            .map(|mut f| {
+                f.bbox[1] = Some([265.0, 300.0, 70.0, 60.0]);
+                f
+            })
+            .collect();
+        assert!(knockdowns(&r, &rules, &boxed, &[(2.5, Group::A)]).is_empty());
+    }
+
+    #[test]
+    fn a_few_floor_frames_between_unseen_ones_are_no_knockdown() {
+        let r = PoseRules::default();
+        let rules = EventRules::default();
+        // Legs hidden behind the apron: almost no judged frames, a knee on the floor
+        // in one frame every half second.
+        let mut frames = at(0.0, 3.0, apart_frame);
+        frames.extend(at(3.0, 5.0, |t| {
+            let mut f = apart_frame(t);
+            f.pose[1] = (((t - 3.0) * 30.0).round() as i64 % 15 == 0).then(|| down(300.0));
+            f
+        }));
+        assert!(knockdowns(&r, &rules, &frames, &[(2.5, Group::A)]).is_empty());
+    }
+
+    #[test]
+    fn sitting_in_the_break_is_never_a_knockdown() {
+        let r = PoseRules::default();
+        let rules = EventRules::default();
+        let frames = at(0.0, 20.0, |t| {
+            let mut f = apart_frame(t);
+            f.pose[1] = Some(lying(300.0));
+            f.in_round = false;
+            f
+        });
+        assert!(knockdowns(&r, &rules, &frames, &[(0.5, Group::A)]).is_empty());
     }
 
     #[test]

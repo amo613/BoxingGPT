@@ -62,6 +62,7 @@ fn views(
     tr: &TrackData,
     gr: &GroupsResult,
     live: &[bool],
+    in_round: &[bool],
 ) -> Vec<FrameView> {
     (0..frames.index.len())
         .map(|f| {
@@ -78,6 +79,8 @@ fn views(
                 bbox,
                 referee,
                 live: live[f],
+                in_round: in_round[f],
+                height: frames.height as f32,
             }
         })
         .collect()
@@ -91,13 +94,14 @@ pub fn run(
     tr: &TrackData,
     gr: &GroupsResult,
     live: &[bool],
+    in_round: &[bool],
     strikes: &[Strike],
     audio: Option<&Loudness>,
     pose_rules: &PoseRules,
     ev: &EventRules,
     sr: &StrikeRules,
 ) -> EventsResult {
-    let v = views(frames, det, tr, gr, live);
+    let v = views(frames, det, tr, gr, live, in_round);
     let clinch = clinches(pose_rules, ev, &v);
     let breaks = referee_breaks(pose_rules, ev, &v, &clinch);
     let thrown: Vec<(f64, Group)> = strikes.iter().map(|s| (s.t_video_s, s.group)).collect();

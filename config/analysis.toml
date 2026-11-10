@@ -126,9 +126,14 @@ clinch_end_s = 0.5          # a clinch ends when that fails this long
 break_after_s = 1.0         # referee between the hips up to this long after the clinch is its break
 floor_torso = 0.15          # knee, wrist, hip or shoulder this close above the floor touches it
 knockdown_min_s = 1.0       # floor contact this long ...
-knockdown_gap_s = 0.3       # ... (shorter gaps do not end it)
-knockdown_strike_s = 2.0    # ... after a strike of the opponent (no counting model yet)
-floor_window_s = 5.0        # reference torso length from standing frames this long before
+knockdown_seen_s = 0.5      # ... seen in frames covering at least this long (bridged gaps do not count)
+knockdown_gap_s = 0.3       # ... (frames showing him up this long in a row end it)
+knockdown_unseen_s = 1.5    # frames that cannot judge the floor (cut, no ankles) end it only after this long
+stand_torso = 0.5           # up: every judged body point at least this far above the floor
+knockdown_strike_s = 3.0    # ... after a strike of the opponent this long before he was last seen up
+knockdown_alone_s = 3.0     # ... or floor contact this long inside a round (the strike often falls into a cut)
+floor_window_s = 5.0        # reference torso length: his standing frames up to this long before the last one
+floor_edge = 0.04           # ankles this close to the bottom edge (share of the height) are not the floor (close ups invent them)
 
 [strike_rules]              # technique and target by rules (rules_v1), contact for the impact formula
 contact_window_s = 0.6      # contact: hand closest to head or torso centre in this time after the start

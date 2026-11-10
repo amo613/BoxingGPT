@@ -505,12 +505,18 @@ fn analyze(
     let t = Instant::now();
     let audio_level =
         events_stage::loudness(&cache.dir(&k_audio).join("audio.npz"), cfg.audio.hop_s)?;
+    let in_round: Vec<bool> = frames
+        .t
+        .iter()
+        .map(|&t| rounds.rounds.iter().any(|r| t >= r.start_s && t < r.end_s))
+        .collect();
     let ev = events_stage::run(
         &frames,
         &det,
         &tr,
         &gr,
         &live,
+        &in_round,
         &model_strikes,
         audio_level.as_ref(),
         &cfg.pose.rules(),

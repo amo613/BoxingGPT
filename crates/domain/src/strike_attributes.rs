@@ -432,6 +432,8 @@ mod tests {
                     bbox: [None, None],
                     referee: None,
                     live: true,
+                    in_round: true,
+                    height: 0.0,
                 }
             })
             .collect()
@@ -553,6 +555,8 @@ mod tests {
                     bbox: [None, None],
                     referee: None,
                     live: true,
+                    in_round: true,
+                    height: 0.0,
                 }
             })
             .collect();
