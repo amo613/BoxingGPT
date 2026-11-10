@@ -24,11 +24,12 @@ def main() -> None:
     ap.add_argument("--threshold", type=float, default=1.5, help="extension speed in torso lengths per second")
     ap.add_argument("--random-share", type=float, default=0.1)
     ap.add_argument("--suffix", default="", help="appended to the review folder (a second independent labelling)")
+    ap.add_argument("--groups-key", help="A and B of this groups cache entry (the key of an earlier label file)")
     args = ap.parse_args()
     env = load_env()
     run_dir = env.ml_data_root / "runs" / args.video_id
     video = env.ml_data_root / "videos" / args.video_id / "source.mp4"
-    f = load_fighters(run_dir)
+    f = load_fighters(run_dir, args.groups_key)
     seq = resample_30hz(f, args.t_start, args.t_end)
     items, _ = make_items(seq, args.threshold, args.random_share, args.mode)
     out = env.ml_data_root / "review" / args.video_id / f"r{args.round}_{args.mode}{args.suffix}"
@@ -42,7 +43,7 @@ def main() -> None:
         "mode": args.mode,
         "threshold": args.threshold,
         "random_share": args.random_share,
-        "groups_key": groups_key(run_dir),
+        "groups_key": args.groups_key or groups_key(run_dir),
         # Guide 2 also marks feints (docs/review_guide.md).
         "guide": 2,
     }

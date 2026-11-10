@@ -50,7 +50,8 @@ def main() -> None:
     ap.add_argument("--set", default="pseudo_v1")
     args = ap.parse_args()
     env = load_env()
-    teacher: Ensemble = torch.load(args.teacher, weights_only=False).cpu().eval()
+    device = "mps" if torch.backends.mps.is_available() else "cpu"
+    teacher: Ensemble = torch.load(args.teacher, weights_only=False).to(device).eval()
     total = {"chunks": 0, "strikes": 0, "reviewed_s": 0.0}
     for vid in args.videos:
         run_dir = env.ml_data_root / "runs" / vid

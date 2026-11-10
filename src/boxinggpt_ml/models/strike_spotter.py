@@ -74,6 +74,12 @@ class StrikeSpotter(nn.Module):
             self.mix = nn.Sequential(nn.Linear(2 * channels, channels), nn.GELU(), nn.Dropout(dropout))
         self.out = nn.Linear(channels, self.n_out)
 
+    def __setstate__(self, state: dict[str, object]) -> None:
+        super().__setstate__(state)
+        # Models saved before the image branch existed (teachers) have no motion input.
+        self.__dict__.setdefault("motion", 0)
+        self.__dict__.setdefault("n_in", N_FEAT)
+
     def logits_all(self, x: torch.Tensor) -> torch.Tensor:
         """Logits `[batch, 2 fighters, n_out]` (strike left, right, then feint left, right)."""
         b = x.shape[0]
