@@ -50,8 +50,8 @@ def upper_body_box(kp: np.ndarray, bbox: np.ndarray, k: float) -> tuple[float, f
     return None
 
 
-def crop(gray: np.ndarray, box: tuple[float, float, float]) -> np.ndarray:
-    """Square crop [CROP, CROP] around `box` (area resampling); outside the frame is black."""
+def crop(gray: np.ndarray, box: tuple[float, float, float], size: int = CROP) -> np.ndarray:
+    """Square crop [size, size] around `box` (area resampling); outside the frame is black."""
     cx, cy, side = box
     n = max(round(side), 2)
     x0, y0 = round(cx - side / 2), round(cy - side / 2)
@@ -60,7 +60,7 @@ def crop(gray: np.ndarray, box: tuple[float, float, float]) -> np.ndarray:
     if pad:
         gray = cv2.copyMakeBorder(gray, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=0)
         x0, y0 = x0 + pad, y0 + pad
-    return cv2.resize(gray[y0 : y0 + n, x0 : x0 + n], (CROP, CROP), interpolation=cv2.INTER_AREA)
+    return cv2.resize(gray[y0 : y0 + n, x0 : x0 + n], (size, size), interpolation=cv2.INTER_AREA)
 
 
 def flow_features(prev: np.ndarray, cur: np.ndarray, per_step: float) -> np.ndarray:

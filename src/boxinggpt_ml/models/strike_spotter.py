@@ -45,6 +45,35 @@ class CausalBlock(nn.Module):
         return self.act(x + y)
 
 
+class GloveNet(nn.Module):
+    """Small convolution net: grey glove crops [N, side * side] (0..1) to [N, out]; each crop
+    is normalised to zero mean and unit spread first (lighting differs between halls).
+    Strided convolutions instead of pooling, in chunks (MPS limits pooling on big batches)."""
+
+    CHUNK = 16384
+
+    def __init__(self, side: int, out: int, dropout: float) -> None:
+        super().__init__()
+        self.side = side
+        self.conv = nn.Sequential(
+            nn.Conv2d(1, 16, 3, padding=1),
+            nn.GELU(),
+            nn.Conv2d(16, 32, 3, stride=2, padding=1),
+            nn.GELU(),
+            nn.Conv2d(32, 32, 3, stride=2, padding=1),
+            nn.GELU(),
+        )
+        self.head = nn.Sequential(nn.Linear(32, out), nn.GELU(), nn.Dropout(dropout))
+
+    def forward(self, crops: torch.Tensor) -> torch.Tensor:
+        c = crops.reshape(-1, 1, self.side, self.side)
+        mu = c.mean(dim=(2, 3), keepdim=True)
+        sd = (c - mu).pow(2).mean(dim=(2, 3), keepdim=True).sqrt()
+        c = (c - mu) / (sd + 0.05)
+        feats = [self.conv(part).mean(dim=(2, 3)) for part in torch.split(c, self.CHUNK)]
+        return self.head(torch.cat(feats))
+
+
 class StrikeSpotter(nn.Module):
     def __init__(
         self,
@@ -56,19 +85,26 @@ class StrikeSpotter(nn.Module):
         window: int = WINDOW,
         motion: int = 0,
         motion_proj: int = 24,
+        glove: int = 0,
+        glove_proj: int = 16,
     ) -> None:
         super().__init__()
         self.window = window
         self.fuse = fuse
         self.feints = feints
         self.motion = motion
+        self.glove = glove
         self.n_out = 4 if feints else 2
-        self.n_in = N_FEAT + (1 + motion if motion else 0)
+        image = motion or 2 * glove * glove
+        self.n_in = N_FEAT + (1 + image if image else 0)
         if motion:
             self.motion_net = nn.Sequential(
                 nn.LayerNorm(motion), nn.Linear(motion, motion_proj), nn.GELU(), nn.Dropout(dropout)
             )
-        self.inp = nn.Conv1d(N_FEAT + (1 + motion_proj if motion else 0), channels, 1)
+        elif glove:
+            self.glove_net = GloveNet(glove, glove_proj, dropout)
+        proj = motion_proj if motion else 2 * glove_proj if glove else 0
+        self.inp = nn.Conv1d(N_FEAT + (1 + proj if proj else 0), channels, 1)
         self.blocks = nn.Sequential(*[CausalBlock(channels, d, dropout) for d in dilations])
         if fuse:
             self.mix = nn.Sequential(nn.Linear(2 * channels, channels), nn.GELU(), nn.Dropout(dropout))
@@ -78,6 +114,7 @@ class StrikeSpotter(nn.Module):
         super().__setstate__(state)
         # Models saved before the image branch existed (teachers) have no motion input.
         self.__dict__.setdefault("motion", 0)
+        self.__dict__.setdefault("glove", 0)
         self.__dict__.setdefault("n_in", N_FEAT)
 
     def logits_all(self, x: torch.Tensor) -> torch.Tensor:
@@ -86,6 +123,12 @@ class StrikeSpotter(nn.Module):
         if self.motion:
             flag = x[..., N_FEAT : N_FEAT + 1]
             x = torch.cat([x[..., : N_FEAT + 1], self.motion_net(x[..., N_FEAT + 1 :]) * flag], dim=-1)
+        elif self.glove:
+            # Both glove crops of every step and fighter through the same small net.
+            flag = x[..., N_FEAT : N_FEAT + 1]
+            crops = x[..., N_FEAT + 1 :].reshape(-1, self.glove * self.glove)
+            emb = self.glove_net(crops).reshape(*x.shape[:-1], -1)
+            x = torch.cat([x[..., : N_FEAT + 1], emb * flag], dim=-1)
         # [b, T, 2, F] -> [b * 2, F, T]: the same encoder for both fighters.
         z = x.permute(0, 2, 3, 1).reshape(b * 2, x.shape[-1], self.window)
         h = self.blocks(self.inp(z))[:, :, -1].reshape(b, 2, -1)

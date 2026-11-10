@@ -11,8 +11,9 @@ from pathlib import Path
 
 import numpy as np
 
+from boxinggpt_ml.data import glove
 from boxinggpt_ml.data.fighters import MIRROR, RATE_HZ, Seq30, load_fighters, resample_30hz
-from boxinggpt_ml.data.motion import N_MOTION, mirror, on_grid
+from boxinggpt_ml.data.motion import mirror, on_grid
 from boxinggpt_ml.data.strike_features import LOOKAHEAD, N_FEAT, WINDOW, features, window_at
 
 SIGMA_STEPS = 2.0  # bell of two frames (sigma) around each labelled onset
@@ -33,12 +34,14 @@ class Round:
     has_feints: bool = False  # reviewed with guide 2 (feints marked)
     feint_onsets: list[tuple[float, int, int]] | None = None
     weight: float = 1.0  # loss weight of the round (pseudo labels lower)
-    motion: np.ndarray | None = None  # [T, 2, N_MOTION] image motion features (data/motion.py)
+    motion: np.ndarray | None = None  # [T, 2, N] image branch: motion features (data/motion.py) or glove crops
     motion_ok: np.ndarray | None = None  # [T, 2]
+    image: str = "motion"  # kind of the image branch: "motion" or "glove" (data/glove.py)
 
 
-def load_round(label_file: Path, ml_data_root: Path, kind: str, motion: bool = False) -> Round:
-    """A labelled round; with `motion` also its image motion features (scripts/motion_features.py)."""
+def load_round(label_file: Path, ml_data_root: Path, kind: str, motion: bool | str = False) -> Round:
+    """A labelled round; with `motion` also its image branch: True or "motion" for the motion
+    features (scripts/motion_features.py), "glove" for the glove crops (scripts/glove_features.py)."""
     lab = json.loads(label_file.read_text())
     f = _fighters(ml_data_root / "runs" / lab["bout_video_id"], lab.get("analysis_groups_key"))
     t0, t1 = float(lab["t_start_s"]), float(lab["t_end_s"])
@@ -64,12 +67,14 @@ def load_round(label_file: Path, ml_data_root: Path, kind: str, motion: bool = F
             reviewed[:, g] |= (seq.t >= a) & (seq.t <= b)
     reviewed &= ((seq.t >= t0) & (seq.t <= t1))[:, None]
     mot = mot_ok = None
+    image = "motion" if motion is True else str(motion or "motion")
     if motion:
-        path = ml_data_root / "motion" / lab["bout_video_id"] / f"r{lab['round']}.npz"
+        path = ml_data_root / image / lab["bout_video_id"] / f"r{lab['round']}.npz"
         if not path.exists():
-            raise SystemExit(f"motion features missing: {path} (run scripts/motion_features.py)")
+            raise SystemExit(f"{image} features missing: {path} (run scripts/{image}_features.py)")
         z = np.load(path)
-        mot, mot_ok = on_grid(z["t"], z["feat"].astype(np.float32), z["ok"], seq.t)
+        scale = 1.0 / 255.0 if image == "glove" else 1.0
+        mot, mot_ok = on_grid(z["t"], z["feat"].astype(np.float32) * scale, z["ok"], seq.t)
     return Round(
         lab["bout_video_id"],
         kind,
@@ -85,6 +90,7 @@ def load_round(label_file: Path, ml_data_root: Path, kind: str, motion: bool = F
         float(lab.get("weight", 1.0)),
         mot,
         mot_ok,
+        image,
     )
 
 
@@ -173,7 +179,7 @@ class StrikeSamples:
         if self._big_mot is not None and self._big_mok is not None:
             mot = (self._big_mot[idx], self._big_mok[idx])
         if self.aug is not None:
-            xy, mask, tgt, mot = _augment_batch(xy, mask, tgt, self.rng, self.aug, past, mot)
+            xy, mask, tgt, mot = _augment_batch(xy, mask, tgt, self.rng, self.aug, past, mot, self.rounds[0].image)
         b, n = xy.shape[:2]
         feat = features(xy.reshape(b * n, 2, 17, 2), mask.reshape(b * n, 2, 17)).reshape(b, n, 2, N_FEAT)
         feat = with_motion(feat, *(mot if mot is not None else (None, None)))
@@ -203,7 +209,7 @@ class StrikeSamples:
             ts.append(tg)
             ws.append(wp)
             if use_motion and rd.motion is not None and rd.motion_ok is not None:
-                mo = np.zeros((front + t_len + back, 2, N_MOTION), np.float32)
+                mo = np.zeros((front + t_len + back, 2, rd.motion.shape[-1]), np.float32)
                 mk = np.zeros((front + t_len + back, 2), bool)
                 mo[front : front + t_len] = rd.motion
                 mk[front : front + t_len] = rd.motion_ok
@@ -227,12 +233,14 @@ def _augment_batch(
     a: Augment,
     anchor: int,
     mot: tuple[np.ndarray, np.ndarray] | None = None,
+    image: str = "motion",
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, tuple[np.ndarray, np.ndarray] | None]:
     """Augment a batch of raw keypoints [B, T, 2, 17, 2] (pixels) and its targets [B, 2, 4]:
     time stretch around the evaluated step `anchor`, mirror with hand swap,
     rotation, scale, perspective squeeze, noise, dropped points and frames.
-    Motion features `mot` ([B, T, 2, N_MOTION], ok [B, T, 2]) follow the same time
-    stretch (flow per step shrinks when slowed down), mirror and dropped frames."""
+    The image branch `mot` ([B, T, 2, N], ok [B, T, 2]) follows the same time stretch
+    (motion flow per step shrinks when slowed down; glove crops are blended), mirror
+    and dropped frames."""
     b, t_len = xy.shape[:2]
     fac = rng.uniform(*a.stretch, size=b)
     src = anchor + (np.arange(t_len)[None, :] - anchor) / fac[:, None]
@@ -247,7 +255,9 @@ def _augment_batch(
     mask = mask[bi, i0] & mask[bi, i1] & inside[:, :, None, None]
     if mot is not None:
         mw = w[..., 0]  # [B, T, 1, 1]
-        mv = (mot[0][bi, i0] * (1 - mw) + mot[0][bi, i1] * mw) / fac[:, None, None, None].astype(np.float32)
+        mv = mot[0][bi, i0] * (1 - mw) + mot[0][bi, i1] * mw
+        if image == "motion":
+            mv = mv / fac[:, None, None, None].astype(np.float32)
         mot = (mv.astype(np.float32), mot[1][bi, i0] & mot[1][bi, i1] & inside[:, :, None])
     # Centre per sample.
     cnt = mask.sum(axis=(1, 2, 3))
@@ -261,7 +271,8 @@ def _augment_batch(
     mask = np.where(mir[:, None, None, None], mask[:, :, :, MIRROR], mask)
     tgt = np.where(mir[:, None, None], tgt[:, :, [1, 0, 3, 2]], tgt)
     if mot is not None:
-        mot = (np.where(mir[:, None, None, None], mirror(mot[0]), mot[0]), mot[1])
+        flip = glove.mirror if image == "glove" else mirror
+        mot = (np.where(mir[:, None, None, None], flip(mot[0]), mot[0]), mot[1])
     # Rotation, scale, perspective squeeze.
     ang = np.deg2rad(rng.uniform(-a.rot_deg, a.rot_deg, size=b))
     cos, sin = np.cos(ang), np.sin(ang)

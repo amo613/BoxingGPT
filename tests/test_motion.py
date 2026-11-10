@@ -2,7 +2,7 @@ import numpy as np
 import torch
 
 from boxinggpt_ml.data.motion import CROP, GRID, N_MOTION, crop, flow_features, mirror, on_grid
-from boxinggpt_ml.data.strike_dataset import Augment, _augment_batch
+from boxinggpt_ml.data.strike_dataset import Augment, _augment_batch  # pyright: ignore[reportPrivateUsage]
 from boxinggpt_ml.data.strike_features import N_FEAT
 from boxinggpt_ml.models.strike_spotter import StrikeSpotter
 

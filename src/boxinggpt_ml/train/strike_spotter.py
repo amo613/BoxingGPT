@@ -21,6 +21,7 @@ import onnxruntime as ort
 import torch
 import yaml
 
+from boxinggpt_ml.data.glove import GLOVE
 from boxinggpt_ml.data.motion import N_MOTION
 from boxinggpt_ml.data.strike_dataset import Augment, Round, StrikeSamples, load_round, round_features
 from boxinggpt_ml.data.strike_features import LOOKAHEAD, WINDOW, window_at
@@ -52,6 +53,8 @@ def build(cfg: dict[str, Any]) -> StrikeSpotter:
         int(m.get("window", WINDOW)),
         N_MOTION if m.get("motion") else 0,
         int(m.get("motion_proj", 24)),
+        GLOVE if m.get("glove") else 0,
+        int(m.get("glove_proj", 16)),
     )
 
 
@@ -274,7 +277,7 @@ def main() -> None:
     cfg = yaml.safe_load(args.config.read_text())
     env = load_env()
     ds = json.loads((ROOT / cfg["dataset"]).read_text())
-    mot = bool(cfg["model"].get("motion", False))
+    mot: bool | str = "glove" if cfg["model"].get("glove") else bool(cfg["model"].get("motion", False))
     rounds_train = [
         load_round(ROOT / e["labels"], env.ml_data_root, e["kind"], mot) for e in ds["rounds"] if e["split"] == "train"
     ]
