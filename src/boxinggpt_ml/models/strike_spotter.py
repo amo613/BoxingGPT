@@ -8,6 +8,11 @@ end; with the feint head a second output `feints` of the same shape.
 `fuse` lets each fighter's head also see the opponent's encoding (own and
 opponent state at the evaluated step), so a reaction of the opponent can
 support a punch and the opponent's own punch does not fire for the wrong fighter.
+
+`motion` > 0 adds the image branch: after the 60 pose features each step
+carries a motion flag and `motion` optical flow features (data/motion.py),
+normalised and projected to `motion_proj` values before the shared encoder;
+they count only where the flag is set.
 """
 
 from __future__ import annotations
@@ -49,13 +54,21 @@ class StrikeSpotter(nn.Module):
         fuse: bool = False,
         feints: bool = False,
         window: int = WINDOW,
+        motion: int = 0,
+        motion_proj: int = 24,
     ) -> None:
         super().__init__()
         self.window = window
         self.fuse = fuse
         self.feints = feints
+        self.motion = motion
         self.n_out = 4 if feints else 2
-        self.inp = nn.Conv1d(N_FEAT, channels, 1)
+        self.n_in = N_FEAT + (1 + motion if motion else 0)
+        if motion:
+            self.motion_net = nn.Sequential(
+                nn.LayerNorm(motion), nn.Linear(motion, motion_proj), nn.GELU(), nn.Dropout(dropout)
+            )
+        self.inp = nn.Conv1d(N_FEAT + (1 + motion_proj if motion else 0), channels, 1)
         self.blocks = nn.Sequential(*[CausalBlock(channels, d, dropout) for d in dilations])
         if fuse:
             self.mix = nn.Sequential(nn.Linear(2 * channels, channels), nn.GELU(), nn.Dropout(dropout))
@@ -64,8 +77,11 @@ class StrikeSpotter(nn.Module):
     def logits_all(self, x: torch.Tensor) -> torch.Tensor:
         """Logits `[batch, 2 fighters, n_out]` (strike left, right, then feint left, right)."""
         b = x.shape[0]
+        if self.motion:
+            flag = x[..., N_FEAT : N_FEAT + 1]
+            x = torch.cat([x[..., : N_FEAT + 1], self.motion_net(x[..., N_FEAT + 1 :]) * flag], dim=-1)
         # [b, T, 2, F] -> [b * 2, F, T]: the same encoder for both fighters.
-        z = x.permute(0, 2, 3, 1).reshape(b * 2, N_FEAT, self.window)
+        z = x.permute(0, 2, 3, 1).reshape(b * 2, x.shape[-1], self.window)
         h = self.blocks(self.inp(z))[:, :, -1].reshape(b, 2, -1)
         if self.fuse:
             h = self.mix(torch.cat([h, h.flip(1)], dim=2))

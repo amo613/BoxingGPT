@@ -69,3 +69,55 @@ whenever the crops are not enough (they usually are not for close exchanges).
 
 The same rules as above decide what is a punch (thrown, landed, blocked or
 missed) and what is not (pawing, measuring, pushes, holding).
+
+## Punch attributes (attribute sheets, one row per punch)
+
+Folders `r<N>_attributes` hold one row per labelled punch: 8 crops 0.1 s
+apart from 0.1 s before the punch starts to 0.6 s after (offsets above each
+crop, the yellow crop is the start). Both fighters are drawn; the punching
+fighter has coloured arms, the header names fighter and arm
+(`#3 A left 241.30s`: fighter A, green arm). Judge only that punch.
+
+- `technique`: `jab` (straight punch with the front hand), `cross` (straight
+  punch with the rear hand), `hook` (bent arm, horizontal arc; a half upward
+  body hook is a hook), `uppercut` (bent arm from below, less than 30 degrees
+  from vertical, otherwise hook), `overhand` (rear hand in an arc from above
+  over the guard; a straight rear hand with a slight arc and no downward path
+  stays `cross`), `unclear`. A straight front hand to the body stays `jab`.
+- `target`: `head` or `body` (torso below the neck), `unclear`.
+- `outcome`: `landed_clean` (glove face hits head or torso with no guard in
+  between; grazes the guard but lands fully also counts), `landed_partial`
+  (lands but grazing or partly covered; shoulder and head at once),
+  `blocked` (hits gloves, forearms or shoulders; also when it drives the guard
+  into the face), `parried` (deflected by the opponent before full
+  extension; deflected only after contact is `blocked`), `missed` (no
+  contact), `unknown` (cannot be decided: hidden, out of frame). Judge contact
+  from the consequences too: the head snapping back or sideways, the body
+  folding, a step back.
+- `impact` for landed punches only (else `none`): `low` (touch, no visible
+  effect), `medium` (clear hit, head or body moves), `high` (heavy hit: head
+  snaps, fighter staggers, buckles or goes down).
+- `not_a_punch`: true when this row shows no thrown punch of the named arm at
+  all (a feint, pawing, a push, the wrong fighter); the other fields are then
+  `unclear` and `unknown`.
+
+## Round events (overview sheets)
+
+Folders `r<N>_events` show the whole round, both fighters (A orange, B cyan,
+both with coloured arms), one crop every 0.5 s with its video time. List
+every event you see with its first and last time:
+
+- `knockdown`: a fighter touches the floor with more than the feet (knee,
+  glove, hip, back) after a punch, or the referee starts counting after he
+  went down; `fighter` = the one who went down; `from` = first floor contact.
+  A slip without a count is not a knockdown.
+- `standing_count`: the referee counts a standing fighter (stands in front of
+  him, shows fingers); `fighter` = the one counted.
+- `clinch`: one or both fighters hold the other (arms wrapped around the
+  opponent or his arms), at least 1 s.
+- `referee_break`: the referee steps between the fighters to separate them.
+- `referee_pause`: the action stops for something else (glove or mouthguard,
+  warning, a doctor checks a fighter: `pause_reason` `doctor`, else `other`).
+
+Ignore replays, close ups and graphics between the live pictures. Give times
+from the crop labels; `fighter` is `none` for clinch, break and pause.

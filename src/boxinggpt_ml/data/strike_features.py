@@ -97,10 +97,10 @@ def features(xy: np.ndarray, mask: np.ndarray) -> np.ndarray:
 
 
 def window_at(feat: np.ndarray, i_eval: int, window: int = WINDOW, lookahead: int = LOOKAHEAD) -> np.ndarray:
-    """Window [window, 2, 60] whose evaluated step `i_eval` lies `lookahead` steps before its end (zero padded)."""
+    """Window [window, 2, F] whose evaluated step `i_eval` lies `lookahead` steps before its end (zero padded)."""
     end = i_eval + lookahead + 1
     start = end - window
-    w = np.zeros((window, 2, N_FEAT), np.float32)
+    w = np.zeros((window, 2, feat.shape[2]), np.float32)
     a, b = max(start, 0), min(end, feat.shape[0])
     if b > a:
         w[a - start : b - start] = feat[a:b]

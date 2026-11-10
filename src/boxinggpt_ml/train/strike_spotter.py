@@ -21,8 +21,9 @@ import onnxruntime as ort
 import torch
 import yaml
 
-from boxinggpt_ml.data.strike_dataset import Augment, Round, StrikeSamples, load_round
-from boxinggpt_ml.data.strike_features import LOOKAHEAD, N_FEAT, WINDOW, features, window_at
+from boxinggpt_ml.data.motion import N_MOTION
+from boxinggpt_ml.data.strike_dataset import Augment, Round, StrikeSamples, load_round, round_features
+from boxinggpt_ml.data.strike_features import LOOKAHEAD, WINDOW, window_at
 from boxinggpt_ml.env import ROOT, load_env
 from boxinggpt_ml.eval.strikes import count_errors, extract, f1, match
 from boxinggpt_ml.export.manifest import build_manifest, max_abs_diff, run_cpu, write_golden, write_manifest
@@ -49,6 +50,8 @@ def build(cfg: dict[str, Any]) -> StrikeSpotter:
         bool(m.get("fuse", False)),
         bool(m.get("feints", False)),
         int(m.get("window", WINDOW)),
+        N_MOTION if m.get("motion") else 0,
+        int(m.get("motion_proj", 24)),
     )
 
 
@@ -130,7 +133,7 @@ def _train_one(
 def predict_all(model: Ensemble, rd: Round) -> tuple[np.ndarray, np.ndarray | None]:
     """Strike probabilities [T, 2, 2] (and feint probabilities) for every step of the round."""
     dev = next(model.parameters()).device
-    feat = features(rd.seq.xy, rd.seq.mask)
+    feat = round_features(rd)
     n = feat.shape[0]
     out = np.zeros((n, 2, 2), np.float32)
     fe = np.zeros((n, 2, 2), np.float32) if model.feints else None
@@ -236,7 +239,7 @@ def evaluate(model: Ensemble, rounds: list[Round], tau: float) -> dict[str, floa
 def export(model: Ensemble, rounds: list[Round], out: Path, cfg: dict[str, Any]) -> list[dict[str, np.ndarray]]:
     model = model.cpu().eval()
     rd = rounds[0]
-    feat = features(rd.seq.xy, rd.seq.mask)
+    feat = round_features(rd)
     idx = np.flatnonzero(rd.reviewed.any(axis=1))
     picks = [int(idx[len(idx) * k // 4]) for k in (1, 2, 3)] if len(idx) >= 3 else [0, 1, 2]
     feeds = [{"x": window_at(feat, i)[None]} for i in picks]
@@ -271,16 +274,17 @@ def main() -> None:
     cfg = yaml.safe_load(args.config.read_text())
     env = load_env()
     ds = json.loads((ROOT / cfg["dataset"]).read_text())
+    mot = bool(cfg["model"].get("motion", False))
     rounds_train = [
-        load_round(ROOT / e["labels"], env.ml_data_root, e["kind"]) for e in ds["rounds"] if e["split"] == "train"
+        load_round(ROOT / e["labels"], env.ml_data_root, e["kind"], mot) for e in ds["rounds"] if e["split"] == "train"
     ]
     rounds_test = [
-        load_round(ROOT / e["labels"], env.ml_data_root, e["kind"]) for e in ds["rounds"] if e["split"] == "test"
+        load_round(ROOT / e["labels"], env.ml_data_root, e["kind"], mot) for e in ds["rounds"] if e["split"] == "test"
     ]
     # Teacher labels (scripts/pseudo_labels.py), never from test videos; train only.
     test_videos = {r.video_id for r in rounds_test}
     rounds_pseudo = [
-        load_round(f, env.ml_data_root, "pseudo")
+        load_round(f, env.ml_data_root, "pseudo", mot)
         for d in cfg.get("pseudo", [])
         for f in sorted((ROOT / d).glob("*/*.json"))
         if f.parent.name not in test_videos
@@ -297,7 +301,7 @@ def main() -> None:
         "rounds_test": len(rounds_test),
         "window": WINDOW,
         "lookahead": LOOKAHEAD,
-        "features": N_FEAT,
+        "features": build(cfg).n_in,
         **{f"model_{k}": v for k, v in cfg["model"].items()},
         **{f"train_{k}": v for k, v in t.items()},
         "labels_train": sum(len(r.onsets) for r in rounds_train),

@@ -75,7 +75,7 @@ def peaks(signal: np.ndarray, threshold: float, half_width: int = 4) -> list[int
 @dataclass
 class Item:
     id: int
-    kind: str  # candidate | random | full
+    kind: str  # candidate | random | full | dispute | zoom | punch | overview
     fighter: int  # 0 = A, 1 = B, -1 = both
     t_center: float
     t_from: float
@@ -149,6 +149,10 @@ def make_items(
     for i, it in enumerate(items):
         it.id = i
     return items, es
+
+
+# Row kinds whose crop holds both fighters (fixed over the row) instead of following one.
+WIDE = ("zoom", "punch")
 
 
 def _nearest_frame(f: Fighters, t: float) -> int:
@@ -241,9 +245,10 @@ def _draw_person(
 
 
 def render(
-    video: Path, f: Fighters, items: list[Item], out_dir: Path, rows_per_sheet: int, px: int
+    video: Path, f: Fighters, items: list[Item], out_dir: Path, rows_per_sheet: int, px: int, wide: bool = False
 ) -> list[dict[str, object]]:
-    """Write review sheets; returns the sheet index (sheet file and item ids)."""
+    """Write review sheets; returns the sheet index (sheet file and item ids).
+    `wide` keeps both fighters in every crop (always so for zoom and punch rows)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     cap = cv2.VideoCapture(str(video))
     vid_h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
@@ -257,8 +262,15 @@ def render(
         for slot, i in enumerate(idxs):
             need.setdefault(int(f.frame_index[i]), []).append((it.id, slot))
     crops: dict[tuple[int, int], np.ndarray] = {}
-    boxes = {it.id: _crop_box(f, plan[n], it.fighter, vid_w, vid_h, k) for n, it in enumerate(items)}
-    follow = {it.id: _follow_boxes(f, plan[n], it.fighter, vid_w, vid_h, k) for n, it in enumerate(items)}
+    # Zoom rows keep both fighters in one fixed crop; the others follow the fighter under review.
+    boxes = {
+        it.id: _crop_box(f, plan[n], -1 if wide or it.kind in WIDE else it.fighter, vid_w, vid_h, k)
+        for n, it in enumerate(items)
+    }
+    follow = {
+        it.id: None if wide or it.kind in WIDE else _follow_boxes(f, plan[n], it.fighter, vid_w, vid_h, k)
+        for n, it in enumerate(items)
+    }
     by_id = {it.id: (it, plan[n]) for n, it in enumerate(items)}
     if need:
         first, last = min(need), max(need)
@@ -278,7 +290,7 @@ def render(
                 for g in range(2):
                     if np.isfinite(f.kpt[fi, g, 0, 0]):
                         _draw_person(crop, f.kpt[fi, g], g, it.fighter in (g, -1), k, box, px)
-                if it.kind != "full" and abs(it.frame_times[slot] - it.t_center) < 1e-6:
+                if it.kind not in ("full", "zoom", "overview") and abs(it.frame_times[slot] - it.t_center) < 1e-6:
                     cv2.rectangle(crop, (0, 0), (px - 1, px - 1), (0, 230, 255), 3)
                 crops[(item_id, slot)] = crop
             pos += 1
@@ -293,6 +305,12 @@ def render(
             row = np.zeros((px + top, n * px, 3), np.uint8)
             who = "A+B" if it.fighter < 0 else "AB"[it.fighter]
             head = f"#{it.id} {who} {it.t_from:.1f}s" if it.kind == "full" else f"#{it.id} {who} {it.t_center:.2f}s"
+            if it.kind == "zoom":
+                head = f"{who} from {it.t_from:.1f}s, enlarged"
+            elif it.kind == "punch":
+                head = f"#{it.id} {who} {' '.join(it.hands)} {it.t_center:.2f}s"
+            elif it.kind == "overview":
+                head = f"{it.t_from:.1f}s to {it.t_to:.1f}s"
             cv2.putText(row, head, (4, 17), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 230, 255), 1)
             for slot in range(n):
                 c = crops.get((it.id, slot))
@@ -303,6 +321,12 @@ def render(
                     label = f"{slot}"
                 elif it.kind == "dispute":
                     label = f"{slot}  {it.frame_times[slot] - it.t_center:+.2f}"
+                elif it.kind == "punch":
+                    label = f"{it.frame_times[slot] - it.t_center:+.1f}s"
+                elif it.kind == "overview":
+                    label = f"{it.frame_times[slot]:.1f}s"
+                elif it.kind == "zoom":  # position on the full row it enlarges
+                    label = f"slot {(it.frame_times[slot] - it.t_from) * 10:.1f}"
                 cv2.putText(row, label, (slot * px + 4, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (200, 200, 200), 1)
             rows.append(row)
         sheet = np.vstack(rows)

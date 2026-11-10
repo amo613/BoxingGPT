@@ -1,5 +1,6 @@
 """Training data of `strike-spotter`: labelled rounds as 30 Hz sequences with
-targets, sampling only inside reviewed windows, and augmentation on keypoints."""
+targets, sampling only inside reviewed windows, and augmentation on keypoints
+(and on the motion features of the image branch, when a round has them)."""
 
 from __future__ import annotations
 
@@ -11,7 +12,8 @@ from pathlib import Path
 import numpy as np
 
 from boxinggpt_ml.data.fighters import MIRROR, RATE_HZ, Seq30, load_fighters, resample_30hz
-from boxinggpt_ml.data.strike_features import LOOKAHEAD, WINDOW, features, window_at
+from boxinggpt_ml.data.motion import N_MOTION, mirror, on_grid
+from boxinggpt_ml.data.strike_features import LOOKAHEAD, N_FEAT, WINDOW, features, window_at
 
 SIGMA_STEPS = 2.0  # bell of two frames (sigma) around each labelled onset
 PAD_S = (WINDOW - LOOKAHEAD) / RATE_HZ + 0.2
@@ -31,9 +33,12 @@ class Round:
     has_feints: bool = False  # reviewed with guide 2 (feints marked)
     feint_onsets: list[tuple[float, int, int]] | None = None
     weight: float = 1.0  # loss weight of the round (pseudo labels lower)
+    motion: np.ndarray | None = None  # [T, 2, N_MOTION] image motion features (data/motion.py)
+    motion_ok: np.ndarray | None = None  # [T, 2]
 
 
-def load_round(label_file: Path, ml_data_root: Path, kind: str) -> Round:
+def load_round(label_file: Path, ml_data_root: Path, kind: str, motion: bool = False) -> Round:
+    """A labelled round; with `motion` also its image motion features (scripts/motion_features.py)."""
     lab = json.loads(label_file.read_text())
     f = _fighters(ml_data_root / "runs" / lab["bout_video_id"], lab.get("analysis_groups_key"))
     t0, t1 = float(lab["t_start_s"]), float(lab["t_end_s"])
@@ -58,6 +63,13 @@ def load_round(label_file: Path, ml_data_root: Path, kind: str) -> Round:
         for a, b in by_group[key]:
             reviewed[:, g] |= (seq.t >= a) & (seq.t <= b)
     reviewed &= ((seq.t >= t0) & (seq.t <= t1))[:, None]
+    mot = mot_ok = None
+    if motion:
+        path = ml_data_root / "motion" / lab["bout_video_id"] / f"r{lab['round']}.npz"
+        if not path.exists():
+            raise SystemExit(f"motion features missing: {path} (run scripts/motion_features.py)")
+        z = np.load(path)
+        mot, mot_ok = on_grid(z["t"], z["feat"].astype(np.float32), z["ok"], seq.t)
     return Round(
         lab["bout_video_id"],
         kind,
@@ -71,7 +83,21 @@ def load_round(label_file: Path, ml_data_root: Path, kind: str) -> Round:
         has_feints,
         feint_onsets,
         float(lab.get("weight", 1.0)),
+        mot,
+        mot_ok,
     )
+
+
+def with_motion(pose: np.ndarray, mot: np.ndarray | None, mot_ok: np.ndarray | None) -> np.ndarray:
+    """Model input per step and fighter: pose features, then (image branch) the motion flag and features."""
+    if mot is None or mot_ok is None:
+        return pose
+    return np.concatenate([pose, mot_ok[..., None].astype(np.float32), mot], axis=-1)
+
+
+def round_features(rd: Round) -> np.ndarray:
+    """Model input [T, 2, F] for every step of a round."""
+    return with_motion(features(rd.seq.xy, rd.seq.mask), rd.motion, rd.motion_ok)
 
 
 _fighters = lru_cache(maxsize=4)(load_fighters)
@@ -128,7 +154,7 @@ class StrikeSamples:
         ]
 
     def batch(self, size: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-        """A batch of features [B, 60, 2, 60], targets [B, 2, 4] and weights [B, 2, 4] (vectorised)."""
+        """A batch of inputs [B, window, 2, F], targets [B, 2, 4] and weights [B, 2, 4] (vectorised)."""
         n_pos = int(size * self.pos_share) if self.pos else 0
         picks = [self.pos[j] for j in self.rng.integers(0, len(self.pos), n_pos)] if n_pos else []
         picks += [self.index[j] for j in self.rng.integers(0, len(self.index), size - n_pos)]
@@ -143,16 +169,21 @@ class StrikeSamples:
         mask = self._big_mask[idx]
         tgt = self._big_tgt[row].copy()
         weight = self._big_w[row].copy()
+        mot = None
+        if self._big_mot is not None and self._big_mok is not None:
+            mot = (self._big_mot[idx], self._big_mok[idx])
         if self.aug is not None:
-            xy, mask, tgt = _augment_batch(xy, mask, tgt, self.rng, self.aug, past)
+            xy, mask, tgt, mot = _augment_batch(xy, mask, tgt, self.rng, self.aug, past, mot)
         b, n = xy.shape[:2]
-        feat = features(xy.reshape(b * n, 2, 17, 2), mask.reshape(b * n, 2, 17))
-        return feat.reshape(b, n, 2, -1)[:, 1:], tgt.astype(np.float32), weight
+        feat = features(xy.reshape(b * n, 2, 17, 2), mask.reshape(b * n, 2, 17)).reshape(b, n, 2, N_FEAT)
+        feat = with_motion(feat, *(mot if mot is not None else (None, None)))
+        return feat[:, 1:], tgt.astype(np.float32), weight
 
     def _stack(self) -> None:
         """All rounds in one array with zero padding around each (for one gather per batch)."""
         front, back = self.window + 1, self.lookahead + 1
-        xs, ms, ts, ws, offs = [], [], [], [], []
+        xs, ms, ts, ws, offs, mots, moks = [], [], [], [], [], [], []
+        use_motion = all(rd.motion is not None for rd in self.rounds)
         n = 0
         for rd in self.rounds:
             t_len = len(rd.seq.t)
@@ -171,20 +202,37 @@ class StrikeSamples:
             ms.append(m)
             ts.append(tg)
             ws.append(wp)
+            if use_motion and rd.motion is not None and rd.motion_ok is not None:
+                mo = np.zeros((front + t_len + back, 2, N_MOTION), np.float32)
+                mk = np.zeros((front + t_len + back, 2), bool)
+                mo[front : front + t_len] = rd.motion
+                mk[front : front + t_len] = rd.motion_ok
+                mots.append(mo)
+                moks.append(mk)
             n += front + t_len + back
         self._big_xy = np.concatenate(xs)
         self._big_mask = np.concatenate(ms)
         self._big_tgt = np.concatenate(ts)
         self._big_w = np.concatenate(ws)
         self._offset = np.array(offs)
+        self._big_mot = np.concatenate(mots) if use_motion else None
+        self._big_mok = np.concatenate(moks) if use_motion else None
 
 
 def _augment_batch(
-    xy: np.ndarray, mask: np.ndarray, tgt: np.ndarray, rng: np.random.Generator, a: Augment, anchor: int
-) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    xy: np.ndarray,
+    mask: np.ndarray,
+    tgt: np.ndarray,
+    rng: np.random.Generator,
+    a: Augment,
+    anchor: int,
+    mot: tuple[np.ndarray, np.ndarray] | None = None,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, tuple[np.ndarray, np.ndarray] | None]:
     """Augment a batch of raw keypoints [B, T, 2, 17, 2] (pixels) and its targets [B, 2, 4]:
     time stretch around the evaluated step `anchor`, mirror with hand swap,
-    rotation, scale, perspective squeeze, noise, dropped points and frames."""
+    rotation, scale, perspective squeeze, noise, dropped points and frames.
+    Motion features `mot` ([B, T, 2, N_MOTION], ok [B, T, 2]) follow the same time
+    stretch (flow per step shrinks when slowed down), mirror and dropped frames."""
     b, t_len = xy.shape[:2]
     fac = rng.uniform(*a.stretch, size=b)
     src = anchor + (np.arange(t_len)[None, :] - anchor) / fac[:, None]
@@ -197,6 +245,10 @@ def _augment_batch(
     w = w.astype(np.float32)
     xy = xy[bi, i0] * (1 - w) + xy[bi, i1] * w
     mask = mask[bi, i0] & mask[bi, i1] & inside[:, :, None, None]
+    if mot is not None:
+        mw = w[..., 0]  # [B, T, 1, 1]
+        mv = (mot[0][bi, i0] * (1 - mw) + mot[0][bi, i1] * mw) / fac[:, None, None, None].astype(np.float32)
+        mot = (mv.astype(np.float32), mot[1][bi, i0] & mot[1][bi, i1] & inside[:, :, None])
     # Centre per sample.
     cnt = mask.sum(axis=(1, 2, 3))
     c = ((xy * mask[..., None]).sum(axis=(1, 2, 3)) / np.maximum(cnt, 1)[:, None]).astype(np.float32)
@@ -208,6 +260,8 @@ def _augment_batch(
     p = np.where(mir[:, None, None, None, None], pm, p)
     mask = np.where(mir[:, None, None, None], mask[:, :, :, MIRROR], mask)
     tgt = np.where(mir[:, None, None], tgt[:, :, [1, 0, 3, 2]], tgt)
+    if mot is not None:
+        mot = (np.where(mir[:, None, None, None], mirror(mot[0]), mot[0]), mot[1])
     # Rotation, scale, perspective squeeze.
     ang = np.deg2rad(rng.uniform(-a.rot_deg, a.rot_deg, size=b))
     cos, sin = np.cos(ang), np.sin(ang)
@@ -233,13 +287,15 @@ def _augment_batch(
     src_i = np.maximum.accumulate(np.where(keep, np.arange(t_len)[None, :], 0), axis=1)
     xy = xy[bi, src_i]
     mask = mask[bi, src_i]
-    return xy, mask, tgt
+    if mot is not None:
+        mot = (mot[0][bi, src_i], mot[1][bi, src_i])
+    return xy, mask, tgt, mot
 
 
 def all_windows(rd: Round, window: int = WINDOW, lookahead: int = LOOKAHEAD) -> tuple[np.ndarray, np.ndarray]:
     """Windows for every reviewed step of a round (no augmentation), with step indices."""
-    feat = features(rd.seq.xy, rd.seq.mask)
+    feat = round_features(rd)
     idx = np.flatnonzero(rd.reviewed.any(axis=1))
     return np.stack([window_at(feat, int(i), window, lookahead) for i in idx]) if len(idx) else np.zeros(
-        (0, window, 2, 60), np.float32
+        (0, window, 2, feat.shape[2]), np.float32
     ), idx
