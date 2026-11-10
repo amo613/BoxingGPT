@@ -31,6 +31,14 @@ pub struct StrikeMark {
     pub text: String,
 }
 
+/// A rule event shown as a banner from `start` to `end` (lower `rank` wins).
+pub struct EventMark {
+    pub start: f64,
+    pub end: f64,
+    pub rank: u8,
+    pub text: String,
+}
+
 /// Recent wrist positions of a group's fighter.
 pub struct Trail {
     t: f64,
@@ -49,6 +57,7 @@ pub struct OverlayInput<'a> {
     pub rounds: &'a RoundsResult,
     pub corners: &'a Corners,
     pub strikes: &'a [StrikeMark],
+    pub events: &'a [EventMark],
     pub cuts: &'a [bool],
     pub round_length_s: f64,
     /// Pose index per detection (-1 when not posed).
@@ -229,9 +238,17 @@ fn build(
     let banner = if last_cut.is_some_and(|c| ((f - c) as f64) < 0.4 * inp.frames.fps) {
         Some("SCHNITT".to_string())
     } else {
-        round
-            .filter(|r| t - r.start_s < 1.5)
-            .map(|r| format!("RUNDE {}", r.round))
+        let event = inp
+            .events
+            .iter()
+            .filter(|e| t >= e.start && t <= e.end)
+            .min_by_key(|e| e.rank)
+            .map(|e| e.text.clone());
+        event.or_else(|| {
+            round
+                .filter(|r| t - r.start_s < 1.5)
+                .map(|r| format!("RUNDE {}", r.round))
+        })
     };
     OverlayFrame {
         persons,

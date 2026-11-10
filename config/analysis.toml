@@ -119,6 +119,24 @@ split_over_length = 1.3       # a run this many round lengths long is split at a
 gong_break_min_s = 30.0
 gong_break_max_s = 100.0
 
+[events]                    # clinch, referee break, knockdown (Spec 0004d); lengths in torso lengths
+clinch_iou = 0.3            # boxes of A and B overlap at least this much ...
+clinch_min_s = 1.0          # ... with a wrist behind the opponent's torso, this long
+clinch_end_s = 0.5          # a clinch ends when that fails this long
+break_after_s = 1.0         # referee between the hips up to this long after the clinch is its break
+floor_torso = 0.15          # knee, wrist, hip or shoulder this close above the floor touches it
+knockdown_min_s = 1.0       # floor contact this long ...
+knockdown_gap_s = 0.3       # ... (shorter gaps do not end it)
+knockdown_strike_s = 2.0    # ... after a strike of the opponent (no counting model yet)
+floor_window_s = 5.0        # reference torso length from standing frames this long before
+
+[strike_rules]              # technique and target by rules (rules_v1), contact for the impact formula
+contact_window_s = 0.6      # contact: hand closest to head or torso centre in this time after the start
+straight_elbow_deg = 145.0  # elbow at least this open at contact: jab (lead) or cross (rear)
+uppercut_max_deg = 30.0     # forearm within this angle of vertical, hand above elbow: uppercut
+overhand_drop_torso = 0.15  # rear hand above its shoulder coming down this much: overhand
+head_below_shoulder_torso = 0.4  # hand above the opponent's shoulders plus this: head, else body (first estimate from one round, tune on the control set)
+
 [corners]
 confirmed_min_confidence = 0.9
 red_hue_bins = [17, 0]       # 340° to 20°

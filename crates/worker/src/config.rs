@@ -3,10 +3,12 @@
 use std::path::Path;
 
 use anyhow::{Context, Result};
+use domain::bout_events::EventRules;
 use domain::filter::OneEuroParams;
 use domain::groups::{GroupRules, RoleRules, StanceRules};
 use domain::pose::PoseRules;
 use domain::rounds::RoundRules;
+use domain::strike_attributes::StrikeRules;
 use serde::{Deserialize, Serialize};
 use vision::audio::AudioConfig;
 use vision::detect::DetectConfig;
@@ -118,6 +120,8 @@ pub struct AnalysisConfig {
     pub reid: ReidCfg,
     pub audio: AudioConfig,
     pub rounds: RoundRules,
+    pub events: EventRules,
+    pub strike_rules: StrikeRules,
     pub corners: CornersCfg,
     pub overlay: OverlayCfg,
 }

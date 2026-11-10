@@ -8,6 +8,7 @@ mod cache;
 mod config;
 mod data;
 mod env;
+mod events_stage;
 mod groups_stage;
 mod overlay_stage;
 mod pass;
@@ -22,6 +23,7 @@ use std::time::Instant;
 use anyhow::{Context, Result, bail};
 use clap::{Parser, Subcommand};
 use domain::events::{Group, Hand};
+use domain::strike_attributes::{Target, Technique};
 use media::Window;
 use media::overlay::Painter;
 use media::probe::probe;
@@ -32,7 +34,7 @@ use crate::cache::{Cache, media_sha256, stage_key};
 use crate::config::AnalysisConfig;
 use crate::data::{DetectData, FramesData, PoseData, ReidData, ShotsData, TrackData};
 use crate::env::Env;
-use crate::overlay_stage::{OverlayInput, StrikeMark};
+use crate::overlay_stage::{EventMark, OverlayInput, StrikeMark};
 
 #[derive(Parser)]
 #[command(name = "worker", about = "BoxingGPT analysis worker")]
@@ -499,6 +501,27 @@ fn analyze(
         }));
         model_strikes = r.strikes;
     }
+    // events: clinch, referee break, knockdown; technique, target and impact parts per strike
+    let t = Instant::now();
+    let audio_level =
+        events_stage::loudness(&cache.dir(&k_audio).join("audio.npz"), cfg.audio.hop_s)?;
+    let ev = events_stage::run(
+        &frames,
+        &det,
+        &tr,
+        &gr,
+        &live,
+        &model_strikes,
+        audio_level.as_ref(),
+        &cfg.pose.rules(),
+        &cfg.events,
+        &cfg.strike_rules,
+    );
+    stages.insert("events".into(), json!({
+        "clinches": ev.clinches.len(), "referee_breaks": ev.breaks.len(), "knockdowns": ev.knockdowns.len(),
+        "strikes_with_technique": ev.strikes.iter().filter(|x| x.shape.is_some_and(|s| s.technique.is_some())).count(),
+        "audio": audio_level.is_some(), "seconds": t.elapsed().as_secs_f64(),
+    }));
     // corners
     let override_a = std::fs::read(video.with_file_name("corners.json"))
         .ok()
@@ -532,16 +555,44 @@ fn analyze(
         events.push(json!({"kind": "round_start", "t_video_s": r.start_s, "round": r.round}));
         events.push(json!({"kind": "round_end", "t_video_s": r.end_s, "round": r.round}));
     }
-    for s in &model_strikes {
-        let round = rounds
-            .rounds
-            .iter()
-            .find(|r| s.t_video_s >= r.start_s && s.t_video_s < r.end_s);
+    let round_of = |t: f64| rounds.rounds.iter().find(|r| t >= r.start_s && t < r.end_s);
+    for (s, x) in model_strikes.iter().zip(&ev.strikes) {
+        let round = round_of(s.t_video_s);
+        // Impact needs the outcome (landed or not): until `strike-outcome` exists only its parts are known.
         events.push(json!({
             "kind": "strike", "t_video_s": s.t_video_s, "round": round.map(|r| r.round),
             "t_round_s": round.map(|r| s.t_video_s - r.start_s), "group": s.group, "actor_corner": corner_of(s.group),
             "hand": s.hand, "limb": s.limb, "confidence": s.confidence, "evidence": s.evidence,
-            "technique": null, "target": null, "outcome_probs": null,
+            "technique": x.shape.and_then(|v| v.technique), "target": x.shape.and_then(|v| v.target),
+            "outcome_probs": null, "impact": null,
+            "context": {
+                "in_clinch": x.in_clinch, "technique_method": "rules_v1",
+                "contact_s": x.shape.map(|v| v.contact_s), "impact_parts": x.impact,
+                "impact_formula": domain::strike_attributes::IMPACT_FORMULA,
+            },
+        }));
+    }
+    for c in &ev.clinches {
+        let round = round_of(c.start_s);
+        events.push(json!({
+            "kind": "clinch", "t_video_s": c.start_s, "t_end_s": c.end_s, "round": round.map(|r| r.round),
+            "t_round_s": round.map(|r| c.start_s - r.start_s), "confidence": c.confidence,
+        }));
+    }
+    for &t in &ev.breaks {
+        let round = round_of(t);
+        events.push(json!({
+            "kind": "referee_break", "t_video_s": t, "round": round.map(|r| r.round),
+            "t_round_s": round.map(|r| t - r.start_s),
+        }));
+    }
+    for k in &ev.knockdowns {
+        let round = round_of(k.t_video_s);
+        events.push(json!({
+            "kind": "knockdown", "t_video_s": k.t_video_s, "t_end_s": k.end_s, "round": round.map(|r| r.round),
+            "t_round_s": round.map(|r| k.t_video_s - r.start_s), "target_group": k.target,
+            "target_corner": corner_of(k.target), "actor_group": k.actor,
+            "actor_corner": k.actor.map_or(Value::Null, corner_of), "confidence": k.confidence,
         }));
     }
     events.sort_by(|a, b| {
@@ -563,17 +614,54 @@ fn analyze(
             Some(dir) => read_labels(dir)?,
             None => model_strikes
                 .iter()
-                .map(|s| StrikeMark {
-                    t: s.t_video_s,
-                    group: s.group,
-                    hand: s.hand,
-                    text: match s.limb {
-                        domain::events::Limb::LeadHand => "Führhand".to_string(),
-                        domain::events::Limb::RearHand => "Schlaghand".to_string(),
-                    },
+                .zip(&ev.strikes)
+                .map(|(s, x)| {
+                    let mut text = vec![match s.limb {
+                        domain::events::Limb::LeadHand => "Führhand",
+                        domain::events::Limb::RearHand => "Schlaghand",
+                    }];
+                    if let Some(sh) = x.shape {
+                        text.extend(sh.technique.map(technique_word));
+                        text.extend(sh.target.map(|v| match v {
+                            Target::Head => "Kopf",
+                            Target::Body => "Körper",
+                        }));
+                    }
+                    StrikeMark {
+                        t: s.t_video_s,
+                        group: s.group,
+                        hand: s.hand,
+                        text: text.join(" · "),
+                    }
                 })
                 .collect(),
         };
+        let mut event_marks: Vec<EventMark> = Vec::new();
+        for k in &ev.knockdowns {
+            let who = if k.target == Group::A { "A" } else { "B" };
+            event_marks.push(EventMark {
+                start: k.t_video_s,
+                end: k.end_s + 1.0,
+                rank: 0,
+                text: format!("KNOCKDOWN {who}"),
+            });
+        }
+        for &t in &ev.breaks {
+            event_marks.push(EventMark {
+                start: t,
+                end: t + 1.5,
+                rank: 1,
+                text: "TRENNEN".into(),
+            });
+        }
+        for c in &ev.clinches {
+            event_marks.push(EventMark {
+                start: c.start_s,
+                end: c.end_s,
+                rank: 2,
+                text: "CLINCH".into(),
+            });
+        }
         let painter = Painter::load(&env.overlay_font, cfg.pose.min_keypoint_score)?;
         let pose_of = pose.of_det(det.bbox.len());
         let inp = OverlayInput {
@@ -585,6 +673,7 @@ fn analyze(
             rounds: &rounds,
             corners: &corners,
             strikes: &marks,
+            events: &event_marks,
             cuts: &shots.cut,
             round_length_s: round_length_s.unwrap_or(cfg.rounds.default_round_length_s),
             pose_of: &pose_of,
@@ -648,4 +737,15 @@ fn check_models(env: &Env) -> Result<()> {
         bail!("golden check failed");
     }
     Ok(())
+}
+
+/// German word of a technique for the control video.
+fn technique_word(t: Technique) -> &'static str {
+    match t {
+        Technique::Jab => "Jab",
+        Technique::Cross => "Gerade",
+        Technique::Hook => "Haken",
+        Technique::Uppercut => "Aufwärtshaken",
+        Technique::Overhand => "Überhand",
+    }
 }

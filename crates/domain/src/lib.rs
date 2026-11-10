@@ -4,10 +4,12 @@
 //! that every adapter (`vision`, `media`, `worker`) builds on.
 
 pub mod appearance;
+pub mod bout_events;
 pub mod events;
 pub mod filter;
 pub mod groups;
 pub mod keypoints;
 pub mod pose;
 pub mod rounds;
+pub mod strike_attributes;
 pub mod strike_features;
