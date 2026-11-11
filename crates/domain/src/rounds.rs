@@ -55,6 +55,9 @@ pub struct RoundRules {
     /// …whose second gong (next start) follows the first (end) by this many seconds.
     pub gong_break_min_s: f64,
     pub gong_break_max_s: f64,
+    /// A referee pause: this many seconds in a row inside a round with both
+    /// fighters seen, nobody moving and no fighting.
+    pub pause_min_s: usize,
 }
 
 impl Default for RoundRules {
@@ -75,8 +78,66 @@ impl Default for RoundRules {
             gong_snap_s: 3.0,
             min_break_s: 30,
             min_round_s: 30,
+            pause_min_s: 5,
         }
     }
+}
+
+/// A pause of the bout inside a round.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Pause {
+    pub start_s: f64,
+    pub end_s: f64,
+    /// Somebody besides fighters and referee came into the ring (a doctor looks at a fighter).
+    pub doctor: bool,
+}
+
+/// Referee pauses inside rounds (Spec 0004d AC-3; a rule until the `bout-state`
+/// model with its `paused` state exists): at least `pause_min_s` seconds in a row
+/// in which both fighters are seen in the ring view, neither moves faster than
+/// `move_speed_min_torso` and the second is not fighting. `t0` is the time of
+/// the first second.
+pub fn referee_pauses(
+    obs: &[SecondObs],
+    states: &[SecondState],
+    rounds: &[RoundSeg],
+    t0: f64,
+    rules: &RoundRules,
+) -> Vec<Pause> {
+    let still: Vec<bool> = obs
+        .iter()
+        .zip(states)
+        .enumerate()
+        .map(|(s, (o, st))| {
+            let t = t0 + s as f64;
+            rounds.iter().any(|r| t >= r.start_s && t + 1.0 <= r.end_s)
+                && *st != SecondState::Fighting
+                && o.both_visible
+                && o.off_ring_share < rules.off_ring_share_min
+                && o.max_speed_torso
+                    .is_some_and(|v| v < rules.move_speed_min_torso)
+        })
+        .collect();
+    let mut out = Vec::new();
+    let mut s = 0;
+    while s < still.len() {
+        if !still[s] {
+            s += 1;
+            continue;
+        }
+        let start = s;
+        while s < still.len() && still[s] {
+            s += 1;
+        }
+        if s - start >= rules.pause_min_s {
+            out.push(Pause {
+                start_s: t0 + start as f64,
+                end_s: t0 + s as f64,
+                doctor: obs[start..s].iter().any(|o| o.extra_persons >= 1),
+            });
+        }
+    }
+    out
 }
 
 /// State per second from the observations.
@@ -243,6 +304,41 @@ pub fn build_rounds(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn standing_still_inside_a_round_is_a_pause_and_outside_it_is_not() {
+        let rules = RoundRules::default();
+        let moving = SecondObs {
+            both_visible: true,
+            distance_torso: Some(3.0),
+            max_speed_torso: Some(1.0),
+            ..SecondObs::default()
+        };
+        let still = SecondObs {
+            max_speed_torso: Some(0.1),
+            distance_torso: Some(7.0),
+            extra_persons: 1,
+            ..moving
+        };
+        let mut obs = vec![moving; 20];
+        obs[5..12].iter_mut().for_each(|o| *o = still);
+        let states = classify_seconds(&obs, &rules);
+        let round = RoundSeg {
+            round: 1,
+            start_s: 100.0,
+            end_s: 120.0,
+            start_gong: false,
+            end_gong: false,
+        };
+        let p = referee_pauses(&obs, &states, &[round], 100.0, &rules);
+        assert_eq!(p.len(), 1);
+        assert!((p[0].start_s - 105.0).abs() < 1e-9 && (p[0].end_s - 112.0).abs() < 1e-9);
+        assert!(p[0].doctor);
+        // Four still seconds are too short; outside a round nothing counts.
+        obs[9..12].iter_mut().for_each(|o| *o = moving);
+        assert!(referee_pauses(&obs, &states, &[round], 100.0, &rules).is_empty());
+        assert!(referee_pauses(&obs, &states, &[], 100.0, &rules).is_empty());
+    }
     use SecondState::*;
 
     fn seq(parts: &[(SecondState, usize)]) -> Vec<SecondState> {

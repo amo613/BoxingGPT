@@ -510,6 +510,13 @@ fn analyze(
         .iter()
         .map(|&t| rounds.rounds.iter().any(|r| t >= r.start_s && t < r.end_s))
         .collect();
+    let pauses = domain::rounds::referee_pauses(
+        &rounds.obs,
+        &rounds.states,
+        &rounds.rounds,
+        rounds.t0,
+        &cfg.rounds,
+    );
     let ev = events_stage::run(
         &frames,
         &det,
@@ -525,6 +532,7 @@ fn analyze(
     );
     stages.insert("events".into(), json!({
         "clinches": ev.clinches.len(), "referee_breaks": ev.breaks.len(), "knockdowns": ev.knockdowns.len(),
+        "standing_counts": ev.counts.len(), "referee_pauses": pauses.len(),
         "strikes_with_technique": ev.strikes.iter().filter(|x| x.shape.is_some_and(|s| s.technique.is_some())).count(),
         "audio": audio_level.is_some(), "seconds": t.elapsed().as_secs_f64(),
     }));
@@ -601,6 +609,21 @@ fn analyze(
             "actor_corner": k.actor.map_or(Value::Null, corner_of), "confidence": k.confidence,
         }));
     }
+    for c in &ev.counts {
+        let round = round_of(c.start_s);
+        events.push(json!({
+            "kind": "standing_count", "t_video_s": c.start_s, "t_end_s": c.end_s, "round": round.map(|r| r.round),
+            "t_round_s": round.map(|r| c.start_s - r.start_s), "target_group": c.target,
+            "target_corner": corner_of(c.target), "confidence": c.confidence,
+        }));
+    }
+    for p in &pauses {
+        let round = round_of(p.start_s);
+        events.push(json!({
+            "kind": "referee_pause", "t_video_s": p.start_s, "t_end_s": p.end_s, "round": round.map(|r| r.round),
+            "t_round_s": round.map(|r| p.start_s - r.start_s), "reason": if p.doctor { "doctor" } else { "other" },
+        }));
+    }
     events.sort_by(|a, b| {
         a["t_video_s"]
             .as_f64()
@@ -650,6 +673,23 @@ fn analyze(
                 end: k.end_s + 1.0,
                 rank: 0,
                 text: format!("KNOCKDOWN {who}"),
+            });
+        }
+        for c in &ev.counts {
+            let who = if c.target == Group::A { "A" } else { "B" };
+            event_marks.push(EventMark {
+                start: c.start_s,
+                end: c.end_s,
+                rank: 0,
+                text: format!("ANZÄHLEN {who}"),
+            });
+        }
+        for p in &pauses {
+            event_marks.push(EventMark {
+                start: p.start_s,
+                end: p.end_s,
+                rank: 1,
+                text: "UNTERBRECHUNG".into(),
             });
         }
         for &t in &ev.breaks {

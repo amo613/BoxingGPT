@@ -6,7 +6,8 @@ use std::path::Path;
 
 use anyhow::Result;
 use domain::bout_events::{
-    BoxXywh, EventRules, FrameView, Knockdown, Span, clinches, knockdowns, referee_breaks,
+    BoxXywh, EventRules, FrameView, Knockdown, Span, StandingCount, clinches, knockdowns,
+    referee_breaks, standing_counts,
 };
 use domain::events::{Group, Strike};
 use domain::pose::PoseRules;
@@ -37,6 +38,7 @@ pub struct EventsResult {
     pub clinches: Vec<Span>,
     pub breaks: Vec<f64>,
     pub knockdowns: Vec<Knockdown>,
+    pub counts: Vec<StandingCount>,
     pub strikes: Vec<StrikeExtras>,
 }
 
@@ -106,6 +108,7 @@ pub fn run(
     let breaks = referee_breaks(pose_rules, ev, &v, &clinch);
     let thrown: Vec<(f64, Group)> = strikes.iter().map(|s| (s.t_video_s, s.group)).collect();
     let kd = knockdowns(pose_rules, ev, &v, &thrown);
+    let counts = standing_counts(pose_rules, ev, &v, &kd);
     // Peak speeds of each fighter's earlier strikes (running median and deviation).
     let mut history: [Vec<f32>; 2] = [Vec::new(), Vec::new()];
     let mut order: Vec<usize> = (0..strikes.len()).collect();
@@ -139,6 +142,7 @@ pub fn run(
         clinches: clinch,
         breaks,
         knockdowns: kd,
+        counts,
         strikes: extras
             .into_iter()
             .map(|e| {

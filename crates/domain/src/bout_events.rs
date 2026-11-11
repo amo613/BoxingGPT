@@ -66,6 +66,13 @@ pub struct EventRules {
     /// Ankles this close to the bottom edge (share of the picture height) are not
     /// trusted as the floor: close ups cut the legs off and the pose model invents them.
     pub floor_edge: f32,
+    /// Standing count: the referee's box centre within this many torso lengths of
+    /// the standing fighter's box centre (about 1.5 m) ...
+    pub count_referee_torso: f32,
+    /// ... the opponent at least this far away (or not in the picture) ...
+    pub count_opponent_torso: f32,
+    /// ... for at least this long, not after a knockdown of the same fighter.
+    pub count_min_s: f64,
 }
 
 impl Default for EventRules {
@@ -85,6 +92,9 @@ impl Default for EventRules {
             knockdown_alone_s: 3.0,
             floor_window_s: 5.0,
             floor_edge: 0.04,
+            count_referee_torso: 3.0,
+            count_opponent_torso: 5.0,
+            count_min_s: 3.0,
         }
     }
 }
@@ -455,6 +465,77 @@ pub fn knockdowns(
     out
 }
 
+/// A standing count: the referee counts `target`, who stays on his feet.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct StandingCount {
+    pub start_s: f64,
+    pub end_s: f64,
+    pub target: Group,
+    pub confidence: f32,
+}
+
+fn box_centre(b: &BoxXywh) -> (f32, f32) {
+    (b[0] + b[2] / 2.0, b[1] + b[3] / 2.0)
+}
+
+/// Standing counts (Spec 0004d AC-3; a rule until the `event-classifier` exists,
+/// without the rhythm of the referee's arm, which needs his pose): inside a round
+/// the referee stands within `count_referee_torso` of a standing fighter while the
+/// opponent is at least `count_opponent_torso` away or out of the picture, no
+/// clinch, for at least `count_min_s`. A count within 20 s after a knockdown of the
+/// same fighter belongs to that knockdown.
+pub fn standing_counts(
+    r: &PoseRules,
+    rules: &EventRules,
+    frames: &[FrameView],
+    knockdowns: &[Knockdown],
+) -> Vec<StandingCount> {
+    let mut out = Vec::new();
+    for g in 0..2 {
+        let target = if g == 0 { Group::A } else { Group::B };
+        let hit: Vec<Option<f32>> = frames
+            .iter()
+            .map(|f| {
+                if !f.live || !f.in_round || clinch_at(r, rules, f).is_some() {
+                    return None;
+                }
+                let p = f.pose[g].as_ref()?;
+                let torso = standing(r, p)?;
+                let own = box_centre(&f.bbox[g]?);
+                let referee = box_centre(&f.referee?);
+                let near = ((own.0 - referee.0).powi(2) + (own.1 - referee.1).powi(2)).sqrt();
+                let opponent_far = f.bbox[1 - g].is_none_or(|b| {
+                    let o = box_centre(&b);
+                    ((own.0 - o.0).powi(2) + (own.1 - o.1).powi(2)).sqrt()
+                        >= rules.count_opponent_torso * torso
+                });
+                (near <= rules.count_referee_torso * torso && opponent_far).then(|| {
+                    (p[kp::L_HIP].score
+                        + p[kp::R_HIP].score
+                        + p[kp::L_ANKLE].score
+                        + p[kp::R_ANKLE].score)
+                        / 4.0
+                })
+            })
+            .collect();
+        for s in spans(frames, &hit, 0.5, rules.count_min_s) {
+            let after_knockdown = knockdowns.iter().any(|k| {
+                k.target == target && s.start_s >= k.t_video_s && s.start_s <= k.end_s + 20.0
+            });
+            if !after_knockdown {
+                out.push(StandingCount {
+                    start_s: s.start_s,
+                    end_s: s.end_s,
+                    target,
+                    confidence: s.confidence,
+                });
+            }
+        }
+    }
+    out.sort_by(|a, b| a.start_s.total_cmp(&b.start_s));
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -716,6 +797,41 @@ mod tests {
             f
         }));
         assert!(knockdowns(&r, &rules, &frames, &[(2.5, Group::A)]).is_empty());
+    }
+
+    #[test]
+    fn referee_in_front_of_a_standing_fighter_for_three_seconds_is_a_count() {
+        let r = PoseRules::default();
+        let rules = EventRules::default();
+        // B stands at x 300 (torso 100), the referee right in front of him, A far away.
+        let count = |t: f64| {
+            let mut f = apart_frame(t);
+            f.pose[0] = Some(upright(1000.0));
+            f.bbox[0] = Some([965.0, 40.0, 70.0, 370.0]);
+            f.referee = Some([340.0, 40.0, 60.0, 370.0]);
+            f
+        };
+        let frames = at(0.0, 4.0, count);
+        let c = standing_counts(&r, &rules, &frames, &[]);
+        assert_eq!(c.len(), 1);
+        assert_eq!(c[0].target, Group::B);
+        // Two seconds are too short; right after a knockdown of B it is that knockdown's count.
+        assert!(standing_counts(&r, &rules, &at(0.0, 2.0, count), &[]).is_empty());
+        let kd = Knockdown {
+            t_video_s: -5.0,
+            target: Group::B,
+            actor: Some(Group::A),
+            end_s: -3.0,
+            confidence: 0.9,
+        };
+        assert!(standing_counts(&r, &rules, &frames, &[kd]).is_empty());
+        // With the opponent close by (a normal exchange next to the referee) it is no count.
+        let close = |t: f64| {
+            let mut f = apart_frame(t);
+            f.referee = Some([340.0, 40.0, 60.0, 370.0]);
+            f
+        };
+        assert!(standing_counts(&r, &rules, &at(0.0, 4.0, close), &[]).is_empty());
     }
 
     #[test]

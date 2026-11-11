@@ -21,6 +21,7 @@ fn median(mut v: Vec<f32>) -> Option<f32> {
 /// Observations and states per second, plus the rounds.
 pub struct RoundsResult {
     pub t0: f64,
+    pub obs: Vec<SecondObs>,
     pub states: Vec<SecondState>,
     pub rounds: Vec<RoundSeg>,
 }
@@ -150,7 +151,12 @@ pub fn run(
         .collect();
     let states = classify_seconds(&obs, &cfg.rounds);
     let rounds = build_rounds(&states, t0, gongs, round_length_s, &cfg.rounds);
-    RoundsResult { t0, states, rounds }
+    RoundsResult {
+        t0,
+        obs,
+        states,
+        rounds,
+    }
 }
 
 /// Corner assignment of the groups.
