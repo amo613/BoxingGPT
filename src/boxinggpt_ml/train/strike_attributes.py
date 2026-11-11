@@ -1,0 +1,233 @@
+"""Technique, target and outcome per labelled punch (first slice of strike-spotter version 2
+heads and `strike-outcome`, Spec 0004c), from keypoints only.
+
+Each punch is a window from 0.3 s before to 0.6 s after its start (the window of
+`strike-outcome`) with the 60 keypoint features of the striker and of the opponent
+per 30 Hz step and the striking hand. A small dilated convolution net with three
+heads learns technique (5 classes), target (2) and outcome (6) from the attribute
+labels (`scripts/attributes_review.py`, set `attr_v1`); unclear values are left out of
+their head, and so are outcomes of rounds Fable labelled (it calls about nine times as
+many punches landed as Opus on the same round). Augmentation is the one of the strike
+model (mirror swaps the hand).
+
+Measured on the test rounds of the dataset against the Spec targets: technique macro
+F1 >= 0.75, target right >= 85 %, landed or not (clean or partial against blocked,
+parried, missed) area under the curve >= 0.80; with the majority class as baseline.
+
+    uv run python -m boxinggpt_ml.train.strike_attributes --dataset data/datasets/strike_v4.json [--seeds 7 11 23]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch import nn
+
+from boxinggpt_ml.data.strike_dataset import Augment, Round, _augment_batch, load_round  # pyright: ignore[reportPrivateUsage]
+from boxinggpt_ml.data.strike_features import N_FEAT, features
+from boxinggpt_ml.env import ROOT, load_env
+from boxinggpt_ml.tracking import device
+
+TECHNIQUES = ["jab", "cross", "hook", "uppercut", "overhand"]
+TARGETS = ["head", "body"]
+OUTCOMES = ["landed_clean", "landed_partial", "blocked", "parried", "missed", "unknown"]
+BEFORE, AFTER = 9, 18  # 0.3 s before and 0.6 s after the start at 30 Hz
+STEPS = BEFORE + AFTER + 1
+N_IN = 2 * N_FEAT + 2
+
+
+@dataclass
+class Punch:
+    rd: int  # index of the round
+    step: int  # 30 Hz step of the start
+    fighter: int
+    hand: int
+    technique: int  # -1 when unclear
+    target: int
+    outcome: int
+
+
+def load(ds_path: Path, attr_set: str, split: str) -> tuple[list[Round], list[Punch]]:
+    env = load_env()
+    ds = json.loads((ROOT / ds_path).read_text())
+    rounds: list[Round] = []
+    punches: list[Punch] = []
+    for e in ds["rounds"]:
+        if e["split"] != split:
+            continue
+        lab_path = Path(e["labels"])
+        attr = ROOT / "data/labels/strikes" / attr_set / lab_path.parent.name / lab_path.name
+        if not attr.exists():
+            continue
+        lab = json.loads(attr.read_text())
+        fable = "fable" in str(lab.get("attributes_by", ""))
+        rd = load_round(attr, env.ml_data_root, e["kind"])
+        k = len(rounds)
+        rounds.append(rd)
+        for s in lab["strikes"]:
+            if "outcome" not in s or (s.get("outcome") is None and s.get("technique") is None):
+                continue
+            i = int(np.clip(np.searchsorted(rd.seq.t, float(s["t_s"])), BEFORE, len(rd.seq.t) - AFTER - 1))
+            punches.append(
+                Punch(
+                    k,
+                    i,
+                    0 if s["group"] == "A" else 1,
+                    0 if s["hand"] == "left" else 1,
+                    TECHNIQUES.index(s["technique"]) if s.get("technique") in TECHNIQUES else -1,
+                    TARGETS.index(s["target"]) if s.get("target") in TARGETS else -1,
+                    OUTCOMES.index(s["outcome"]) if s.get("outcome") in OUTCOMES and not fable else -1,
+                )
+            )
+    return rounds, punches
+
+
+def inputs(rounds: list[Round], punches: list[Punch], rng: np.random.Generator | None) -> tuple[np.ndarray, np.ndarray]:
+    """Model input [B, STEPS, N_IN] and the striking (fighter, hand) after augmentation."""
+    xy = np.stack([rounds[p.rd].seq.xy[p.step - BEFORE : p.step + AFTER + 1] for p in punches])
+    mask = np.stack([rounds[p.rd].seq.mask[p.step - BEFORE : p.step + AFTER + 1] for p in punches])
+    tgt = np.zeros((len(punches), 2, 4), np.float32)
+    for b, p in enumerate(punches):
+        tgt[b, p.fighter, p.hand] = 1.0
+    if rng is not None:
+        xy, mask, tgt, _ = _augment_batch(xy, mask, tgt, rng, Augment(), BEFORE)
+    b_n = len(punches)
+    feat = features(xy.reshape(b_n * STEPS, 2, 17, 2), mask.reshape(b_n * STEPS, 2, 17)).reshape(b_n, STEPS, 2, N_FEAT)
+    fighter = tgt[:, :, :2].max(axis=2).argmax(axis=1)
+    hand = tgt[np.arange(b_n), fighter, :2].argmax(axis=1)
+    own = feat[np.arange(b_n), :, fighter]
+    opp = feat[np.arange(b_n), :, 1 - fighter]
+    onehot = np.zeros((b_n, STEPS, 2), np.float32)
+    onehot[np.arange(b_n), :, hand] = 1.0
+    return np.concatenate([own, opp, onehot], axis=2).astype(np.float32), hand
+
+
+class AttributeNet(nn.Module):
+    def __init__(self, channels: int = 64, dropout: float = 0.2) -> None:
+        super().__init__()
+        layers: list[nn.Module] = [nn.Conv1d(N_IN, channels, 1)]
+        for d in (1, 2, 4):
+            layers += [nn.Conv1d(channels, channels, 3, padding=d, dilation=d), nn.GELU(), nn.Dropout(dropout)]
+        self.body = nn.Sequential(*layers)
+        self.mix = nn.Sequential(nn.Linear(2 * channels, channels), nn.GELU(), nn.Dropout(dropout))
+        self.technique = nn.Linear(channels, len(TECHNIQUES))
+        self.target = nn.Linear(channels, len(TARGETS))
+        self.outcome = nn.Linear(channels, len(OUTCOMES))
+
+    def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        h = self.body(x.transpose(1, 2))
+        h = self.mix(torch.cat([h.mean(dim=2), h.amax(dim=2)], dim=1))
+        return self.technique(h), self.target(h), self.outcome(h)
+
+
+def labels(punches: list[Punch]) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    return (
+        torch.tensor([p.technique for p in punches]),
+        torch.tensor([p.target for p in punches]),
+        torch.tensor([p.outcome for p in punches]),
+    )
+
+
+def train(rounds: list[Round], punches: list[Punch], seed: int, steps: int = 3000) -> AttributeNet:
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed)
+    dev = device()
+    model = AttributeNet().to(dev)
+    opt = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=1e-2)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=2e-3, total_steps=steps)
+    ce = nn.CrossEntropyLoss(ignore_index=-1)
+    model.train()
+    for _ in range(steps):
+        batch = [punches[j] for j in rng.integers(0, len(punches), 128)]
+        x, _ = inputs(rounds, batch, rng)
+        t, g, o = (v.to(dev) for v in labels(batch))
+        lt, lg, lo = model(torch.from_numpy(x).to(dev))
+        loss = ce(lt, t) + ce(lg, g) + ce(lo, o)
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+        sched.step()
+    return model.eval()
+
+
+@torch.no_grad()
+def predict(models: list[AttributeNet], rounds: list[Round], punches: list[Punch]) -> list[np.ndarray]:
+    x, _ = inputs(rounds, punches, None)
+    dev = next(models[0].parameters()).device
+    outs = [[torch.softmax(h, dim=1).cpu().numpy() for h in m(torch.from_numpy(x).to(dev))] for m in models]
+    return [np.mean([o[k] for o in outs], axis=0) for k in range(3)]
+
+
+def macro_f1(true: np.ndarray, pred: np.ndarray, n: int) -> float:
+    f1s = []
+    for c in range(n):
+        tp = int(((pred == c) & (true == c)).sum())
+        fp = int(((pred == c) & (true != c)).sum())
+        fn = int(((pred != c) & (true == c)).sum())
+        if tp + fn > 0:
+            f1s.append(2 * tp / max(2 * tp + fp + fn, 1))
+    return float(np.mean(f1s)) if f1s else 0.0
+
+
+def auc(score: np.ndarray, pos: np.ndarray) -> float:
+    """Area under the ROC curve (rank form)."""
+    order = np.argsort(score)
+    ranks = np.empty(len(score))
+    ranks[order] = np.arange(1, len(score) + 1)
+    n_pos, n_neg = int(pos.sum()), int((~pos).sum())
+    if n_pos == 0 or n_neg == 0:
+        return float("nan")
+    return float((ranks[pos].sum() - n_pos * (n_pos + 1) / 2) / (n_pos * n_neg))
+
+
+def evaluate(probs: list[np.ndarray], punches: list[Punch]) -> dict[str, float]:
+    t, g, o = (np.array(v) for v in zip(*[(p.technique, p.target, p.outcome) for p in punches], strict=True))
+    out: dict[str, float] = {}
+    m = t >= 0
+    out["technique_macro_f1"] = macro_f1(t[m], probs[0][m].argmax(1), len(TECHNIQUES))
+    major = np.bincount(t[m], minlength=len(TECHNIQUES)).argmax()
+    out["technique_macro_f1_majority"] = macro_f1(t[m], np.full(m.sum(), major), len(TECHNIQUES))
+    out["technique_accuracy"] = float((probs[0][m].argmax(1) == t[m]).mean())
+    m = g >= 0
+    out["target_accuracy"] = float((probs[1][m].argmax(1) == g[m]).mean())
+    out["target_accuracy_majority"] = float(max(np.mean(g[m] == 0), np.mean(g[m] == 1)))
+    m = (o >= 0) & (o != OUTCOMES.index("unknown"))
+    landed = (o[m] == 0) | (o[m] == 1)
+    out["landed_auc"] = auc(probs[2][m][:, 0] + probs[2][m][:, 1], landed)
+    out["landed_share"] = float(landed.mean())
+    out["outcome_accuracy"] = float((probs[2][o >= 0].argmax(1) == o[o >= 0]).mean())
+    out["punches"] = float(len(punches))
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset", type=Path, default=Path("data/datasets/strike_v4.json"))
+    ap.add_argument("--attr-set", default="attr_v1")
+    ap.add_argument("--seeds", type=int, nargs="+", default=[7, 11, 23])
+    ap.add_argument("--steps", type=int, default=3000)
+    args = ap.parse_args()
+    tr_rounds, tr = load(args.dataset, args.attr_set, "train")
+    te_rounds, te = load(args.dataset, args.attr_set, "test")
+    print(
+        json.dumps(
+            {
+                "train_rounds": len(tr_rounds),
+                "train_punches": len(tr),
+                "test_rounds": len(te_rounds),
+                "test_punches": len(te),
+            }
+        ),
+        flush=True,
+    )
+    models = [train(tr_rounds, tr, s, args.steps) for s in args.seeds]
+    print(json.dumps({k: round(v, 3) for k, v in evaluate(predict(models, te_rounds, te), te).items()}), flush=True)
+
+
+if __name__ == "__main__":
+    main()

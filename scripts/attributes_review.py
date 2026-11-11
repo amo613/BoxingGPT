@@ -56,7 +56,7 @@ def make(path: Path) -> None:
     print(json.dumps({"out": str(out), "punches": len(items), "sheets": len(sheets)}))
 
 
-def apply(path: Path, label_set: str) -> None:
+def apply(path: Path, label_set: str, by: str) -> None:
     lab = json.loads(path.read_text())
     dec = {
         int(d["id"]): d
@@ -74,7 +74,7 @@ def apply(path: Path, label_set: str) -> None:
         s["target"] = None if a["target"] == "unclear" else a["target"]
         s["outcome"] = a["outcome"]
         s["impact_rating"] = None if a["impact"] == "none" else a["impact"]
-    lab["attributes_by"] = "claude review"
+    lab["attributes_by"] = by
     lab["attribute_doubts"] = doubts
     out = ROOT / "data/labels/strikes" / label_set / str(lab["bout_video_id"]) / f"{lab['round']}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -87,8 +87,9 @@ def main() -> None:
     ap.add_argument("cmd", choices=["make", "apply"])
     ap.add_argument("--labels", type=Path, required=True)
     ap.add_argument("--set", default="attr_v1")
+    ap.add_argument("--by", default="claude review", help="who decided the attributes (model)")
     args = ap.parse_args()
-    make(args.labels) if args.cmd == "make" else apply(args.labels, args.set)
+    make(args.labels) if args.cmd == "make" else apply(args.labels, args.set, args.by)
 
 
 if __name__ == "__main__":
