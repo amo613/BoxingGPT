@@ -37,6 +37,7 @@ from pathlib import Path
 
 import mlflow
 import numpy as np
+import onnx
 import torch
 from torch import nn
 
@@ -188,6 +189,7 @@ class Ensemble(nn.Module):
 
 
 HEADS = ["technique", "target", "outcome", "impact"]
+OPSET = 18  # the exporter cannot convert this net down to 17
 
 
 def export(models: list[AttributeNet], rounds: list[Round], punches: list[Punch], out: Path) -> None:
@@ -201,7 +203,7 @@ def export(models: list[AttributeNet], rounds: list[Round], punches: list[Punch]
         str(out / "model.onnx"),
         input_names=["x"],
         output_names=HEADS,
-        opset_version=17,
+        opset_version=OPSET,
         dynamo=True,
     )
     outs = run_cpu(out / "model.onnx", feeds)
@@ -371,6 +373,11 @@ def main() -> None:
             d = Path(tmp) / "model"
             d.mkdir()
             export(models, te_rounds, te, d)
+            got_opset = max(
+                o.version for o in onnx.load(str(d / "model.onnx")).opset_import if o.domain in ("", "ai.onnx")
+            )
+            if got_opset != OPSET:
+                raise SystemExit(f"exported opset {got_opset}, expected {OPSET}")
             manifest = build_manifest(
                 name="strike-attributes",
                 version=version,
@@ -379,6 +386,7 @@ def main() -> None:
                 git_commit=commit,
                 git_dirty=dirty,
                 data_version=data_version(dvc_files),
+                opset=OPSET,
                 preprocessing={
                     "window_s": STEPS / 30.0,
                     "params": {"rate_hz": 30.0, "before_steps": float(BEFORE), "after_steps": float(AFTER)},
