@@ -18,16 +18,24 @@ F1 >= 0.75, target right >= 85 %, landed or not (clean or partial against blocke
 parried, missed) area under the curve >= 0.80; with the majority class as baseline.
 
     uv run python -m boxinggpt_ml.train.strike_attributes --dataset data/datasets/strike_v4.json \
-        [--seeds 7 11 23] [--image dino] [--eval-set attr_v1 attr_gold_v2]
+        [--seeds 7 11 23] [--image dino] [--eval-set attr_v1 attr_gold_v2] [--register]
+
+`--register` logs the run to MLflow, exports the ensemble as ONNX (`strike-attributes`: input `x`
+[1, 28, 122] = striker and opponent features plus the one hot hand per 30 Hz step from 0.3 s before
+to 0.6 s after the start; outputs the class probabilities `technique`, `target`, `outcome`,
+`impact`) with `golden.npz` and `model.json`, and registers it as the next version; publish it with
+`scripts/publish_model.py --name strike-attributes --version <n>`.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
+import mlflow
 import numpy as np
 import torch
 from torch import nn
@@ -36,7 +44,9 @@ from boxinggpt_ml.data.dino import N_DINO
 from boxinggpt_ml.data.strike_dataset import Augment, Round, _augment_batch, load_round  # pyright: ignore[reportPrivateUsage]
 from boxinggpt_ml.data.strike_features import N_FEAT, features
 from boxinggpt_ml.env import ROOT, load_env
-from boxinggpt_ml.tracking import device
+from boxinggpt_ml.export.manifest import build_manifest, max_abs_diff, run_cpu, write_golden, write_manifest
+from boxinggpt_ml.export.registry import next_version, register
+from boxinggpt_ml.tracking import data_version, device, git_info, start_run
 
 TECHNIQUES = ["jab", "cross", "hook", "uppercut", "overhand"]
 TARGETS = ["head", "body"]
@@ -159,6 +169,51 @@ class AttributeNet(nn.Module):
         return self.technique(h), self.target(h), self.outcome(h), self.impact(h)
 
 
+class Ensemble(nn.Module):
+    """Mean class probabilities of several attribute nets (the exported model)."""
+
+    def __init__(self, models: list[AttributeNet]) -> None:
+        super().__init__()
+        self.models = nn.ModuleList(models)
+
+    def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+        outs = [[torch.softmax(h, dim=1) for h in m(x)] for m in self.models]
+        n = float(len(outs))
+        return (
+            sum(o[0] for o in outs) / n,
+            sum(o[1] for o in outs) / n,
+            sum(o[2] for o in outs) / n,
+            sum(o[3] for o in outs) / n,
+        )  # pyright: ignore[reportReturnType]
+
+
+HEADS = ["technique", "target", "outcome", "impact"]
+
+
+def export(models: list[AttributeNet], rounds: list[Round], punches: list[Punch], out: Path) -> None:
+    """ONNX of the ensemble plus golden in- and outputs of three real punches (parity checked)."""
+    ens = Ensemble([m.cpu().eval() for m in models]).eval()
+    picks = [punches[len(punches) * k // 4] for k in (1, 2, 3)]
+    feeds = [{"x": inputs(rounds, [p], None)[0]} for p in picks]
+    torch.onnx.export(
+        ens,
+        (torch.from_numpy(feeds[0]["x"]),),
+        str(out / "model.onnx"),
+        input_names=["x"],
+        output_names=HEADS,
+        opset_version=17,
+        dynamo=True,
+    )
+    outs = run_cpu(out / "model.onnx", feeds)
+    with torch.no_grad():
+        for f, o in zip(feeds, outs, strict=True):
+            ref = {k: v.numpy() for k, v in zip(HEADS, ens(torch.from_numpy(f["x"])), strict=True)}
+            d = max_abs_diff(ref, o)
+            if d > 1e-4:
+                raise SystemExit(f"export parity failed: {d:.2e}")
+    write_golden(out / "golden.npz", feeds, outs)
+
+
 def labels(punches: list[Punch]) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
     return (
         torch.tensor([p.technique for p in punches]),
@@ -278,6 +333,7 @@ def main() -> None:
         nargs="+",
         help="attribute sets whose test labels are measured (default: --attr-set), to compare on the same labels",
     )
+    ap.add_argument("--register", action="store_true", help="log to MLflow, export ONNX and register a version")
     args = ap.parse_args()
     image = args.image == "dino"
     if args.oof is not None:
@@ -285,11 +341,55 @@ def main() -> None:
         return
     tr_rounds, tr = load(args.dataset, args.attr_set, "train", image)
     print(json.dumps({"train_rounds": len(tr_rounds), "train_punches": len(tr)}), flush=True)
-    models = [train(tr_rounds, tr, s, args.steps, image) for s in args.seeds]
-    for eval_set in args.eval_set or [args.attr_set]:
-        te_rounds, te = load(args.dataset, eval_set, "test", image)
-        result = {k: round(v, 3) for k, v in evaluate(predict(models, te_rounds, te), te).items()}
-        print(json.dumps({"eval_set": eval_set, "test_rounds": len(te_rounds)} | result), flush=True)
+    if not args.register:
+        models = [train(tr_rounds, tr, s, args.steps, image) for s in args.seeds]
+        for eval_set in args.eval_set or [args.attr_set]:
+            te_rounds, te = load(args.dataset, eval_set, "test", image)
+            result = {k: round(v, 3) for k, v in evaluate(predict(models, te_rounds, te), te).items()}
+            print(json.dumps({"eval_set": eval_set, "test_rounds": len(te_rounds)} | result), flush=True)
+        return
+    if image:
+        raise SystemExit("--register exports the keypoint model only (no --image)")
+    dvc_files = [ROOT / "data/labels.dvc", ROOT / "data/datasets.dvc"]
+    params = {
+        "dataset": str(args.dataset),
+        "attr_set": args.attr_set,
+        "seeds": ",".join(map(str, args.seeds)),
+        "steps": args.steps,
+        "train_rounds": len(tr_rounds),
+        "train_punches": len(tr),
+    }
+    with start_run("strike-attributes", "strike-attributes-v1", params, data_version(dvc_files)) as run:
+        models = [train(tr_rounds, tr, s, args.steps, image) for s in args.seeds]
+        te_rounds, te = load(args.dataset, args.attr_set, "test", image)
+        result = evaluate(predict(models, te_rounds, te), te)
+        mlflow.log_metrics({f"test_{k}": v for k, v in result.items() if np.isfinite(v)})
+        print(json.dumps({"eval_set": args.attr_set} | {k: round(v, 3) for k, v in result.items()}), flush=True)
+        version = next_version("strike-attributes")
+        commit, dirty = git_info()
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / "model"
+            d.mkdir()
+            export(models, te_rounds, te, d)
+            manifest = build_manifest(
+                name="strike-attributes",
+                version=version,
+                onnx_path=d / "model.onnx",
+                run_id=run.info.run_id,
+                git_commit=commit,
+                git_dirty=dirty,
+                data_version=data_version(dvc_files),
+                preprocessing={
+                    "window_s": STEPS / 30.0,
+                    "params": {"rate_hz": 30.0, "before_steps": float(BEFORE), "after_steps": float(AFTER)},
+                },
+            )
+            write_manifest(d / "model.json", manifest)
+            mlflow.log_artifacts(str(d), artifact_path="model")
+            got = register("strike-attributes", run)
+            if got != version:
+                raise SystemExit(f"registry gave version {got}, expected {version}")
+        print(f"registered strike-attributes version {version} (run {run.info.run_id})", flush=True)
 
 
 def oof(ds_path: Path, attr_set: str, out: Path, seed: int, steps: int, image: bool) -> None:
