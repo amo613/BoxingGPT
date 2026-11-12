@@ -31,6 +31,126 @@ pub enum Target {
     Body,
 }
 
+/// Classes of the `technique` output of `strike-attributes`, in model order.
+pub const TECHNIQUES: [Technique; 5] = [
+    Technique::Jab,
+    Technique::Cross,
+    Technique::Hook,
+    Technique::Uppercut,
+    Technique::Overhand,
+];
+
+/// Classes of the `target` output, in model order.
+pub const TARGETS: [Target; 2] = [Target::Head, Target::Body];
+
+/// Outcome of a strike (taxonomy version 1).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Outcome {
+    LandedClean,
+    LandedPartial,
+    Blocked,
+    Parried,
+    Missed,
+    Unknown,
+}
+
+/// Classes of the `outcome` output, in model order.
+pub const OUTCOMES: [Outcome; 6] = [
+    Outcome::LandedClean,
+    Outcome::LandedPartial,
+    Outcome::Blocked,
+    Outcome::Parried,
+    Outcome::Missed,
+    Outcome::Unknown,
+];
+
+/// Display level of an impact value (Spec 0002a AC-6).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ImpactLevel {
+    Low,
+    Medium,
+    High,
+}
+
+/// Classes of the learned `impact` output (comparison only until it replaces the formula).
+pub const IMPACT_LEVELS: [ImpactLevel; 3] =
+    [ImpactLevel::Low, ImpactLevel::Medium, ImpactLevel::High];
+
+/// Level of an impact value: `low` below 0.33, `medium` below 0.66, else `high`.
+pub fn impact_level(value: f32) -> ImpactLevel {
+    if value < 0.33 {
+        ImpactLevel::Low
+    } else if value < 0.66 {
+        ImpactLevel::Medium
+    } else {
+        ImpactLevel::High
+    }
+}
+
+/// Class probabilities of one strike from `strike-attributes`.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct AttributeProbs {
+    pub technique: [f32; 5],
+    pub target: [f32; 2],
+    pub outcome: [f32; 6],
+    pub impact: [f32; 3],
+}
+
+fn argmax(v: &[f32]) -> usize {
+    v.iter()
+        .enumerate()
+        .max_by(|a, b| a.1.total_cmp(b.1))
+        .map_or(0, |(i, _)| i)
+}
+
+impl AttributeProbs {
+    /// Most likely technique.
+    pub fn technique(&self) -> Technique {
+        TECHNIQUES[argmax(&self.technique)]
+    }
+
+    /// Most likely target.
+    pub fn target(&self) -> Target {
+        TARGETS[argmax(&self.target)]
+    }
+
+    /// Most likely outcome.
+    pub fn outcome(&self) -> Outcome {
+        OUTCOMES[argmax(&self.outcome)]
+    }
+
+    /// Probability that the strike landed (clean or partial).
+    pub fn p_landed(&self) -> f32 {
+        self.outcome[0] + self.outcome[1]
+    }
+
+    /// Most likely level of the learned impact head.
+    pub fn impact_level(&self) -> ImpactLevel {
+        IMPACT_LEVELS[argmax(&self.impact)]
+    }
+
+    /// Impact 0 to 1 by `impact_formula_v1` with the learned technique, target and
+    /// outcome; only when `landed_clean` or `landed_partial` is the most likely
+    /// outcome (Spec 0004c AC-7), else `None`.
+    pub fn impact(&self, parts: &ImpactParts) -> Option<f32> {
+        if !matches!(
+            self.outcome(),
+            Outcome::LandedClean | Outcome::LandedPartial
+        ) {
+            return None;
+        }
+        impact_value(
+            parts,
+            Some(self.technique()),
+            Some(self.target()),
+            self.outcome[0],
+            self.outcome[1],
+        )
+    }
+}
+
 /// Thresholds of the strike rules (section `[strike_rules]` of `analysis.toml`).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct StrikeRules {
@@ -390,6 +510,45 @@ pub fn impact_value(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn probs(outcome: [f32; 6]) -> AttributeProbs {
+        AttributeProbs {
+            technique: [0.1, 0.6, 0.1, 0.1, 0.1],
+            target: [0.3, 0.7],
+            outcome,
+            impact: [0.2, 0.7, 0.1],
+        }
+    }
+
+    #[test]
+    fn impact_levels_follow_the_fixed_bounds() {
+        assert_eq!(impact_level(0.329), ImpactLevel::Low);
+        assert_eq!(impact_level(0.33), ImpactLevel::Medium);
+        assert_eq!(impact_level(0.659), ImpactLevel::Medium);
+        assert_eq!(impact_level(0.66), ImpactLevel::High);
+    }
+
+    #[test]
+    fn learned_attributes_pick_the_most_likely_class() {
+        let p = probs([0.5, 0.2, 0.1, 0.0, 0.1, 0.1]);
+        assert_eq!(p.technique(), Technique::Cross);
+        assert_eq!(p.target(), Target::Body);
+        assert_eq!(p.outcome(), Outcome::LandedClean);
+        assert_eq!(p.impact_level(), ImpactLevel::Medium);
+        assert!((p.p_landed() - 0.7).abs() < 1e-6);
+    }
+
+    #[test]
+    fn impact_only_when_landing_is_most_likely() {
+        let parts = impact_parts(1.0, 1.0, 1.0, 0.0, 1.0);
+        // Cross to the body, clean 0.5 and partial 0.2: raw 0.85 x 0.85 x (0.5 + 0.12) / 0.7.
+        let v = probs([0.5, 0.2, 0.1, 0.0, 0.1, 0.1])
+            .impact(&parts)
+            .unwrap();
+        assert!((v - 0.85 * 0.85 * 0.62 / 0.7).abs() < 1e-5);
+        assert_eq!(probs([0.2, 0.1, 0.1, 0.0, 0.5, 0.1]).impact(&parts), None);
+        assert_eq!(probs([0.2, 0.1, 0.1, 0.0, 0.1, 0.5]).impact(&parts), None);
+    }
     use crate::keypoints::NUM_KEYPOINTS;
     use crate::pose::Keypoint;
 

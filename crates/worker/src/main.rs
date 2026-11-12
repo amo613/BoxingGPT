@@ -23,7 +23,9 @@ use std::time::Instant;
 use anyhow::{Context, Result, bail};
 use clap::{Parser, Subcommand};
 use domain::events::{Group, Hand};
-use domain::strike_attributes::{Target, Technique};
+use domain::strike_attributes::{
+    AttributeProbs, ImpactLevel, OUTCOMES, Outcome, Target, Technique, impact_level,
+};
 use media::Window;
 use media::overlay::Painter;
 use media::probe::probe;
@@ -474,9 +476,23 @@ fn analyze(
     );
     // strikes (only once a strike-spotter version is configured)
     let mut model_strikes: Vec<domain::events::Strike> = Vec::new();
+    let mut model_attrs: Vec<Option<AttributeProbs>> = Vec::new();
+    let mut attr_model_id: Option<String> = None;
     if let Ok(v) = models_toml.version("strike-spotter") {
         let m = load(&env.model_dir, "strike-spotter", v)?;
         let mut spotter = vision::strikes::StrikeSpotter::new(&rt, &m, Ep::Cpu)?;
+        let mut attributes = match models_toml.version("strike-attributes") {
+            Ok(av) => {
+                let am = load(&env.model_dir, "strike-attributes", av)?;
+                attr_model_id = Some(am.id());
+                Some(vision::attributes::StrikeAttributes::new(
+                    &rt,
+                    &am,
+                    Ep::Cpu,
+                )?)
+            }
+            Err(_) => None,
+        };
         let t = Instant::now();
         let r = strikes_stage::run(
             &frames,
@@ -486,6 +502,7 @@ fn analyze(
             &live,
             &rounds.rounds,
             &mut spotter,
+            attributes.as_mut(),
             0.6,
         )?;
         let mut w = Vec::new();
@@ -496,10 +513,11 @@ fn analyze(
             w.push("dropped_unusable_pose");
         }
         stages.insert("strikes".into(), json!({
-            "model": m.id(), "count": r.strikes.len(), "dropped_in_break": r.dropped_in_break,
+            "model": m.id(), "attributes_model": attr_model_id, "count": r.strikes.len(), "dropped_in_break": r.dropped_in_break,
             "dropped_unusable_pose": r.dropped_unusable_pose, "warnings": w, "seconds": t.elapsed().as_secs_f64(),
         }));
         model_strikes = r.strikes;
+        model_attrs = r.attrs;
     }
     // events: clinch, referee break, knockdown; technique, target and impact parts per strike
     let t = Instant::now();
@@ -570,19 +588,27 @@ fn analyze(
         events.push(json!({"kind": "round_end", "t_video_s": r.end_s, "round": r.round}));
     }
     let round_of = |t: f64| rounds.rounds.iter().find(|r| t >= r.start_s && t < r.end_s);
-    for (s, x) in model_strikes.iter().zip(&ev.strikes) {
+    for (k, (s, x)) in model_strikes.iter().zip(&ev.strikes).enumerate() {
         let round = round_of(s.t_video_s);
-        // Impact needs the outcome (landed or not): until `strike-outcome` exists only its parts are known.
+        // Learned technique, target and outcome when `strike-attributes` ran, else the rules;
+        // impact by `impact_formula_v1` only for a strike that most likely landed.
+        let a = model_attrs.get(k).copied().flatten();
+        let impact = strike_impact(a.as_ref(), x.impact.as_ref());
         events.push(json!({
             "kind": "strike", "t_video_s": s.t_video_s, "round": round.map(|r| r.round),
             "t_round_s": round.map(|r| s.t_video_s - r.start_s), "group": s.group, "actor_corner": corner_of(s.group),
             "hand": s.hand, "limb": s.limb, "confidence": s.confidence, "evidence": s.evidence,
-            "technique": x.shape.and_then(|v| v.technique), "target": x.shape.and_then(|v| v.target),
-            "outcome_probs": null, "impact": null,
+            "technique": a.map(|p| p.technique()).or(x.shape.and_then(|v| v.technique)),
+            "target": a.map(|p| p.target()).or(x.shape.and_then(|v| v.target)),
+            "outcome_probs": a.as_ref().map(outcome_probs), "p_landed": a.map(|p| p.p_landed()),
+            "impact": impact, "impact_level": impact.map(impact_level),
             "context": {
-                "in_clinch": x.in_clinch, "technique_method": "rules_v1",
+                "in_clinch": x.in_clinch,
+                "technique_method": if a.is_some() { attr_model_id.clone() } else { Some("rules_v1".into()) },
+                "technique_probs": a.map(|p| p.technique), "target_probs": a.map(|p| p.target),
                 "contact_s": x.shape.map(|v| v.contact_s), "impact_parts": x.impact,
                 "impact_formula": domain::strike_attributes::IMPACT_FORMULA,
+                "impact_model_level": a.map(|p| p.impact_level()), "impact_model_probs": a.map(|p| p.impact),
             },
         }));
     }
@@ -644,17 +670,43 @@ fn analyze(
             None => model_strikes
                 .iter()
                 .zip(&ev.strikes)
-                .map(|(s, x)| {
-                    let mut text = vec![match s.limb {
-                        domain::events::Limb::LeadHand => "Führhand",
-                        domain::events::Limb::RearHand => "Schlaghand",
-                    }];
-                    if let Some(sh) = x.shape {
-                        text.extend(sh.technique.map(technique_word));
-                        text.extend(sh.target.map(|v| match v {
-                            Target::Head => "Kopf",
-                            Target::Body => "Körper",
-                        }));
+                .enumerate()
+                .map(|(k, (s, x))| {
+                    let mut text = vec![
+                        match s.limb {
+                            domain::events::Limb::LeadHand => "Führhand",
+                            domain::events::Limb::RearHand => "Schlaghand",
+                        }
+                        .to_string(),
+                    ];
+                    match model_attrs.get(k).copied().flatten() {
+                        Some(p) => {
+                            let top = |v: &[f32]| 100.0 * v.iter().copied().fold(0.0f32, f32::max);
+                            text.push(format!(
+                                "{} {:.0} %",
+                                technique_word(p.technique()),
+                                top(&p.technique)
+                            ));
+                            text.push(target_word(p.target()).into());
+                            text.push(format!(
+                                "{} (Treffer {:.0} %)",
+                                outcome_word(p.outcome()),
+                                100.0 * p.p_landed()
+                            ));
+                            if let Some(v) = strike_impact(Some(&p), x.impact.as_ref()) {
+                                text.push(format!(
+                                    "Wucht {} {}",
+                                    format!("{v:.2}").replace('.', ","),
+                                    level_word(impact_level(v))
+                                ));
+                            }
+                        }
+                        None => {
+                            if let Some(sh) = x.shape {
+                                text.extend(sh.technique.map(|v| technique_word(v).to_string()));
+                                text.extend(sh.target.map(|v| target_word(v).to_string()));
+                            }
+                        }
                     }
                     StrikeMark {
                         t: s.t_video_s,
@@ -783,6 +835,54 @@ fn check_models(env: &Env) -> Result<()> {
         bail!("golden check failed");
     }
     Ok(())
+}
+
+/// Impact of a strike: formula parts plus learned attributes, only when it most likely landed.
+fn strike_impact(
+    a: Option<&AttributeProbs>,
+    parts: Option<&domain::strike_attributes::ImpactParts>,
+) -> Option<f32> {
+    a.zip(parts).and_then(|(p, parts)| p.impact(parts))
+}
+
+/// Outcome probabilities by outcome name for `events.json`.
+fn outcome_probs(p: &AttributeProbs) -> Value {
+    let mut m = serde_json::Map::new();
+    for (o, v) in OUTCOMES.iter().zip(p.outcome) {
+        if let Ok(Value::String(name)) = serde_json::to_value(o) {
+            m.insert(name, json!(v));
+        }
+    }
+    Value::Object(m)
+}
+
+/// German word of a target for the control video.
+fn target_word(t: Target) -> &'static str {
+    match t {
+        Target::Head => "Kopf",
+        Target::Body => "Körper",
+    }
+}
+
+/// German word of an outcome for the control video.
+fn outcome_word(o: Outcome) -> &'static str {
+    match o {
+        Outcome::LandedClean => "sauber getroffen",
+        Outcome::LandedPartial => "teils getroffen",
+        Outcome::Blocked => "geblockt",
+        Outcome::Parried => "abgelenkt",
+        Outcome::Missed => "verfehlt",
+        Outcome::Unknown => "nicht zu sehen",
+    }
+}
+
+/// German word of an impact level for the control video.
+fn level_word(l: ImpactLevel) -> &'static str {
+    match l {
+        ImpactLevel::Low => "leicht",
+        ImpactLevel::Medium => "mittel",
+        ImpactLevel::High => "schwer",
+    }
 }
 
 /// German word of a technique for the control video.

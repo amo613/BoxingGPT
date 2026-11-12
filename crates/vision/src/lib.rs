@@ -3,6 +3,7 @@
 //! appearance).
 
 pub mod appearance;
+pub mod attributes;
 pub mod audio;
 pub mod camera;
 pub mod detect;

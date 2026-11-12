@@ -187,10 +187,69 @@ pub fn window_at(feat: &[[[f32; N_FEAT]; 2]], i: usize) -> Vec<f32> {
     w
 }
 
+/// Values per step of the `strike-attributes` input: striker, opponent, one hot hand.
+pub const ATTR_WIDTH: usize = 2 * N_FEAT + 2;
+
+/// Input `[before + after + 1][ATTR_WIDTH]` (flattened) of `strike-attributes` for the
+/// strike of fighter `g` with `hand` (0 left, 1 right) that starts at step `i`: per step
+/// from `i - before` to `i + after` the striker's features, the opponent's features and
+/// the one hot hand. Like in training the window is moved inside the sequence when the
+/// start lies closer than `before` or `after` to an end; steps beyond a too short
+/// sequence stay zero.
+pub fn attribute_window(
+    feat: &[[[f32; N_FEAT]; 2]],
+    i: usize,
+    g: usize,
+    hand: usize,
+    before: usize,
+    after: usize,
+) -> Vec<f32> {
+    let steps = before + after + 1;
+    let mut w = vec![0.0f32; steps * ATTR_WIDTH];
+    let centre = if feat.len() >= steps {
+        i.clamp(before, feat.len() - after - 1)
+    } else {
+        i
+    };
+    for k in 0..steps {
+        let s = centre as i64 - before as i64 + k as i64;
+        let o = k * ATTR_WIDTH;
+        if s >= 0 && (s as usize) < feat.len() {
+            let f = &feat[s as usize];
+            w[o..o + N_FEAT].copy_from_slice(&f[g]);
+            w[o + N_FEAT..o + 2 * N_FEAT].copy_from_slice(&f[1 - g]);
+        }
+        w[o + 2 * N_FEAT + hand.min(1)] = 1.0;
+    }
+    w
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use ndarray::{Array3, Array4};
+
+    #[test]
+    fn attribute_window_puts_striker_first_and_stays_inside() {
+        // Step s, fighter g: every feature is 10 s + g.
+        let feat: Vec<[[f32; N_FEAT]; 2]> = (0..40)
+            .map(|s| [0, 1].map(|g| [(10 * s + g) as f32; N_FEAT]))
+            .collect();
+        let w = attribute_window(&feat, 20, 1, 0, 9, 18);
+        assert_eq!(w.len(), 28 * ATTR_WIDTH);
+        // First step is 11: striker B (111) before opponent A (110), then the left hand.
+        assert_eq!(w[0], 111.0);
+        assert_eq!(w[N_FEAT], 110.0);
+        assert_eq!((w[2 * N_FEAT], w[2 * N_FEAT + 1]), (1.0, 0.0));
+        // A start at step 2 is moved to step 9, so the window begins at the first step.
+        let w = attribute_window(&feat, 2, 0, 1, 9, 18);
+        assert_eq!(w[0], 0.0);
+        assert_eq!(w[ATTR_WIDTH], 10.0);
+        assert_eq!(w[ATTR_WIDTH - 1], 1.0);
+        // Near the end the window ends on the last step.
+        let w = attribute_window(&feat, 39, 0, 0, 9, 18);
+        assert_eq!(w[27 * ATTR_WIDTH], 390.0);
+    }
     use ndarray_npy::NpzReader;
 
     #[test]

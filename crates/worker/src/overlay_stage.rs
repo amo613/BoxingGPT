@@ -22,6 +22,11 @@ use crate::groups_stage::GroupsResult;
 use crate::rounds_stage::{Corners, RoundsResult};
 use crate::stages::Segment;
 
+/// Seconds a strike stays in the list of recent strikes.
+const STRIKE_LIST_S: f64 = 4.0;
+/// Strikes listed at most.
+const STRIKE_LIST_MAX: usize = 4;
+
 /// A strike to highlight (from labels or the model).
 #[derive(Clone, Debug)]
 pub struct StrikeMark {
@@ -221,6 +226,21 @@ fn build(
         None => "Ecken: offen (Bestätigung nötig)".into(),
     };
     hud.push(corner_txt);
+    // The last strikes with their full text, readable longer than the flash at the hand.
+    let recent: Vec<&StrikeMark> = inp
+        .strikes
+        .iter()
+        .filter(|s| t >= s.t && t - s.t <= STRIKE_LIST_S)
+        .collect();
+    for s in recent.iter().rev().take(STRIKE_LIST_MAX) {
+        let name = if s.group == Group::A { "A" } else { "B" };
+        let hand = if s.hand == Hand::Left {
+            "links"
+        } else {
+            "rechts"
+        };
+        hud.push(format!("{name} {hand}: {}", s.text));
+    }
     let mut tally = Vec::new();
     if let Some(r) = round {
         for g in [Group::A, Group::B] {

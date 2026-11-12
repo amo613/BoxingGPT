@@ -1,10 +1,15 @@
-//! `strikes`: thrown strikes per group and hand from `strike-spotter` v1.
+//! `strikes`: thrown strikes per group and hand from `strike-spotter`, and per strike
+//! technique, target, outcome and learned impact level from `strike-attributes`.
 
 use domain::events::{Evidence, Group, Hand, Stance, Strike, limb_for};
 use domain::keypoints::NUM_COCO;
 use domain::pose::Pose;
 use domain::rounds::RoundSeg;
-use domain::strike_features::{LOOKAHEAD, RATE_HZ, WINDOW, features, resample, window_at};
+use domain::strike_attributes::AttributeProbs;
+use domain::strike_features::{
+    LOOKAHEAD, RATE_HZ, WINDOW, attribute_window, features, resample, window_at,
+};
+use vision::attributes::StrikeAttributes;
 use vision::strikes::StrikeSpotter;
 
 use crate::data::{DetectData, FramesData, TrackData};
@@ -13,6 +18,8 @@ use crate::groups_stage::GroupsResult;
 /// Strikes plus the counts of dropped peaks.
 pub struct StrikesResult {
     pub strikes: Vec<Strike>,
+    /// Attribute probabilities per strike (same order), `None` without the model.
+    pub attrs: Vec<Option<AttributeProbs>>,
     pub dropped_in_break: usize,
     pub dropped_unusable_pose: usize,
 }
@@ -36,6 +43,7 @@ pub fn run(
     live: &[bool],
     rounds: &[RoundSeg],
     model: &mut StrikeSpotter,
+    mut attributes: Option<&mut StrikeAttributes>,
     min_usable_share: f32,
 ) -> anyhow::Result<StrikesResult> {
     let n = frames.index.len();
@@ -63,8 +71,10 @@ pub fn run(
         .collect();
     let before = (model.peak_before_s * RATE_HZ).round() as usize;
     let after = (model.peak_after_s * RATE_HZ).round() as usize;
+    let mut found: Vec<(Strike, Option<AttributeProbs>)> = Vec::new();
     let mut out = StrikesResult {
         strikes: Vec::new(),
+        attrs: Vec::new(),
         dropped_in_break: 0,
         dropped_unusable_pose: 0,
     };
@@ -112,7 +122,14 @@ pub fn run(
                 };
                 let fa = frames.index[f.saturating_sub(3)];
                 let fb = frames.index[(f + 6).min(n - 1)];
-                out.strikes.push(Strike {
+                let attrs = match attributes.as_deref_mut() {
+                    Some(m) => {
+                        let w = attribute_window(&feat, i, g, hand, m.before, m.after);
+                        Some(m.probs(&w)?)
+                    }
+                    None => None,
+                };
+                let strike = Strike {
                     t_video_s: t,
                     group: if g == 0 { Group::A } else { Group::B },
                     hand: hand_e,
@@ -122,11 +139,12 @@ pub fn run(
                         bbox,
                         frames: [fa, fb],
                     },
-                });
+                };
+                found.push((strike, attrs));
             }
         }
     }
-    out.strikes
-        .sort_by(|a, b| a.t_video_s.total_cmp(&b.t_video_s));
+    found.sort_by(|a, b| a.0.t_video_s.total_cmp(&b.0.t_video_s));
+    (out.strikes, out.attrs) = found.into_iter().unzip();
     Ok(out)
 }
