@@ -1,5 +1,6 @@
 """Technique, target and outcome per labelled punch (first slice of strike-spotter version 2
-heads and `strike-outcome`, Spec 0004c), from keypoints only.
+heads and `strike-outcome`, Spec 0004c), from keypoints and, with `--image dino`, the
+DINOv2 image features of both fighters (`boxinggpt_ml.data.dino`).
 
 Each punch is a window from 0.3 s before to 0.6 s after its start (the window of
 `strike-outcome`) with the 60 keypoint features of the striker and of the opponent
@@ -14,7 +15,8 @@ Measured on the test rounds of the dataset against the Spec targets: technique m
 F1 >= 0.75, target right >= 85 %, landed or not (clean or partial against blocked,
 parried, missed) area under the curve >= 0.80; with the majority class as baseline.
 
-    uv run python -m boxinggpt_ml.train.strike_attributes --dataset data/datasets/strike_v4.json [--seeds 7 11 23]
+    uv run python -m boxinggpt_ml.train.strike_attributes --dataset data/datasets/strike_v4.json \
+        [--seeds 7 11 23] [--image dino]
 """
 
 from __future__ import annotations
@@ -28,6 +30,7 @@ import numpy as np
 import torch
 from torch import nn
 
+from boxinggpt_ml.data.dino import N_DINO
 from boxinggpt_ml.data.strike_dataset import Augment, Round, _augment_batch, load_round  # pyright: ignore[reportPrivateUsage]
 from boxinggpt_ml.data.strike_features import N_FEAT, features
 from boxinggpt_ml.env import ROOT, load_env
@@ -39,6 +42,7 @@ OUTCOMES = ["landed_clean", "landed_partial", "blocked", "parried", "missed", "u
 BEFORE, AFTER = 9, 18  # 0.3 s before and 0.6 s after the start at 30 Hz
 STEPS = BEFORE + AFTER + 1
 N_IN = 2 * N_FEAT + 2
+N_IMAGE = 2 * (N_DINO + 1)  # image features and their flag, striker then opponent
 
 
 @dataclass
@@ -52,7 +56,7 @@ class Punch:
     outcome: int
 
 
-def load(ds_path: Path, attr_set: str, split: str) -> tuple[list[Round], list[Punch]]:
+def load(ds_path: Path, attr_set: str, split: str, image: bool = False) -> tuple[list[Round], list[Punch]]:
     env = load_env()
     ds = json.loads((ROOT / ds_path).read_text())
     rounds: list[Round] = []
@@ -66,7 +70,7 @@ def load(ds_path: Path, attr_set: str, split: str) -> tuple[list[Round], list[Pu
             continue
         lab = json.loads(attr.read_text())
         fable = "fable" in str(lab.get("attributes_by", ""))
-        rd = load_round(attr, env.ml_data_root, e["kind"])
+        rd = load_round(attr, env.ml_data_root, e["kind"], "dino" if image else False)
         k = len(rounds)
         rounds.append(rd)
         for s in lab["strikes"]:
@@ -94,8 +98,15 @@ def inputs(rounds: list[Round], punches: list[Punch], rng: np.random.Generator |
     tgt = np.zeros((len(punches), 2, 4), np.float32)
     for b, p in enumerate(punches):
         tgt[b, p.fighter, p.hand] = 1.0
+    mot = None
+    first = rounds[punches[0].rd]
+    if first.motion is not None:
+        mot = (
+            np.stack([_window(rounds[p.rd].motion, p) for p in punches]),
+            np.stack([_window(rounds[p.rd].motion_ok, p) for p in punches]),
+        )
     if rng is not None:
-        xy, mask, tgt, _ = _augment_batch(xy, mask, tgt, rng, Augment(), BEFORE)
+        xy, mask, tgt, mot = _augment_batch(xy, mask, tgt, rng, Augment(), BEFORE, mot, first.image)
     b_n = len(punches)
     feat = features(xy.reshape(b_n * STEPS, 2, 17, 2), mask.reshape(b_n * STEPS, 2, 17)).reshape(b_n, STEPS, 2, N_FEAT)
     fighter = tgt[:, :, :2].max(axis=2).argmax(axis=1)
@@ -104,13 +115,23 @@ def inputs(rounds: list[Round], punches: list[Punch], rng: np.random.Generator |
     opp = feat[np.arange(b_n), :, 1 - fighter]
     onehot = np.zeros((b_n, STEPS, 2), np.float32)
     onehot[np.arange(b_n), :, hand] = 1.0
-    return np.concatenate([own, opp, onehot], axis=2).astype(np.float32), hand
+    parts = [own, opp, onehot]
+    if mot is not None:
+        img = mot[0] * mot[1][..., None]
+        for g in (fighter, 1 - fighter):
+            parts += [img[np.arange(b_n), :, g], mot[1][np.arange(b_n), :, g, None].astype(np.float32)]
+    return np.concatenate(parts, axis=2).astype(np.float32), hand
+
+
+def _window(a: np.ndarray | None, p: Punch) -> np.ndarray:
+    assert a is not None
+    return a[p.step - BEFORE : p.step + AFTER + 1]
 
 
 class AttributeNet(nn.Module):
-    def __init__(self, channels: int = 64, dropout: float = 0.2) -> None:
+    def __init__(self, n_in: int = N_IN, channels: int = 64, dropout: float = 0.2) -> None:
         super().__init__()
-        layers: list[nn.Module] = [nn.Conv1d(N_IN, channels, 1)]
+        layers: list[nn.Module] = [nn.Conv1d(n_in, channels, 1)]
         for d in (1, 2, 4):
             layers += [nn.Conv1d(channels, channels, 3, padding=d, dilation=d), nn.GELU(), nn.Dropout(dropout)]
         self.body = nn.Sequential(*layers)
@@ -133,11 +154,11 @@ def labels(punches: list[Punch]) -> tuple[torch.Tensor, torch.Tensor, torch.Tens
     )
 
 
-def train(rounds: list[Round], punches: list[Punch], seed: int, steps: int = 3000) -> AttributeNet:
+def train(rounds: list[Round], punches: list[Punch], seed: int, steps: int = 3000, image: bool = False) -> AttributeNet:
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     dev = device()
-    model = AttributeNet().to(dev)
+    model = AttributeNet(N_IN + (N_IMAGE if image else 0)).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=1e-2)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=2e-3, total_steps=steps)
     ce = nn.CrossEntropyLoss(ignore_index=-1)
@@ -211,9 +232,11 @@ def main() -> None:
     ap.add_argument("--attr-set", default="attr_v1")
     ap.add_argument("--seeds", type=int, nargs="+", default=[7, 11, 23])
     ap.add_argument("--steps", type=int, default=3000)
+    ap.add_argument("--image", choices=["none", "dino"], default="none", help="add the DINOv2 image features")
     args = ap.parse_args()
-    tr_rounds, tr = load(args.dataset, args.attr_set, "train")
-    te_rounds, te = load(args.dataset, args.attr_set, "test")
+    image = args.image == "dino"
+    tr_rounds, tr = load(args.dataset, args.attr_set, "train", image)
+    te_rounds, te = load(args.dataset, args.attr_set, "test", image)
     print(
         json.dumps(
             {
@@ -225,7 +248,7 @@ def main() -> None:
         ),
         flush=True,
     )
-    models = [train(tr_rounds, tr, s, args.steps) for s in args.seeds]
+    models = [train(tr_rounds, tr, s, args.steps, image) for s in args.seeds]
     print(json.dumps({k: round(v, 3) for k, v in evaluate(predict(models, te_rounds, te), te).items()}), flush=True)
 
 

@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from boxinggpt_ml.data import glove
+from boxinggpt_ml.data import dino, glove
 from boxinggpt_ml.data.fighters import MIRROR, RATE_HZ, Seq30, load_fighters, resample_30hz
 from boxinggpt_ml.data.motion import mirror, on_grid
 from boxinggpt_ml.data.strike_features import LOOKAHEAD, N_FEAT, WINDOW, features, window_at
@@ -41,7 +41,8 @@ class Round:
 
 def load_round(label_file: Path, ml_data_root: Path, kind: str, motion: bool | str = False) -> Round:
     """A labelled round; with `motion` also its image branch: True or "motion" for the motion
-    features (scripts/motion_features.py), "glove" for the glove crops (scripts/glove_features.py)."""
+    features (scripts/motion_features.py), "glove" for the glove crops (scripts/glove_features.py),
+    "dino" for the DINOv2 image features (scripts/dino_features.py)."""
     lab = json.loads(label_file.read_text())
     f = _fighters(ml_data_root / "runs" / lab["bout_video_id"], lab.get("analysis_groups_key"))
     t0, t1 = float(lab["t_start_s"]), float(lab["t_end_s"])
@@ -73,8 +74,10 @@ def load_round(label_file: Path, ml_data_root: Path, kind: str, motion: bool | s
         if not path.exists():
             raise SystemExit(f"{image} features missing: {path} (run scripts/{image}_features.py)")
         z = np.load(path)
-        scale = 1.0 / 255.0 if image == "glove" else 1.0
-        mot, mot_ok = on_grid(z["t"], z["feat"].astype(np.float32) * scale, z["ok"], seq.t)
+        feat = z["feat"].astype(np.float32) * (1.0 / 255.0 if image == "glove" else 1.0)
+        if image == "dino":
+            feat = dino.change(dino.reduce(feat, *_dino_pca(ml_data_root)), z["ok"])
+        mot, mot_ok = on_grid(z["t"], feat, z["ok"], seq.t)
     return Round(
         lab["bout_video_id"],
         kind,
@@ -107,6 +110,15 @@ def round_features(rd: Round) -> np.ndarray:
 
 
 _fighters = lru_cache(maxsize=4)(load_fighters)
+
+
+@lru_cache(maxsize=1)
+def _dino_pca(ml_data_root: Path) -> tuple[np.ndarray, np.ndarray]:
+    path = ml_data_root / "dino" / "pca.npz"
+    if not path.exists():
+        raise SystemExit(f"DINOv2 projection missing: {path} (scripts/dino_features.py --fit-pca)")
+    z = np.load(path)
+    return z["mean"], z["proj"]
 
 
 @dataclass
@@ -271,7 +283,7 @@ def _augment_batch(
     mask = np.where(mir[:, None, None, None], mask[:, :, :, MIRROR], mask)
     tgt = np.where(mir[:, None, None], tgt[:, :, [1, 0, 3, 2]], tgt)
     if mot is not None:
-        flip = glove.mirror if image == "glove" else mirror
+        flip = glove.mirror if image == "glove" else dino.mirror if image == "dino" else mirror
         mot = (np.where(mir[:, None, None, None], flip(mot[0]), mot[0]), mot[1])
     # Rotation, scale, perspective squeeze.
     ang = np.deg2rad(rng.uniform(-a.rot_deg, a.rot_deg, size=b))

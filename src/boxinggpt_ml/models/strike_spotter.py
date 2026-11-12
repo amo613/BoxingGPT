@@ -10,8 +10,8 @@ opponent state at the evaluated step), so a reaction of the opponent can
 support a punch and the opponent's own punch does not fire for the wrong fighter.
 
 `motion` > 0 adds the image branch: after the 60 pose features each step
-carries a motion flag and `motion` optical flow features (data/motion.py),
-normalised and projected to `motion_proj` values before the shared encoder;
+carries a motion flag and `motion` optical flow features (data/motion.py) or
+DINOv2 image features (data/dino.py), normalised and projected to `motion_proj` values before the shared encoder;
 they count only where the flag is set.
 """
 
