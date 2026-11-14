@@ -53,8 +53,21 @@ TECHNIQUES = ["jab", "cross", "hook", "uppercut", "overhand"]
 TARGETS = ["head", "body"]
 OUTCOMES = ["landed_clean", "landed_partial", "blocked", "parried", "missed", "unknown"]
 IMPACTS = ["low", "medium", "high"]
-BEFORE, AFTER = 9, 18  # 0.3 s before and 0.6 s after the start at 30 Hz
-STEPS = BEFORE + AFTER + 1
+
+
+@dataclass
+class Window:
+    """Steps before and after the start at 30 Hz (default 0.3 s before, 0.6 s after)."""
+
+    before: int = 9
+    after: int = 18
+
+    @property
+    def steps(self) -> int:
+        return self.before + self.after + 1
+
+
+WIN = Window()  # the window of this run (`set_window`), exported in `model.json`
 N_IN = 2 * N_FEAT + 2
 N_IMAGE = 2 * (N_DINO + 1)  # image features and their flag, striker then opponent
 
@@ -94,7 +107,7 @@ def load(ds_path: Path, attr_set: str, split: str | None, image: bool = False) -
                 continue
             fable = "fable-5-1" in str(s.get("attr_from") or lab.get("attributes_by", ""))
             landed = s.get("outcome") in ("landed_clean", "landed_partial")
-            i = int(np.clip(np.searchsorted(rd.seq.t, float(s["t_s"])), BEFORE, len(rd.seq.t) - AFTER - 1))
+            i = int(np.clip(np.searchsorted(rd.seq.t, float(s["t_s"])), WIN.before, len(rd.seq.t) - WIN.after - 1))
             punches.append(
                 Punch(
                     k,
@@ -115,9 +128,9 @@ def load(ds_path: Path, attr_set: str, split: str | None, image: bool = False) -
 
 
 def inputs(rounds: list[Round], punches: list[Punch], rng: np.random.Generator | None) -> tuple[np.ndarray, np.ndarray]:
-    """Model input [B, STEPS, N_IN] and the striking (fighter, hand) after augmentation."""
-    xy = np.stack([rounds[p.rd].seq.xy[p.step - BEFORE : p.step + AFTER + 1] for p in punches])
-    mask = np.stack([rounds[p.rd].seq.mask[p.step - BEFORE : p.step + AFTER + 1] for p in punches])
+    """Model input [B, WIN.steps, N_IN] and the striking (fighter, hand) after augmentation."""
+    xy = np.stack([rounds[p.rd].seq.xy[p.step - WIN.before : p.step + WIN.after + 1] for p in punches])
+    mask = np.stack([rounds[p.rd].seq.mask[p.step - WIN.before : p.step + WIN.after + 1] for p in punches])
     tgt = np.zeros((len(punches), 2, 4), np.float32)
     for b, p in enumerate(punches):
         tgt[b, p.fighter, p.hand] = 1.0
@@ -129,14 +142,16 @@ def inputs(rounds: list[Round], punches: list[Punch], rng: np.random.Generator |
             np.stack([_window(rounds[p.rd].motion_ok, p) for p in punches]),
         )
     if rng is not None:
-        xy, mask, tgt, mot = _augment_batch(xy, mask, tgt, rng, Augment(), BEFORE, mot, first.image)
+        xy, mask, tgt, mot = _augment_batch(xy, mask, tgt, rng, Augment(), WIN.before, mot, first.image)
     b_n = len(punches)
-    feat = features(xy.reshape(b_n * STEPS, 2, 17, 2), mask.reshape(b_n * STEPS, 2, 17)).reshape(b_n, STEPS, 2, N_FEAT)
+    feat = features(xy.reshape(b_n * WIN.steps, 2, 17, 2), mask.reshape(b_n * WIN.steps, 2, 17)).reshape(
+        b_n, WIN.steps, 2, N_FEAT
+    )
     fighter = tgt[:, :, :2].max(axis=2).argmax(axis=1)
     hand = tgt[np.arange(b_n), fighter, :2].argmax(axis=1)
     own = feat[np.arange(b_n), :, fighter]
     opp = feat[np.arange(b_n), :, 1 - fighter]
-    onehot = np.zeros((b_n, STEPS, 2), np.float32)
+    onehot = np.zeros((b_n, WIN.steps, 2), np.float32)
     onehot[np.arange(b_n), :, hand] = 1.0
     parts = [own, opp, onehot]
     if mot is not None:
@@ -148,17 +163,43 @@ def inputs(rounds: list[Round], punches: list[Punch], rng: np.random.Generator |
 
 def _window(a: np.ndarray | None, p: Punch) -> np.ndarray:
     assert a is not None
-    return a[p.step - BEFORE : p.step + AFTER + 1]
+    return a[p.step - WIN.before : p.step + WIN.after + 1]
+
+
+@dataclass
+class NetConfig:
+    """Shape and training of the attribute net. The defaults are the published version 2.
+
+    `readout` "pool" takes the mean and maximum over the window (where in the punch something
+    happens is lost); "flat" keeps every step (the path of the arm and the moment of contact).
+    `ignore_unknown` leaves outcome "unknown" out of the outcome loss (it says nothing about
+    the punch); the head keeps its six classes so the exported outputs do not change."""
+
+    channels: int = 64
+    dilations: tuple[int, ...] = (1, 2, 4)
+    readout: str = "pool"
+    ignore_unknown: bool = False
+
+
+def set_window(before: int, after: int) -> None:
+    """Steps before and after the start (30 Hz); call before `load`. Exported in `model.json`."""
+    WIN.before, WIN.after = before, after
 
 
 class AttributeNet(nn.Module):
-    def __init__(self, n_in: int = N_IN, channels: int = 64, dropout: float = 0.2) -> None:
+    def __init__(
+        self, n_in: int = N_IN, channels: int = 64, dropout: float = 0.2, cfg: NetConfig | None = None
+    ) -> None:
         super().__init__()
+        cfg = cfg or NetConfig(channels=channels)
+        channels = cfg.channels
+        self.readout = cfg.readout
         layers: list[nn.Module] = [nn.Conv1d(n_in, channels, 1)]
-        for d in (1, 2, 4):
+        for d in cfg.dilations:
             layers += [nn.Conv1d(channels, channels, 3, padding=d, dilation=d), nn.GELU(), nn.Dropout(dropout)]
         self.body = nn.Sequential(*layers)
-        self.mix = nn.Sequential(nn.Linear(2 * channels, channels), nn.GELU(), nn.Dropout(dropout))
+        width = channels * WIN.steps if cfg.readout == "flat" else 2 * channels
+        self.mix = nn.Sequential(nn.Linear(width, channels), nn.GELU(), nn.Dropout(dropout))
         self.technique = nn.Linear(channels, len(TECHNIQUES))
         self.target = nn.Linear(channels, len(TARGETS))
         self.outcome = nn.Linear(channels, len(OUTCOMES))
@@ -166,7 +207,10 @@ class AttributeNet(nn.Module):
 
     def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         h = self.body(x.transpose(1, 2))
-        h = self.mix(torch.cat([h.mean(dim=2), h.amax(dim=2)], dim=1))
+        if self.readout == "flat":
+            h = self.mix(h.flatten(1))
+        else:
+            h = self.mix(torch.cat([h.mean(dim=2), h.amax(dim=2)], dim=1))
         return self.technique(h), self.target(h), self.outcome(h), self.impact(h)
 
 
@@ -225,19 +269,30 @@ def labels(punches: list[Punch]) -> tuple[torch.Tensor, torch.Tensor, torch.Tens
     )
 
 
-def train(rounds: list[Round], punches: list[Punch], seed: int, steps: int = 3000, image: bool = False) -> AttributeNet:
+def train(
+    rounds: list[Round],
+    punches: list[Punch],
+    seed: int,
+    steps: int = 3000,
+    image: bool = False,
+    cfg: NetConfig | None = None,
+) -> AttributeNet:
+    cfg = cfg or NetConfig()
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     dev = device()
-    model = AttributeNet(N_IN + (N_IMAGE if image else 0)).to(dev)
+    model = AttributeNet(N_IN + (N_IMAGE if image else 0), cfg=cfg).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=1e-2)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=2e-3, total_steps=steps)
     ce = nn.CrossEntropyLoss(ignore_index=-1)
+    unknown = OUTCOMES.index("unknown")
     model.train()
     for _ in range(steps):
         batch = [punches[j] for j in rng.integers(0, len(punches), 128)]
         x, _ = inputs(rounds, batch, rng)
         t, g, o, i = (v.to(dev) for v in labels(batch))
+        if cfg.ignore_unknown:
+            o = torch.where(o == unknown, torch.full_like(o, -1), o)
         lt, lg, lo, li = model(torch.from_numpy(x).to(dev))
         loss = ce(lt, t) + ce(lg, g) + ce(lo, o) + (ce(li, i) if bool((i >= 0).any()) else 0.0)
         opt.zero_grad()
@@ -336,15 +391,23 @@ def main() -> None:
         help="attribute sets whose test labels are measured (default: --attr-set), to compare on the same labels",
     )
     ap.add_argument("--register", action="store_true", help="log to MLflow, export ONNX and register a version")
+    ap.add_argument("--before", type=int, default=WIN.before, help="window steps before the start (30 Hz)")
+    ap.add_argument("--after", type=int, default=WIN.after, help="window steps after the start (30 Hz)")
+    ap.add_argument("--channels", type=int, default=64)
+    ap.add_argument("--dilations", type=int, nargs="+", default=[1, 2, 4])
+    ap.add_argument("--readout", choices=["pool", "flat"], default="pool")
+    ap.add_argument("--ignore-unknown", action="store_true", help="leave outcome unknown out of the outcome loss")
     args = ap.parse_args()
     image = args.image == "dino"
+    set_window(args.before, args.after)
+    cfg = NetConfig(args.channels, tuple(args.dilations), args.readout, args.ignore_unknown)
     if args.oof is not None:
         oof(args.dataset, args.attr_set, args.oof, args.seeds[0], args.steps, image)
         return
     tr_rounds, tr = load(args.dataset, args.attr_set, "train", image)
     print(json.dumps({"train_rounds": len(tr_rounds), "train_punches": len(tr)}), flush=True)
     if not args.register:
-        models = [train(tr_rounds, tr, s, args.steps, image) for s in args.seeds]
+        models = [train(tr_rounds, tr, s, args.steps, image, cfg) for s in args.seeds]
         for eval_set in args.eval_set or [args.attr_set]:
             te_rounds, te = load(args.dataset, eval_set, "test", image)
             result = {k: round(v, 3) for k, v in evaluate(predict(models, te_rounds, te), te).items()}
@@ -360,9 +423,12 @@ def main() -> None:
         "steps": args.steps,
         "train_rounds": len(tr_rounds),
         "train_punches": len(tr),
+        "before": WIN.before,
+        "after": WIN.after,
+        "net": json.dumps(cfg.__dict__),
     }
     with start_run("strike-attributes", "strike-attributes-v1", params, data_version(dvc_files)) as run:
-        models = [train(tr_rounds, tr, s, args.steps, image) for s in args.seeds]
+        models = [train(tr_rounds, tr, s, args.steps, image, cfg) for s in args.seeds]
         te_rounds, te = load(args.dataset, args.attr_set, "test", image)
         result = evaluate(predict(models, te_rounds, te), te)
         mlflow.log_metrics({f"test_{k}": v for k, v in result.items() if np.isfinite(v)})
@@ -388,8 +454,8 @@ def main() -> None:
                 data_version=data_version(dvc_files),
                 opset=OPSET,
                 preprocessing={
-                    "window_s": STEPS / 30.0,
-                    "params": {"rate_hz": 30.0, "before_steps": float(BEFORE), "after_steps": float(AFTER)},
+                    "window_s": WIN.steps / 30.0,
+                    "params": {"rate_hz": 30.0, "before_steps": float(WIN.before), "after_steps": float(WIN.after)},
                 },
             )
             write_manifest(d / "model.json", manifest)

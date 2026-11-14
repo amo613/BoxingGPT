@@ -56,6 +56,7 @@ def build(cfg: dict[str, Any]) -> StrikeSpotter:
         int(m.get("motion_proj", 24)),
         GLOVE if m.get("glove") else 0,
         int(m.get("glove_proj", 16)),
+        bool(m.get("early_fuse", False)),
     )
 
 

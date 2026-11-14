@@ -9,6 +9,11 @@ end; with the feint head a second output `feints` of the same shape.
 opponent state at the evaluated step), so a reaction of the opponent can
 support a punch and the opponent's own punch does not fire for the wrong fighter.
 
+`early_fuse` gives the encoder of each fighter the opponent's features at every
+step as well (own then opponent, 120 values per step), so the course of the
+opponent's reaction over the window is seen, not only the state at its end.
+The input stays `[batch, 60, 2, 60]`.
+
 `motion` > 0 adds the image branch: after the 60 pose features each step
 carries a motion flag and `motion` optical flow features (data/motion.py) or
 DINOv2 image features (data/dino.py), normalised and projected to `motion_proj` values before the shared encoder;
@@ -87,10 +92,12 @@ class StrikeSpotter(nn.Module):
         motion_proj: int = 24,
         glove: int = 0,
         glove_proj: int = 16,
+        early_fuse: bool = False,
     ) -> None:
         super().__init__()
         self.window = window
         self.fuse = fuse
+        self.early_fuse = early_fuse
         self.feints = feints
         self.motion = motion
         self.glove = glove
@@ -104,7 +111,8 @@ class StrikeSpotter(nn.Module):
         elif glove:
             self.glove_net = GloveNet(glove, glove_proj, dropout)
         proj = motion_proj if motion else 2 * glove_proj if glove else 0
-        self.inp = nn.Conv1d(N_FEAT + (1 + proj if proj else 0), channels, 1)
+        per_fighter = N_FEAT + (1 + proj if proj else 0)
+        self.inp = nn.Conv1d(2 * per_fighter if early_fuse else per_fighter, channels, 1)
         self.blocks = nn.Sequential(*[CausalBlock(channels, d, dropout) for d in dilations])
         if fuse:
             self.mix = nn.Sequential(nn.Linear(2 * channels, channels), nn.GELU(), nn.Dropout(dropout))
@@ -116,6 +124,7 @@ class StrikeSpotter(nn.Module):
         self.__dict__.setdefault("motion", 0)
         self.__dict__.setdefault("glove", 0)
         self.__dict__.setdefault("n_in", N_FEAT)
+        self.__dict__.setdefault("early_fuse", False)
 
     def logits_all(self, x: torch.Tensor) -> torch.Tensor:
         """Logits `[batch, 2 fighters, n_out]` (strike left, right, then feint left, right)."""
@@ -129,6 +138,9 @@ class StrikeSpotter(nn.Module):
             crops = x[..., N_FEAT + 1 :].reshape(-1, self.glove * self.glove)
             emb = self.glove_net(crops).reshape(*x.shape[:-1], -1)
             x = torch.cat([x[..., : N_FEAT + 1], emb * flag], dim=-1)
+        if self.early_fuse:
+            # Each fighter's step vector: own values, then the opponent's.
+            x = torch.cat([x, x[:, :, [1, 0]]], dim=-1)
         # [b, T, 2, F] -> [b * 2, F, T]: the same encoder for both fighters.
         z = x.permute(0, 2, 3, 1).reshape(b * 2, x.shape[-1], self.window)
         h = self.blocks(self.inp(z))[:, :, -1].reshape(b, 2, -1)
