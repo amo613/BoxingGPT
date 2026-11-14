@@ -1,14 +1,17 @@
 """Technique, target, outcome and impact per labelled punch, reviewed sheet by sheet.
 
-`make` renders one attribute row per punch (8 crops, 0.1 s before to 0.6 s after
-the start, both fighters; review guide, section "Punch attributes") into
+`make` renders per punch a row of 8 crops (0.1 s before to 0.6 s after the start,
+both fighters) and below it the same moments enlarged around the striking glove and
+the opponent's head and torso (review guide, section "Punch attributes") into
 `review/<video>/r<round>_attributes/`. A reviewer writes `decisions.jsonl` there,
-one object per row id: `{"id": 3, "technique": "jab", "target": "head",
+one object per row id: `{"id": 3, "technique": "straight", "target": "head",
 "outcome": "blocked", "impact": "none", "not_a_punch": false}`. `apply` writes a
 copy of the label file with these attributes into the set `--set` (the source
 label file is never changed); rows called `not_a_punch` keep their punch and are
-listed as `attribute_doubts`. Each strike records who decided its attributes
-(`attr_from`).
+listed as `attribute_doubts`. A straight punch becomes `jab` or `cross` from the
+analysis stance of its fighter (the lead hand jabs; no stance for 70 % of 1 s leaves the
+technique open), `technique_family` keeps straight, hook, uppercut or overhand. Each
+strike records who decided its attributes (`attr_from`).
 
 `transfer` carries the attributes of an attribute set onto a newer strike list of the
 same round (same fighter and hand within 0.3 s); strikes without such a partner (new,
@@ -27,13 +30,32 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
-from boxinggpt_ml.data.fighters import load_fighters
-from boxinggpt_ml.data.review import Item, render
+import numpy as np
+
+from boxinggpt_ml.data.fighters import Fighters, load_fighters
+from boxinggpt_ml.data.review import CONTACT_ID, Item, render
 from boxinggpt_ml.env import ROOT, load_env
 
-ROWS_PER_SHEET = 4
+ROWS_PER_SHEET = 6  # three punches, each a punch row and its enlarged contact row
+FAMILY = {"jab": "straight", "cross": "straight", "hook": "hook", "uppercut": "uppercut", "overhand": "overhand"}
+STANCE_SHARE = 0.7  # least share of one stance within 1 s for jab or cross
+
+
+def straight_kind(f: Fighters, t: float, g: int, hand: str) -> str | None:
+    """Jab or cross of a straight punch from the analysis stance of fighter `g` within 1 s
+    (orthodox leads with the left hand); None when no stance holds 70 % of the time."""
+    m = (f.t >= t - 1.0) & (f.t <= t + 1.0)
+    st = f.stance[m, g]
+    st = st[(st == 0) | (st == 1)]
+    if len(st) == 0:
+        return None
+    southpaw = float(np.mean(st == 1))
+    if max(southpaw, 1.0 - southpaw) < STANCE_SHARE:
+        return None
+    lead = "right" if southpaw > 0.5 else "left"
+    return "jab" if hand == lead else "cross"
 
 
 def review_dir(lab: dict[str, object], name: str = "attributes") -> Path:
@@ -45,29 +67,31 @@ def make(path: Path, name: str = "attributes", only: list[int] | None = None, wh
     lab = json.loads(path.read_text())
     vid = str(lab["bout_video_id"])
     f = load_fighters(env.ml_data_root / "runs" / vid, str(lab["analysis_groups_key"]))
-    items = [
-        Item(
-            n,
-            "punch",
-            0 if s["group"] == "A" else 1,
-            float(s["t_s"]),
-            float(s["t_s"]) - 0.1,
-            float(s["t_s"]) + 0.6,
-            [round(float(s["t_s"]) + 0.1 * j, 3) for j in range(-1, 7)],
-            [str(s["hand"])],
-        )
-        for n, s in enumerate(lab["strikes"])
-        if only is None or n in only
-    ]
+    items: list[Item] = []
+    for n, s in enumerate(lab["strikes"]):
+        if only is not None and n not in only:
+            continue
+        t = float(s["t_s"])
+        times = [round(t + 0.1 * j, 3) for j in range(-1, 7)]
+        g = 0 if s["group"] == "A" else 1
+        items.append(Item(n, "punch", g, t, t - 0.1, t + 0.6, times, [str(s["hand"])]))
+        items.append(Item(CONTACT_ID + n, "contact", g, t, t - 0.1, t + 0.6, times, [str(s["hand"])]))
     out = review_dir(lab, name)
     if why is not None:
         out.mkdir(parents=True, exist_ok=True)
         (out / "why.json").write_text(json.dumps(dict(zip([str(i) for i in (only or [])], why, strict=True))))
     sheets = render(env.ml_data_root / "videos" / vid / "source.mp4", f, items, out, ROWS_PER_SHEET, 300)
+    sheets = [
+        {"sheet": sh["sheet"], "items": [i for i in cast(list[int], sh["items"]) if i < CONTACT_ID]} for sh in sheets
+    ]
     (out / "sheets.json").write_text(json.dumps(sheets, indent=1))
-    rows = [{"id": it.id, "fighter": "AB"[it.fighter], "arm": it.hands[0], "t_s": it.t_center} for it in items]
+    rows = [
+        {"id": it.id, "fighter": "AB"[it.fighter], "arm": it.hands[0], "t_s": it.t_center}
+        for it in items
+        if it.kind == "punch"
+    ]
     (out / "rows.json").write_text(json.dumps(rows, indent=1))
-    print(json.dumps({"out": str(out), "punches": len(items), "sheets": len(sheets)}))
+    print(json.dumps({"out": str(out), "punches": len(rows), "sheets": len(sheets)}))
 
 
 def apply(path: Path, label_set: str, by: str, name: str = "attributes") -> None:
@@ -77,6 +101,9 @@ def apply(path: Path, label_set: str, by: str, name: str = "attributes") -> None
         int(x["id"]): x for x in (json.loads(y) for y in (d / "decisions.jsonl").read_text().splitlines() if y.strip())
     }
     why: dict[str, str] = json.loads((d / "why.json").read_text()) if (d / "why.json").exists() else {}
+    fighters = load_fighters(
+        load_env().ml_data_root / "runs" / str(lab["bout_video_id"]), str(lab["analysis_groups_key"])
+    )
     doubts = list(lab.get("attribute_doubts", [])) if why else []
     controls = agree = 0
     for n, s in enumerate(lab["strikes"]):
@@ -85,15 +112,22 @@ def apply(path: Path, label_set: str, by: str, name: str = "attributes") -> None
             continue
         if why.get(str(n)) == "control":
             controls += 1
-            agree += all(
-                (None if a[k] in ("unclear", "none") else a[k]) == s.get(f)
-                for k, f in (("technique", "technique"), ("target", "target"), ("outcome", "outcome"))
+            agree += (
+                FAMILY.get(a["technique"], a["technique"]) == FAMILY.get(str(s.get("technique")))
+                and (None if a["target"] == "unclear" else a["target"]) == s.get("target")
+                and a["outcome"] == s.get("outcome")
             )
             continue
         if a.get("not_a_punch"):
             doubts.append({"t_s": s["t_s"], "group": s["group"], "hand": s["hand"]})
             continue
-        s["technique"] = None if a["technique"] == "unclear" else a["technique"]
+        fam = FAMILY.get(a["technique"], a["technique"] if a["technique"] == "straight" else None)
+        s["technique_family"] = fam
+        s["technique"] = (
+            straight_kind(fighters, float(s["t_s"]), 0 if s["group"] == "A" else 1, str(s["hand"]))
+            if fam == "straight"
+            else fam
+        )
         s["target"] = None if a["target"] == "unclear" else a["target"]
         s["outcome"] = a["outcome"]
         s["impact_rating"] = None if a["impact"] == "none" else a["impact"]
@@ -114,7 +148,7 @@ def apply(path: Path, label_set: str, by: str, name: str = "attributes") -> None
     )
 
 
-ATTRS = ("technique", "target", "outcome", "impact_rating")
+ATTRS = ("technique", "technique_family", "target", "outcome", "impact_rating")
 
 
 def transfer(path: Path, from_set: str, label_set: str) -> None:

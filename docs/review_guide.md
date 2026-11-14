@@ -70,36 +70,60 @@ whenever the crops are not enough (they usually are not for close exchanges).
 The same rules as above decide what is a punch (thrown, landed, blocked or
 missed) and what is not (pawing, measuring, pushes, holding).
 
-## Punch attributes (attribute sheets, one row per punch)
+## Punch attributes (attribute sheets, two rows per punch)
 
-Folders `r<N>_attributes` hold one row per labelled punch: 8 crops 0.1 s
-apart from 0.1 s before the punch starts to 0.6 s after (offsets above each
-crop, the yellow crop is the start). Both fighters are drawn; the punching
-fighter has coloured arms, the header names fighter and arm
-(`#3 A left 241.30s`: fighter A, green arm). Judge only that punch.
+Folders `r<N>_<name>` of `scripts/attributes_review.py make` hold per punch two
+rows of the same 8 moments, 0.1 s apart from 0.1 s before the punch starts to
+0.6 s after (offsets above each crop):
 
-- `technique`: `jab` (straight punch with the front hand), `cross` (straight
-  punch with the rear hand), `hook` (bent arm, horizontal arc; a half upward
-  body hook is a hook), `uppercut` (bent arm from below, less than 30 degrees
-  from vertical, otherwise hook), `overhand` (rear hand in an arc from above
-  over the guard; a straight rear hand with a slight arc and no downward path
-  stays `cross`), `unclear`. A straight front hand to the body stays `jab`.
-- `target`: `head` or `body` (torso below the neck), `unclear`.
-- `outcome`: `landed_clean` (glove face hits head or torso with no guard in
-  between; grazes the guard but lands fully also counts), `landed_partial`
-  (lands but grazing or partly covered; shoulder and head at once),
-  `blocked` (hits gloves, forearms or shoulders; also when it drives the guard
-  into the face), `parried` (deflected by the opponent before full
-  extension; deflected only after contact is `blocked`), `missed` (no
-  contact), `unknown` (cannot be decided: hidden, out of frame). Judge contact
-  from the consequences too: the head snapping back or sideways, the body
-  folding, a step back.
-- `impact` for landed punches only (else `none`): `low` (touch, no visible
-  effect), `medium` (clear hit, head or body moves), `high` (heavy hit: head
-  snaps, fighter staggers, buckles or goes down).
-- `not_a_punch`: true when this row shows no thrown punch of the named arm at
+- the punch row (`#3 A left 241.30s`): both fighters, the yellow crop is the start;
+- below it the contact row (`#3 A left contact, enlarged`): the same moments
+  enlarged around the striking glove and the opponent's head and torso. Judge
+  contact, target and outcome on this row.
+
+The punching fighter has coloured arms (green left, magenta right); the header
+names fighter and arm. Judge only that punch.
+
+- `technique` (the shape of the arm path, not which hand leads; jab or cross
+  follows later from the stance the analysis measures):
+  - `straight`: the arm extends in a straight line towards the target, the
+    elbow opens fully (also a straight punch to the body);
+  - `hook`: bent arm (elbow stays at roughly 90 degrees) travelling sideways in
+    an arc; a bent arm to the body coming from the side is a hook;
+  - `uppercut`: bent arm travelling upwards from below, forearm close to
+    vertical (within 30 degrees), otherwise `hook`;
+  - `overhand`: the arm comes in an arc from above over the opponent's guard;
+    a straight punch with a slight arc and no downward path stays `straight`;
+  - `unclear`: the arm path cannot be seen in most crops.
+- `target`: where the glove ends on the contact row: `head` (above the
+  shoulders, also on the guard in front of the face) or `body` (torso below
+  the shoulders, also on the arms in front of the torso); `unclear` when the
+  end point is hidden.
+- `outcome`, decided on the contact row in this order:
+  1. Does the glove reach the opponent at all? No: `missed` (it stops short,
+     goes past, or the opponent slips or ducks it).
+  2. Is the contact point hidden in every contact crop (back to the camera,
+     referee, ropes, out of frame)? Yes: `unknown`. Only then.
+  3. Is the glove stopped by a glove, forearm or elbow before it reaches head
+     or torso? Fully: `blocked` (also when it drives the guard into the face).
+     Pushed aside before full extension: `parried`.
+  4. Does the glove face touch head or torso? Square, with nothing in between:
+     `landed_clean`. Partly (grazing, half on the guard and half on the head,
+     on the shoulder and head at once, or at the end of its path): `landed_partial`.
+  - Borderline: the glove ends on the guard and the head does not move:
+    `blocked`. The glove touches the head beside the guard and the head
+    moves: `landed_partial`. A visible reaction (head snaps back or sideways,
+    body folds, a step back) supports landed, its absence supports blocked.
+- `impact` for `landed_clean` and `landed_partial` only (else `none`): `low`
+  (touch, no visible effect), `medium` (clear hit, head or body visibly
+  moves), `high` (heavy hit: head snaps, the fighter staggers, buckles or
+  goes down).
+- `not_a_punch`: true when the row shows no thrown punch of the named arm at
   all (a feint, pawing, a push, the wrong fighter); the other fields are then
-  `unclear` and `unknown`.
+  `unclear`, `unclear`, `unknown`, `none`.
+
+Older folders (one row per punch, `jab` and `cross` instead of `straight`) are
+read the same way; jab and cross count as straight.
 
 ## Round events (overview sheets)
 

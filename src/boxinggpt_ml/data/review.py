@@ -21,9 +21,12 @@ import numpy as np
 
 from boxinggpt_ml.data.fighters import (
     L_ELBOW,
+    L_HIP,
     L_SHOULDER,
     L_WRIST,
+    NOSE,
     R_ELBOW,
+    R_HIP,
     R_SHOULDER,
     R_WRIST,
     RATE_HZ,
@@ -153,6 +156,7 @@ def make_items(
 
 # Row kinds whose crop holds both fighters (fixed over the row) instead of following one.
 WIDE = ("zoom", "punch")
+CONTACT_ID = 1_000_000  # id offset of the contact row that follows a punch row
 
 
 def _nearest_frame(f: Fighters, t: float) -> int:
@@ -181,6 +185,45 @@ def _crop_box(
     side = max(x1 - x0, y1 - y0, 1.3 * float(np.median(boxes[:, 3]))) * 1.1
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     side = min(side, img_w, img_h)
+    xa = int(np.clip(cx - side / 2, 0, img_w - side))
+    ya = int(np.clip(cy - side / 2, 0, img_h - side))
+    return xa, ya, int(side), int(side)
+
+
+def _contact_box(
+    f: Fighters, idxs: list[int], striker: int, hand: str, img_w: int, img_h: int, k: float
+) -> tuple[int, int, int, int]:
+    """Square crop around where a punch can land: the striking wrist and the
+    opponent's head, shoulders and hips over the row (contact rows)."""
+    o = 1 - striker
+    w = L_WRIST if hand == "left" else R_WRIST
+    pts = []
+    for i in idxs:
+        for g, joints in ((striker, (w,)), (o, (NOSE, L_SHOULDER, R_SHOULDER, L_HIP, R_HIP))):
+            for j in joints:
+                kp = f.kpt[i, g, j]
+                if np.isfinite(kp[0]) and kp[2] >= 0.3:
+                    pts.append(kp[:2] * k)
+    if len(pts) < 3:
+        # Few keypoints (far camera): the upper body of the opponent's box.
+        ob = f.bbox[idxs, o] * k
+        ob = ob[np.isfinite(ob[:, 0])]
+        if len(ob) == 0:
+            return _crop_box(f, idxs, -1, img_w, img_h, k)
+        x, y, w, h = np.median(ob, axis=0)
+        side = min(max(w, 0.6 * h) * 1.6, img_w, img_h)
+        cx, cy = x + w / 2, y + 0.3 * h
+        xa = int(np.clip(cx - side / 2, 0, img_w - side))
+        ya = int(np.clip(cy - side / 2, 0, img_h - side))
+        return xa, ya, int(side), int(side)
+    a = np.array(pts)
+    x0, y0 = a.min(axis=0)
+    x1, y1 = a.max(axis=0)
+    opp_h = f.bbox[idxs, o, 3] * k
+    opp_h = opp_h[np.isfinite(opp_h)]
+    least = 0.55 * float(np.median(opp_h)) if len(opp_h) else 0.0
+    side = min(max(x1 - x0, y1 - y0, least) * 1.3, img_w, img_h)
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 - 0.1 * side  # the nose is not the top of the head
     xa = int(np.clip(cx - side / 2, 0, img_w - side))
     ya = int(np.clip(cy - side / 2, 0, img_h - side))
     return xa, ya, int(side), int(side)
@@ -264,11 +307,15 @@ def render(
     crops: dict[tuple[int, int], np.ndarray] = {}
     # Zoom rows keep both fighters in one fixed crop; the others follow the fighter under review.
     boxes = {
-        it.id: _crop_box(f, plan[n], -1 if wide or it.kind in WIDE else it.fighter, vid_w, vid_h, k)
+        it.id: _contact_box(f, plan[n], it.fighter, it.hands[0], vid_w, vid_h, k)
+        if it.kind == "contact"
+        else _crop_box(f, plan[n], -1 if wide or it.kind in WIDE else it.fighter, vid_w, vid_h, k)
         for n, it in enumerate(items)
     }
     follow = {
-        it.id: None if wide or it.kind in WIDE else _follow_boxes(f, plan[n], it.fighter, vid_w, vid_h, k)
+        it.id: None
+        if wide or it.kind in WIDE or it.kind == "contact"
+        else _follow_boxes(f, plan[n], it.fighter, vid_w, vid_h, k)
         for n, it in enumerate(items)
     }
     by_id = {it.id: (it, plan[n]) for n, it in enumerate(items)}
@@ -290,7 +337,10 @@ def render(
                 for g in range(2):
                     if np.isfinite(f.kpt[fi, g, 0, 0]):
                         _draw_person(crop, f.kpt[fi, g], g, it.fighter in (g, -1), k, box, px)
-                if it.kind not in ("full", "zoom", "overview") and abs(it.frame_times[slot] - it.t_center) < 1e-6:
+                if (
+                    it.kind not in ("full", "zoom", "overview", "contact")
+                    and abs(it.frame_times[slot] - it.t_center) < 1e-6
+                ):
                     cv2.rectangle(crop, (0, 0), (px - 1, px - 1), (0, 230, 255), 3)
                 crops[(item_id, slot)] = crop
             pos += 1
@@ -309,6 +359,8 @@ def render(
                 head = f"{who} from {it.t_from:.1f}s, enlarged"
             elif it.kind == "punch":
                 head = f"#{it.id} {who} {' '.join(it.hands)} {it.t_center:.2f}s"
+            elif it.kind == "contact":
+                head = f"#{it.id - CONTACT_ID} {who} {' '.join(it.hands)} contact, enlarged"
             elif it.kind == "overview":
                 head = f"{it.t_from:.1f}s to {it.t_to:.1f}s"
             cv2.putText(row, head, (4, 17), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 230, 255), 1)
@@ -321,7 +373,7 @@ def render(
                     label = f"{slot}"
                 elif it.kind == "dispute":
                     label = f"{slot}  {it.frame_times[slot] - it.t_center:+.2f}"
-                elif it.kind == "punch":
+                elif it.kind in ("punch", "contact"):
                     label = f"{it.frame_times[slot] - it.t_center:+.1f}s"
                 elif it.kind == "overview":
                     label = f"{it.frame_times[slot]:.1f}s"

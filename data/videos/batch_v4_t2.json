@@ -1,0 +1,282 @@
+[
+  {
+    "bout_video_id": "d73fe37c-3bb2-4643-b2c4-ab133f419ea9",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/d73fe37c-3bb2-4643-b2c4-ab133f419ea9/source.mp4",
+    "media_sha256": "88c3020dd274913b12ef1004800a769330de2420ca95d8e881ddfcdda60069bc",
+    "url": "https://www.youtube.com/watch?v=2GKEI-wN0v4",
+    "title": "🥇🥊 Boxing Women's Middle 69-75kg Final | Tokyo 2020 Replays",
+    "channel": "Olympic Games",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 700.02,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Lauren Price",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Li Qian",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2021-08-08",
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": null,
+      "location": "Ryogoku Kokugikan, Tokyo, Japan"
+    },
+    "cut": {
+      "from_s": 177,
+      "to_s": 877
+    },
+    "notes": "Olympische Spiele Tokio 2020, Finale Mittelgewicht Frauen 69-75 kg (Lauren Price GBR in Rot gegen Li Qian CHN in Blau), offizieller Olympia Mitschnitt mit vielen Kameras, Schnitten, Nahaufnahmen in den Pausen und Einblendungen. Meist halbnahe Seitenkamera mit ganzem Körper der Boxerinnen, dazu Nahaufnahmen und Aufsichten. R1 ca. 0:20, R2 ca. 4:20, R3 ca. 8:20 in source.mp4; Rundenuhr unten links."
+  },
+  {
+    "bout_video_id": "8dfc7ab3-4c85-4e0b-acfa-c0e78010071d",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/8dfc7ab3-4c85-4e0b-acfa-c0e78010071d/source.mp4",
+    "media_sha256": "8073fedd8a2d0cf7dd65942d9f08ce58ed210957dd93c9d7d6c4ba58bccb3136",
+    "url": "https://www.youtube.com/watch?v=CPAzUHk0DbU",
+    "title": "Finals W54kg BERTAL WIDAD (MAR) vs AKBAS HATICE (TUR) | IBA WWCHs Niš 2025",
+    "channel": "IBA Boxing",
+    "width": 1920,
+    "height": 1080,
+    "fps": 60.0,
+    "duration_s": 760.05,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Widad Bertal",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Hatice Akbas",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2025-03-16",
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": null,
+      "location": "Nis, Serbien"
+    },
+    "cut": {
+      "from_s": 116,
+      "to_s": 876
+    },
+    "notes": "IBA Frauen Weltmeisterschaft Niš 2025, Finale Bantamgewicht 54 kg (Widad Bertal MAR in Rot gegen Hatice Akbas TUR in Blau), offizieller IBA Stream mit mehreren Kameras, Schnitten, Rundenuhr und Punktetafel zwischen den Runden. Wechsel zwischen Seitenkamera, hoher Eckkamera mit ganzem Ring und Nahaufnahmen; in den Pausen Wiederholungen mit Überblendungen. R1 ca. 0:20, R2 ca. 4:24, R3 ca. 8:53 in source.mp4; die Rundenuhr steht bei Unterbrechungen still, R3 dauert daher sichtbar länger."
+  },
+  {
+    "bout_video_id": "5cdbc084-1b88-40b6-9d20-5b3f6a7d91ae",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/5cdbc084-1b88-40b6-9d20-5b3f6a7d91ae/source.mp4",
+    "media_sha256": "7ba4982a3c56848ab7a0c35ed9a2618735f794acde632a07d8fe5f7d9996713e",
+    "url": "https://www.youtube.com/watch?v=4M_rbGcDenY",
+    "title": "Aibek Oralbay (KAZ) vs Nikita Putilov (GER) | Full Fight | Guiyang 2026 | Men's 90+kg Final",
+    "channel": "World Boxing",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 754.02,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Aibek Oralbay",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Nikita Putilov",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2026-06-21",
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": null,
+      "location": "Guiyang, China"
+    },
+    "cut": {
+      "from_s": 4,
+      "to_s": 758
+    },
+    "notes": "World Boxing Cup 2026 Stage Two Guiyang, Finale Männer über 90 kg (Aibek Oralbay KAZ in Rot gegen Nikita Putilov GER in Blau), offizieller World Boxing Stream Ring A mit mehreren Kameras, Schnitten und Einblendung mit Rundenuhr. Meist Seitenkamera mit beiden Boxern ganz im Bild, dazu Nahaufnahmen und Totale. R1 ca. 0:20, R2 ca. 4:19, R3 ca. 8:50 in source.mp4; in R3 steht die Uhr etwa 20 s still (Unterbrechung)."
+  },
+  {
+    "bout_video_id": "4d36d3ea-ae75-4e2c-8ae5-9ab09ce5726c",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/4d36d3ea-ae75-4e2c-8ae5-9ab09ce5726c/source.mp4",
+    "media_sha256": "f5f7a5e70dca9ff4c1da8f690da0a7df64cf607ba6f5d5040b324c063cc067b3",
+    "url": "https://www.youtube.com/watch?v=tqj7UiyB3Go",
+    "title": "Elite Championship Final | Male 64kg Wright vs Smith",
+    "channel": "England Boxing",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 626.02,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Danny Wright",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Mason Smith",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": null,
+      "location": "Echo Arena, Liverpool, England"
+    },
+    "cut": {
+      "from_s": 26,
+      "to_s": 652
+    },
+    "notes": "England Boxing Elite Meisterschaft 2016, Finale Männer 64 kg (Danny Wright in Rot gegen Mason Smith in Blau), offizieller Mitschnitt von England Boxing mit mehreren Kameras und Schnitten, nur Logo als Einblendung, keine Rundenuhr. Meist erhöhte Seitenkamera mit ganzem Körper und großem Teil des Rings, dazu Nahaufnahmen. R1 ca. 0:20, R2 ca. 3:40, R3 ca. 6:53 in source.mp4; die Pausen sind herausgeschnitten und durch eine kurze weiße Blende ersetzt."
+  },
+  {
+    "bout_video_id": "91c0d78c-48d6-46b4-af86-8076656a73f9",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/91c0d78c-48d6-46b4-af86-8076656a73f9/source.mp4",
+    "media_sha256": "1e692bbc03de20d793b06929373ec188fbdf5846c889e00f8fee7ad2424eb01d",
+    "url": "https://www.youtube.com/watch?v=RVdrzIER6fk",
+    "title": "Finals (52kg) VEITÍA Yosbany (CUB) vs MARTE DE LA ROSA Rodrigo (DOM) PanAmerican Games Lima 2019",
+    "channel": "Boxing Boxeo Boxen",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "duration_s": 701.03,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Yosbany Veitia",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Rodrigo Marte",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": null,
+      "location": "Lima, Peru"
+    },
+    "cut": {
+      "from_s": 114,
+      "to_s": 815
+    },
+    "notes": "Panamerikanische Spiele Lima 2019, Finale Männer Fliegengewicht 52 kg (Yosbany Veitía CUB in Rot gegen Rodrigo Marte DOM in Blau), TV Übertragung mit mehreren Kameras, Schnitten, Rundenuhr oben links und Nahaufnahmen in den Pausen, hochgeladen von einem Fremdkanal. Meist Seitenkamera mit ganzem Körper der Boxer, dazu Aufsicht von oben und Nahaufnahmen. R1 ca. 0:20, R2 ca. 4:19, R3 ca. 8:21 in source.mp4."
+  },
+  {
+    "bout_video_id": "a4779903-7391-4f66-9df9-2f3cce5d4fa8",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/a4779903-7391-4f66-9df9-2f3cce5d4fa8/source.mp4",
+    "media_sha256": "597db96479186d6ac87a0609cad9b567825c35b09cb0bfba8049514090572ccd",
+    "url": "https://www.youtube.com/watch?v=Baf6iitEAHc",
+    "title": "Finals 60kg KHALOKOV Abdumalik 🇺🇿 vs SHUMKOV Vsevolod 🇷🇺 | IBA 2025 Men’s WBCHs",
+    "channel": "IBA Boxing",
+    "width": 1920,
+    "height": 1080,
+    "fps": 60.0,
+    "duration_s": 728.02,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Abdumalik Khalokov",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Vsevolod Shumkov",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2025-12-13",
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": null,
+      "location": "Dubai, Vereinigte Arabische Emirate"
+    },
+    "cut": {
+      "from_s": 91,
+      "to_s": 819
+    },
+    "notes": "IBA Männer Weltmeisterschaft Dubai 2025, Finale Leichtgewicht 60 kg (Abdumalik Khalokov UZB in Rot gegen Vsevolod Shumkov RUS in Blau), offizieller IBA Stream mit mehreren Kameras, Schnitten, Rundenuhr unten links und Wiederholungen in den Pausen. Wechsel zwischen hoher Eckkamera mit ganzem Ring, Seitenkamera und Nahaufnahmen; nach R3 Publikumsbilder. R1 ca. 0:20, R2 ca. 4:27, R3 ca. 8:37 in source.mp4."
+  },
+  {
+    "bout_video_id": "fa5782cf-b435-48cc-946b-55cd40f2c95f",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/fa5782cf-b435-48cc-946b-55cd40f2c95f/source.mp4",
+    "media_sha256": "9ecc862bad63aa6b4a93050cccb3b686c99d9b3d4921ef39552f5a2ee9d3cb85",
+    "url": "https://www.youtube.com/watch?v=5kODjJNEwiM",
+    "title": "EUBC Men’s & Women’s European Boxing Championships Belgrade 2024 / 57kg / FINALS",
+    "channel": "Boxing_bureya fights",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "duration_s": 700.13,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Javier Ibanez Diaz",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Eduard Savvin",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": null,
+      "location": "Belgrad, Serbien"
+    },
+    "cut": {
+      "from_s": 145,
+      "to_s": 845
+    },
+    "notes": "EUBC Europameisterschaft Belgrad 2024, Finale Männer Federgewicht 57 kg (Javier Ibáñez Díaz BUL in Rot gegen Eduard Savvin RUS in Blau), offizieller EUBC/IBA Stream mit mehreren Kameras, Schnitten und Rundenuhr unten links, hochgeladen von einem Fremdkanal. Wechsel zwischen Seitenkamera, hoher Eckkamera mit ganzem Ring und Nahaufnahmen. R1 ca. 0:20, R2 ca. 4:21, R3 ca. 8:20 in source.mp4."
+  }
+]
