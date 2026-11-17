@@ -57,6 +57,7 @@ def build(cfg: dict[str, Any]) -> StrikeSpotter:
         GLOVE if m.get("glove") else 0,
         int(m.get("glove_proj", 16)),
         bool(m.get("early_fuse", False)),
+        bool(m.get("geom", False)),
     )
 
 

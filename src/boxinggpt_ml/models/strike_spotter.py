@@ -27,7 +27,23 @@ from typing import cast
 import torch
 from torch import nn
 
+from boxinggpt_ml.data.fighters import L_ELBOW, L_SHOULDER, L_WRIST, R_ELBOW, R_SHOULDER, R_WRIST
 from boxinggpt_ml.data.strike_features import LOOKAHEAD, N_FEAT, WINDOW
+
+
+def arm_geometry(feat: torch.Tensor, shoulder: int, elbow: int, wrist: int) -> torch.Tensor:
+    """[..., 5] of one arm from the 60 keypoint features of a fighter (`strike_features` layout, body units):
+    cos of the elbow angle, forearm angle to the vertical (cos, +1 pointing up), wrist height above the
+    shoulder, reach (wrist to shoulder over upper arm plus forearm) and the flag that all three points exist."""
+    sh, el, wr = (feat[..., 2 * j : 2 * j + 2] for j in (shoulder, elbow, wrist))
+    ok = feat[..., 34 + shoulder] * feat[..., 34 + elbow] * feat[..., 34 + wrist]
+    u, f = el - sh, wr - el
+    nu, nf = u.norm(dim=-1).clamp_min(1e-3), f.norm(dim=-1).clamp_min(1e-3)
+    elbow_cos = -(u * f).sum(-1) / (nu * nf)
+    vert = -f[..., 1] / nf  # image y points down
+    height = sh[..., 1] - wr[..., 1]
+    reach = (wr - sh).norm(dim=-1) / (nu + nf)
+    return torch.stack([elbow_cos * ok, vert * ok, height * ok, reach * ok, ok], dim=-1)
 
 
 class CausalBlock(nn.Module):
@@ -93,11 +109,13 @@ class StrikeSpotter(nn.Module):
         glove: int = 0,
         glove_proj: int = 16,
         early_fuse: bool = False,
+        geom: bool = False,
     ) -> None:
         super().__init__()
         self.window = window
         self.fuse = fuse
         self.early_fuse = early_fuse
+        self.geom = geom
         self.feints = feints
         self.motion = motion
         self.glove = glove
@@ -111,7 +129,7 @@ class StrikeSpotter(nn.Module):
         elif glove:
             self.glove_net = GloveNet(glove, glove_proj, dropout)
         proj = motion_proj if motion else 2 * glove_proj if glove else 0
-        per_fighter = N_FEAT + (1 + proj if proj else 0)
+        per_fighter = N_FEAT + (1 + proj if proj else 0) + (10 if geom else 0)
         self.inp = nn.Conv1d(2 * per_fighter if early_fuse else per_fighter, channels, 1)
         self.blocks = nn.Sequential(*[CausalBlock(channels, d, dropout) for d in dilations])
         if fuse:
@@ -125,6 +143,7 @@ class StrikeSpotter(nn.Module):
         self.__dict__.setdefault("glove", 0)
         self.__dict__.setdefault("n_in", N_FEAT)
         self.__dict__.setdefault("early_fuse", False)
+        self.__dict__.setdefault("geom", False)
 
     def logits_all(self, x: torch.Tensor) -> torch.Tensor:
         """Logits `[batch, 2 fighters, n_out]` (strike left, right, then feint left, right)."""
@@ -138,6 +157,12 @@ class StrikeSpotter(nn.Module):
             crops = x[..., N_FEAT + 1 :].reshape(-1, self.glove * self.glove)
             emb = self.glove_net(crops).reshape(*x.shape[:-1], -1)
             x = torch.cat([x[..., : N_FEAT + 1], emb * flag], dim=-1)
+        if self.geom:
+            kp = x[..., :N_FEAT]
+            x = torch.cat(
+                [x, arm_geometry(kp, L_SHOULDER, L_ELBOW, L_WRIST), arm_geometry(kp, R_SHOULDER, R_ELBOW, R_WRIST)],
+                dim=-1,
+            )
         if self.early_fuse:
             # Each fighter's step vector: own values, then the opponent's.
             x = torch.cat([x, x[:, :, [1, 0]]], dim=-1)

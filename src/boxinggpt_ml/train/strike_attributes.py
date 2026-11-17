@@ -34,6 +34,7 @@ import json
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
+from typing import cast
 
 import mlflow
 import numpy as np
@@ -42,11 +43,13 @@ import torch
 from torch import nn
 
 from boxinggpt_ml.data.dino import N_DINO
+from boxinggpt_ml.data.fighters import L_ELBOW, L_SHOULDER, L_WRIST, MIRROR
 from boxinggpt_ml.data.strike_dataset import Augment, Round, _augment_batch, load_round  # pyright: ignore[reportPrivateUsage]
 from boxinggpt_ml.data.strike_features import N_FEAT, features
 from boxinggpt_ml.env import ROOT, load_env
 from boxinggpt_ml.export.manifest import build_manifest, max_abs_diff, run_cpu, write_golden, write_manifest
 from boxinggpt_ml.export.registry import next_version, register
+from boxinggpt_ml.models.strike_spotter import arm_geometry
 from boxinggpt_ml.tracking import data_version, device, git_info, start_run
 
 TECHNIQUES = ["jab", "cross", "hook", "uppercut", "overhand"]
@@ -179,6 +182,28 @@ class NetConfig:
     dilations: tuple[int, ...] = (1, 2, 4)
     readout: str = "pool"
     ignore_unknown: bool = False
+    mirror: bool = False  # mirror right-hand punches inside the net, so the punching arm is always the left one
+    geom: bool = False  # add arm geometry of the punching arm (needs mirror): elbow and forearm angle, height, reach
+    balanced: bool = False  # weight technique classes by 1 / sqrt(frequency) in the loss (rare uppercuts and overhands)
+
+
+def _mirror_index() -> tuple[list[int], list[float]]:
+    """Index and sign that mirror one fighter's 60 features left to right (`strike_features` layout)."""
+    idx, sign = list(range(N_FEAT)), [1.0] * N_FEAT
+    for j, m in enumerate(MIRROR):
+        idx[2 * j], idx[2 * j + 1] = 2 * m, 2 * m + 1
+        sign[2 * j] = -1.0
+        idx[34 + j] = 34 + m
+    idx[51:55] = [53, 54, 51, 52]  # wrist speeds: left and right swap, vx changes sign
+    sign[51], sign[53] = -1.0, -1.0
+    sign[55] = -1.0  # vector to the opponent's hip: x changes sign
+    idx[57:59] = [58, 57]  # wrist to opponent head distances swap
+    return idx, sign
+
+
+def _arm_geometry(own: torch.Tensor) -> torch.Tensor:
+    """[B, T, 5] arm geometry of the left (after `mirror` the punching) arm, see `arm_geometry`."""
+    return arm_geometry(own, L_SHOULDER, L_ELBOW, L_WRIST)
 
 
 def set_window(before: int, after: int) -> None:
@@ -194,7 +219,15 @@ class AttributeNet(nn.Module):
         cfg = cfg or NetConfig(channels=channels)
         channels = cfg.channels
         self.readout = cfg.readout
-        layers: list[nn.Module] = [nn.Conv1d(n_in, channels, 1)]
+        self.mirror = cfg.mirror
+        self.geom = cfg.geom
+        if cfg.mirror:
+            idx, sign = _mirror_index()
+            full_idx = idx + [N_FEAT + i for i in idx] + [2 * N_FEAT + 1, 2 * N_FEAT]
+            full_sign = sign + sign + [1.0, 1.0]
+            self.register_buffer("mirror_idx", torch.tensor(full_idx, dtype=torch.long))
+            self.register_buffer("mirror_sign", torch.tensor(full_sign, dtype=torch.float32))
+        layers: list[nn.Module] = [nn.Conv1d(n_in + (5 if cfg.geom else 0), channels, 1)]
         for d in cfg.dilations:
             layers += [nn.Conv1d(channels, channels, 3, padding=d, dilation=d), nn.GELU(), nn.Dropout(dropout)]
         self.body = nn.Sequential(*layers)
@@ -206,6 +239,15 @@ class AttributeNet(nn.Module):
         self.impact = nn.Linear(channels, len(IMPACTS))
 
     def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+        if self.mirror:
+            n = 2 * N_FEAT + 2
+            right = x[:, :1, 2 * N_FEAT + 1 : 2 * N_FEAT + 2] > 0.5  # [B, 1, 1]
+            head = x[..., :n]
+            idx, sign = cast(torch.Tensor, self.mirror_idx), cast(torch.Tensor, self.mirror_sign)
+            flipped = head[..., idx] * sign
+            x = torch.cat([torch.where(right, flipped, head), x[..., n:]], dim=-1)
+        if self.geom:
+            x = torch.cat([x, _arm_geometry(x[..., :N_FEAT])], dim=-1)
         h = self.body(x.transpose(1, 2))
         if self.readout == "flat":
             h = self.mix(h.flatten(1))
@@ -285,6 +327,15 @@ def train(
     opt = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=1e-2)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=2e-3, total_steps=steps)
     ce = nn.CrossEntropyLoss(ignore_index=-1)
+    ce_t = ce
+    if cfg.balanced:
+
+        def weights(vals: list[int], n: int) -> torch.Tensor:
+            cnt = np.bincount([v for v in vals if v >= 0], minlength=n).astype(np.float64)
+            w = 1.0 / np.sqrt(np.maximum(cnt, 1.0))
+            return torch.tensor(w / (w * cnt).sum() * cnt.sum(), dtype=torch.float32, device=dev)
+
+        ce_t = nn.CrossEntropyLoss(weights([p.technique for p in punches], len(TECHNIQUES)), ignore_index=-1)
     unknown = OUTCOMES.index("unknown")
     model.train()
     for _ in range(steps):
@@ -294,7 +345,7 @@ def train(
         if cfg.ignore_unknown:
             o = torch.where(o == unknown, torch.full_like(o, -1), o)
         lt, lg, lo, li = model(torch.from_numpy(x).to(dev))
-        loss = ce(lt, t) + ce(lg, g) + ce(lo, o) + (ce(li, i) if bool((i >= 0).any()) else 0.0)
+        loss = ce_t(lt, t) + ce(lg, g) + ce(lo, o) + (ce(li, i) if bool((i >= 0).any()) else 0.0)
         opt.zero_grad()
         loss.backward()
         opt.step()
@@ -397,10 +448,17 @@ def main() -> None:
     ap.add_argument("--dilations", type=int, nargs="+", default=[1, 2, 4])
     ap.add_argument("--readout", choices=["pool", "flat"], default="pool")
     ap.add_argument("--ignore-unknown", action="store_true", help="leave outcome unknown out of the outcome loss")
+    ap.add_argument("--mirror", action="store_true", help="mirror right-hand punches inside the net")
+    ap.add_argument(
+        "--geom", action="store_true", help="arm geometry of the punching arm as extra inputs (with --mirror)"
+    )
+    ap.add_argument("--balanced", action="store_true", help="class weights for technique")
     args = ap.parse_args()
     image = args.image == "dino"
     set_window(args.before, args.after)
-    cfg = NetConfig(args.channels, tuple(args.dilations), args.readout, args.ignore_unknown)
+    cfg = NetConfig(
+        args.channels, tuple(args.dilations), args.readout, args.ignore_unknown, args.mirror, args.geom, args.balanced
+    )
     if args.oof is not None:
         oof(args.dataset, args.attr_set, args.oof, args.seeds[0], args.steps, image)
         return
