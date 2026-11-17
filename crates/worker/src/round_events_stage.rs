@@ -2,32 +2,17 @@
 //! (replaces the clinch, break and pause rules when the model is configured).
 
 use domain::bout_events::Span;
-use domain::round_events::{N_THIRD, WIDTH, spans, third_person};
+use domain::round_events::{WIDTH, spans};
 use domain::rounds::RoundSeg;
 use domain::strike_features::{N_FEAT, Seq30};
 use vision::round_events::RoundEvents;
 
 use crate::data::{DetectData, FramesData};
-use crate::groups_stage::GroupsResult;
+use crate::groups_stage::{GroupsResult, third};
 
 /// Spans per event in the order of `domain::round_events::EVENTS`; confidence is the mean
 /// probability inside the span.
 pub type EventSpans = [Vec<Span>; 3];
-
-/// Third person values of analysis frame `f` from every detection that is not a fighter.
-fn third(det: &DetectData, gr: &GroupsResult, f: usize) -> [f32; N_THIRD] {
-    let fighter = |g: usize| {
-        let d = gr.fighter_det[f][g];
-        (gr.fighter_pose[f][g] >= 0 && d >= 0).then_some(d as usize)
-    };
-    let ids = [fighter(0), fighter(1)];
-    let others: Vec<[f32; 4]> = det
-        .frame(f)
-        .filter(|d| !ids.contains(&Some(*d)))
-        .map(|d| det.bbox[d])
-        .collect();
-    third_person(ids.map(|d| d.map(|d| det.bbox[d])), &others)
-}
 
 /// Run the model over the whole video (every `stride`th 30 Hz step); probabilities outside the
 /// rounds count as 0.

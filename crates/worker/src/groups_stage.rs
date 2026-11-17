@@ -12,6 +12,7 @@ use domain::groups::{
 };
 use domain::keypoints::kp;
 use domain::pose::{Pose, dist};
+use domain::round_events::{N_THIRD, third_person};
 use ndarray::{Array1, Array2, Array4};
 use serde_json::{Value, json};
 
@@ -466,6 +467,22 @@ pub fn run(
 
 /// Fighter export for the ML workbench (`fighters.npz`): per frame and group
 /// smoothed keypoints (NaN when missing), box, track, stance, ring view flag, camera motion.
+/// Third person values (`domain::round_events::third_person`) of analysis frame `f` from every
+/// detection that is not a fighter.
+pub fn third(det: &DetectData, gr: &GroupsResult, f: usize) -> [f32; N_THIRD] {
+    let fighter = |g: usize| {
+        let d = gr.fighter_det[f][g];
+        (gr.fighter_pose[f][g] >= 0 && d >= 0).then_some(d as usize)
+    };
+    let ids = [fighter(0), fighter(1)];
+    let others: Vec<[f32; 4]> = det
+        .frame(f)
+        .filter(|d| !ids.contains(&Some(*d)))
+        .map(|d| det.bbox[d])
+        .collect();
+    third_person(ids.map(|d| d.map(|d| det.bbox[d])), &others)
+}
+
 pub fn write_fighters(
     path: &Path,
     frames: &FramesData,
@@ -481,7 +498,11 @@ pub fn write_fighters(
     let mut track = Array2::<i64>::from_elem((n, 2), -1);
     let mut stance = Array2::<i8>::from_elem((n, 2), -1);
     let mut cam = Array2::<f32>::zeros((n, 4));
+    let mut third_v = Array2::<f32>::zeros((n, N_THIRD));
     for f in 0..n {
+        for (j, v) in third(det, gr, f).into_iter().enumerate() {
+            third_v[[f, j]] = v;
+        }
         for g in 0..2 {
             let p = gr.fighter_pose[f][g];
             if p >= 0 {
@@ -512,6 +533,7 @@ pub fn write_fighters(
     w.add_array("stance", &stance)?;
     w.add_array("live", &Array1::from(live.to_vec()))?;
     w.add_array("cam", &cam)?;
+    w.add_array("third", &third_v)?;
     w.add_array("t", &Array1::from(frames.t.clone()))?;
     w.add_array("frame_index", &Array1::from(frames.index.clone()))?;
     w.add_array(

@@ -223,10 +223,12 @@ fn analyze(
         "media_sha256": media_sha, "window": [window.start_s, window.end_s], "step": step, "size": [size.0, size.1],
         "ort": Runtime::version(),
     });
+    // Between detector runs the boxes come from the keypoints of the frame before
+    // (`decode.detect_every`), so the detections depend on the pose model too.
     let k_detect = stage_key(
         "detect",
         CODE_VERSION,
-        &json!({"base": base, "model": m_det.id(), "ep": ep.as_str(), "cfg": [&cfg.decode, &cfg.detect]}),
+        &json!({"base": base, "model": m_det.id(), "pose_model": m_pose.id(), "ep": ep.as_str(), "cfg": [&cfg.decode, &cfg.detect]}),
     );
     let k_pose = stage_key(
         "pose",
