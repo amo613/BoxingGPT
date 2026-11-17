@@ -97,11 +97,12 @@ pub fn load(model_dir: &Path, name: &str, version: u32) -> Result<LoadedModel, V
 }
 
 /// Models that always run on the CPU: the shot model fails on CoreML and the
-/// strike models are tiny and differ on CoreML beyond their tolerance.
-pub const CPU_ONLY: [&str; 4] = [
+/// strike and round event models are tiny and differ on CoreML beyond their tolerance.
+pub const CPU_ONLY: [&str; 5] = [
     "shot-boundary",
     "strike-spotter",
     "strike-attributes",
+    "round-events",
     "gong-detector",
 ];
 

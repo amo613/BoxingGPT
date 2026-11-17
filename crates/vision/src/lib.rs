@@ -12,6 +12,7 @@ pub mod image_ops;
 pub mod models;
 pub mod pose;
 pub mod reid;
+pub mod round_events;
 pub mod shots;
 pub mod strikes;
 pub mod track;

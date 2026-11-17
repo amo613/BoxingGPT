@@ -10,6 +10,7 @@ pub mod filter;
 pub mod groups;
 pub mod keypoints;
 pub mod pose;
+pub mod round_events;
 pub mod rounds;
 pub mod strike_attributes;
 pub mod strike_features;

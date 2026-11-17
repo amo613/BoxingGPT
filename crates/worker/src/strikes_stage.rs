@@ -7,7 +7,7 @@ use domain::pose::Pose;
 use domain::rounds::RoundSeg;
 use domain::strike_attributes::AttributeProbs;
 use domain::strike_features::{
-    LOOKAHEAD, RATE_HZ, WINDOW, attribute_window, features, resample, window_at,
+    LOOKAHEAD, N_FEAT, RATE_HZ, Seq30, WINDOW, attribute_window, features, resample, window_at,
 };
 use vision::attributes::StrikeAttributes;
 use vision::strikes::StrikeSpotter;
@@ -33,19 +33,12 @@ fn nearest(t: &[f64], x: f64) -> usize {
     }
 }
 
-/// Run the stage.
-#[allow(clippy::too_many_arguments)]
-pub fn run(
+/// Both fighters' poses on the 30 Hz grid of the whole video and their features per step.
+pub fn sequence(
     frames: &FramesData,
-    det: &DetectData,
     tr: &TrackData,
     gr: &GroupsResult,
-    live: &[bool],
-    rounds: &[RoundSeg],
-    model: &mut StrikeSpotter,
-    mut attributes: Option<&mut StrikeAttributes>,
-    min_usable_share: f32,
-) -> anyhow::Result<StrikesResult> {
+) -> (Seq30, Vec<[[f32; N_FEAT]; 2]>) {
     let n = frames.index.len();
     let poses: Vec<[Option<Pose>; 2]> = (0..n)
         .map(|f| gr.fighter_pose[f].map(|p| (p >= 0).then(|| tr.smooth[p as usize])))
@@ -54,10 +47,28 @@ pub fn run(
     let t1 = frames.t[n - 1] + 1.0 / frames.fps;
     let seq = resample(&frames.t, &poses, t0, t1);
     let feat = features(&seq);
+    (seq, feat)
+}
+
+/// Run the stage on the output of `sequence`.
+#[allow(clippy::too_many_arguments)]
+pub fn run(
+    frames: &FramesData,
+    det: &DetectData,
+    gr: &GroupsResult,
+    seq: &Seq30,
+    feat: &[[[f32; N_FEAT]; 2]],
+    live: &[bool],
+    rounds: &[RoundSeg],
+    model: &mut StrikeSpotter,
+    mut attributes: Option<&mut StrikeAttributes>,
+    min_usable_share: f32,
+) -> anyhow::Result<StrikesResult> {
+    let n = frames.index.len();
     let steps = seq.t.len();
     let mut probs = vec![[[0.0f32; 2]; 2]; steps];
     for (i, p) in probs.iter_mut().enumerate() {
-        *p = model.probs(&window_at(&feat, i))?;
+        *p = model.probs(&window_at(feat, i))?;
     }
     // Usable pose per step and fighter: shoulders plus 10 of 17 points.
     let usable: Vec<[bool; 2]> = seq
@@ -124,7 +135,7 @@ pub fn run(
                 let fb = frames.index[(f + 6).min(n - 1)];
                 let attrs = match attributes.as_deref_mut() {
                     Some(m) => {
-                        let w = attribute_window(&feat, i, g, hand, m.before, m.after);
+                        let w = attribute_window(feat, i, g, hand, m.before, m.after);
                         Some(m.probs(&w)?)
                     }
                     None => None,

@@ -13,6 +13,7 @@ mod groups_stage;
 mod overlay_stage;
 mod pass;
 mod reid_stage;
+mod round_events_stage;
 mod rounds_stage;
 mod stages;
 mod strikes_stage;
@@ -23,6 +24,7 @@ use std::time::Instant;
 use anyhow::{Context, Result, bail};
 use clap::{Parser, Subcommand};
 use domain::events::{Group, Hand};
+use domain::rounds::Pause;
 use domain::strike_attributes::{
     AttributeProbs, ImpactLevel, OUTCOMES, Outcome, Target, Technique, impact_level,
 };
@@ -474,11 +476,19 @@ fn analyze(
         "rounds".into(),
         json!({"count": rounds.rounds.len(), "warnings": round_warnings}),
     );
+    // 30 Hz keypoint features of both fighters (strike-spotter, strike-attributes, round-events)
+    let learned_v = models_toml.version("round-events").ok();
+    let spotter_v = models_toml.version("strike-spotter").ok();
+    let (seq, feat) = if learned_v.is_some() || spotter_v.is_some() {
+        strikes_stage::sequence(&frames, &tr, &gr)
+    } else {
+        Default::default()
+    };
     // strikes (only once a strike-spotter version is configured)
     let mut model_strikes: Vec<domain::events::Strike> = Vec::new();
     let mut model_attrs: Vec<Option<AttributeProbs>> = Vec::new();
     let mut attr_model_id: Option<String> = None;
-    if let Ok(v) = models_toml.version("strike-spotter") {
+    if let Some(v) = spotter_v {
         let m = load(&env.model_dir, "strike-spotter", v)?;
         let mut spotter = vision::strikes::StrikeSpotter::new(&rt, &m, Ep::Cpu)?;
         let mut attributes = match models_toml.version("strike-attributes") {
@@ -497,8 +507,9 @@ fn analyze(
         let r = strikes_stage::run(
             &frames,
             &det,
-            &tr,
             &gr,
+            &seq,
+            &feat,
             &live,
             &rounds.rounds,
             &mut spotter,
@@ -535,7 +546,7 @@ fn analyze(
         rounds.t0,
         &cfg.rounds,
     );
-    let ev = events_stage::run(
+    let mut ev = events_stage::run(
         &frames,
         &det,
         &tr,
@@ -548,8 +559,47 @@ fn analyze(
         &cfg.events,
         &cfg.strike_rules,
     );
+    // Learned clinch, referee break and referee pause replace the rules once `round-events` is
+    // configured; a pause stays `doctor` when the rule saw an extra person during it.
+    let rule_spans = (ev.clinches.len(), ev.breaks.len(), pauses.len());
+    let mut breaks: Vec<(f64, Option<f64>)> = ev.breaks.iter().map(|&t| (t, None)).collect();
+    let mut pauses: Vec<Pause> = pauses;
+    let mut events_method = "rules_v1".to_string();
+    if let Some(v) = learned_v {
+        let m = load(&env.model_dir, "round-events", v)?;
+        let mut model = vision::round_events::RoundEvents::new(&rt, &m, Ep::Cpu)?;
+        let [clinch, brk, pause] = round_events_stage::run(
+            &frames,
+            &det,
+            &gr,
+            &seq,
+            &feat,
+            &live,
+            &rounds.rounds,
+            &mut model,
+        )?;
+        for (s, x) in model_strikes.iter().zip(ev.strikes.iter_mut()) {
+            x.in_clinch = clinch
+                .iter()
+                .any(|c| s.t_video_s >= c.start_s && s.t_video_s <= c.end_s);
+        }
+        ev.clinches = clinch;
+        breaks = brk.iter().map(|b| (b.start_s, Some(b.end_s))).collect();
+        pauses = pause
+            .iter()
+            .map(|p| Pause {
+                start_s: p.start_s,
+                end_s: p.end_s,
+                doctor: pauses
+                    .iter()
+                    .any(|r| r.doctor && r.start_s <= p.end_s && r.end_s >= p.start_s),
+            })
+            .collect();
+        events_method = m.id();
+    }
     stages.insert("events".into(), json!({
-        "clinches": ev.clinches.len(), "referee_breaks": ev.breaks.len(), "knockdowns": ev.knockdowns.len(),
+        "method": events_method, "rule_counts": {"clinches": rule_spans.0, "referee_breaks": rule_spans.1, "referee_pauses": rule_spans.2},
+        "clinches": ev.clinches.len(), "referee_breaks": breaks.len(), "knockdowns": ev.knockdowns.len(),
         "standing_counts": ev.counts.len(), "referee_pauses": pauses.len(),
         "strikes_with_technique": ev.strikes.iter().filter(|x| x.shape.is_some_and(|s| s.technique.is_some())).count(),
         "audio": audio_level.is_some(), "seconds": t.elapsed().as_secs_f64(),
@@ -619,10 +669,10 @@ fn analyze(
             "t_round_s": round.map(|r| c.start_s - r.start_s), "confidence": c.confidence,
         }));
     }
-    for &t in &ev.breaks {
+    for &(t, end) in &breaks {
         let round = round_of(t);
         events.push(json!({
-            "kind": "referee_break", "t_video_s": t, "round": round.map(|r| r.round),
+            "kind": "referee_break", "t_video_s": t, "t_end_s": end, "round": round.map(|r| r.round),
             "t_round_s": round.map(|r| t - r.start_s),
         }));
     }
@@ -744,10 +794,10 @@ fn analyze(
                 text: "UNTERBRECHUNG".into(),
             });
         }
-        for &t in &ev.breaks {
+        for &(t, end) in &breaks {
             event_marks.push(EventMark {
                 start: t,
-                end: t + 1.5,
+                end: end.unwrap_or(t) + 1.5,
                 rank: 1,
                 text: "TRENNEN".into(),
             });
