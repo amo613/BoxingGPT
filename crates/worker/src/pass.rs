@@ -172,9 +172,12 @@ pub fn run(
             .filter(|&i| dets[i].bbox[1] + dets[i].bbox[3] > foot_min)
             .collect();
         // Largest first, but persons cut off by the bottom edge (spectators in
-        // front of a far camera) only after everyone standing fully in the picture.
+        // front of a far camera) only after everyone standing fully in the picture;
+        // a tall cut off person is a close up (a fighter on TV) and keeps its place.
         let bottom = size.1 as f32 * cfg.decode.bottom_cut;
-        let cut = |i: usize| dets[i].bbox[1] + dets[i].bbox[3] > bottom;
+        let close_up = size.1 as f32 * cfg.decode.close_up;
+        let cut =
+            |i: usize| dets[i].bbox[1] + dets[i].bbox[3] > bottom && dets[i].bbox[3] < close_up;
         order.sort_by(|&a, &b| {
             cut(a).cmp(&cut(b)).then(
                 (dets[b].bbox[2] * dets[b].bbox[3]).total_cmp(&(dets[a].bbox[2] * dets[a].bbox[3])),

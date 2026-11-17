@@ -21,6 +21,9 @@ pub struct DecodeCfg {
     pub top_excluded: f32,
     /// A box whose foot point lies below this share of the height is cut off by the bottom edge.
     pub bottom_cut: f32,
+    /// A cut off box at least this share of the height tall is a close up (a fighter on TV), posed
+    /// by size like everyone else; smaller cut off boxes (spectators in front) are posed last.
+    pub close_up: f32,
     /// The person detector runs on every n-th frame; in between, the posed
     /// persons follow boxes around their keypoints of the frame before.
     #[serde(default = "one", skip_serializing_if = "is_one")]
