@@ -103,10 +103,14 @@ def load(ds_path: Path, labels_set: str, split: str | None) -> list[EvRound]:
 
 
 def third_at(ml_data_root: Path, video_id: str, groups_key: str, t: np.ndarray) -> np.ndarray:
-    """Third person values at times `t`, each from the last analysis frame at or before it."""
+    """Third person values at times `t`, each from the last analysis frame at or before it: as written by the
+    worker into the fighter file (`third`), for older fighter files computed from their detection file."""
     f = load_fighters(ml_data_root / "runs" / video_id, groups_key)
-    start, det = detect_for(ml_data_root / "analysis", f.frame_index, f.bbox)
     frames = np.clip(np.searchsorted(f.t, t, side="right") - 1, 0, len(f.t) - 1)
+    z = np.load(ml_data_root / "analysis" / groups_key / "fighters.npz")
+    if "third" in z.files:
+        return z["third"][frames].astype(np.float32)
+    start, det = detect_for(ml_data_root / "analysis", f.frame_index, f.bbox)
     return frame_features(f.bbox, start, det, frames)
 
 
