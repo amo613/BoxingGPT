@@ -24,8 +24,10 @@ def git_info(repo: Path = ROOT) -> tuple[str, bool]:
 
 
 def device() -> torch.device:
-    """Apple GPU (MPS) when available, else CPU."""
-    return torch.device("mps") if torch.backends.mps.is_available() else torch.device("cpu")
+    """Apple GPU (MPS) or Nvidia GPU (CUDA, e.g. on Modal) when available, else CPU."""
+    if torch.backends.mps.is_available():
+        return torch.device("mps")
+    return torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
 
 
 def data_version(dvc_files: list[Path]) -> str:

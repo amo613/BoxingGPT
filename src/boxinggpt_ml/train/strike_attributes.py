@@ -130,8 +130,21 @@ def load(ds_path: Path, attr_set: str, split: str | None, image: bool = False) -
     return rounds, punches
 
 
-def inputs(rounds: list[Round], punches: list[Punch], rng: np.random.Generator | None) -> tuple[np.ndarray, np.ndarray]:
-    """Model input [B, WIN.steps, N_IN] and the striking (fighter, hand) after augmentation."""
+def lead_flags(rounds: list[Round], punches: list[Punch]) -> np.ndarray:
+    """[B, 2] per punch: the punching hand is the lead hand (orthodox: left), the stance at the start is known.
+    Both stay the same when a punch is mirrored (hand and stance swap together)."""
+    out = np.zeros((len(punches), 2), np.float32)
+    for b, p in enumerate(punches):
+        st = int(rounds[p.rd].seq.stance[p.step, p.fighter])
+        if st >= 0:
+            out[b] = (float(p.hand == (0 if st == 0 else 1)), 1.0)
+    return out
+
+
+def inputs(
+    rounds: list[Round], punches: list[Punch], rng: np.random.Generator | None, lead: bool = False
+) -> tuple[np.ndarray, np.ndarray]:
+    """Model input [B, WIN.steps, N_IN (+2 with `lead`)] and the striking (fighter, hand) after augmentation."""
     xy = np.stack([rounds[p.rd].seq.xy[p.step - WIN.before : p.step + WIN.after + 1] for p in punches])
     mask = np.stack([rounds[p.rd].seq.mask[p.step - WIN.before : p.step + WIN.after + 1] for p in punches])
     tgt = np.zeros((len(punches), 2, 4), np.float32)
@@ -157,6 +170,8 @@ def inputs(rounds: list[Round], punches: list[Punch], rng: np.random.Generator |
     onehot = np.zeros((b_n, WIN.steps, 2), np.float32)
     onehot[np.arange(b_n), :, hand] = 1.0
     parts = [own, opp, onehot]
+    if lead:
+        parts.append(np.repeat(lead_flags(rounds, punches)[:, None, :], WIN.steps, axis=1))
     if mot is not None:
         img = mot[0] * mot[1][..., None]
         for g in (fighter, 1 - fighter):
@@ -185,6 +200,9 @@ class NetConfig:
     mirror: bool = False  # mirror right-hand punches inside the net, so the punching arm is always the left one
     geom: bool = False  # add arm geometry of the punching arm (needs mirror): elbow and forearm angle, height, reach
     balanced: bool = False  # weight technique classes by 1 / sqrt(frequency) in the loss (rare uppercuts and overhands)
+    lead: bool = (
+        False  # add whether the punching hand is the lead hand (from the stance) and whether the stance is known
+    )
 
 
 def _mirror_index() -> tuple[list[int], list[float]]:
@@ -221,6 +239,7 @@ class AttributeNet(nn.Module):
         self.readout = cfg.readout
         self.mirror = cfg.mirror
         self.geom = cfg.geom
+        self.lead = cfg.lead
         if cfg.mirror:
             idx, sign = _mirror_index()
             full_idx = idx + [N_FEAT + i for i in idx] + [2 * N_FEAT + 1, 2 * N_FEAT]
@@ -282,7 +301,7 @@ def export(models: list[AttributeNet], rounds: list[Round], punches: list[Punch]
     """ONNX of the ensemble plus golden in- and outputs of three real punches (parity checked)."""
     ens = Ensemble([m.cpu().eval() for m in models]).eval()
     picks = [punches[len(punches) * k // 4] for k in (1, 2, 3)]
-    feeds = [{"x": inputs(rounds, [p], None)[0]} for p in picks]
+    feeds = [{"x": inputs(rounds, [p], None, models[0].lead)[0]} for p in picks]
     torch.onnx.export(
         ens,
         (torch.from_numpy(feeds[0]["x"]),),
@@ -323,7 +342,7 @@ def train(
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     dev = device()
-    model = AttributeNet(N_IN + (N_IMAGE if image else 0), cfg=cfg).to(dev)
+    model = AttributeNet(N_IN + (N_IMAGE if image else 0) + (2 if cfg.lead else 0), cfg=cfg).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=1e-2)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=2e-3, total_steps=steps)
     ce = nn.CrossEntropyLoss(ignore_index=-1)
@@ -340,7 +359,7 @@ def train(
     model.train()
     for _ in range(steps):
         batch = [punches[j] for j in rng.integers(0, len(punches), 128)]
-        x, _ = inputs(rounds, batch, rng)
+        x, _ = inputs(rounds, batch, rng, cfg.lead)
         t, g, o, i = (v.to(dev) for v in labels(batch))
         if cfg.ignore_unknown:
             o = torch.where(o == unknown, torch.full_like(o, -1), o)
@@ -355,7 +374,7 @@ def train(
 
 @torch.no_grad()
 def predict(models: list[AttributeNet], rounds: list[Round], punches: list[Punch]) -> list[np.ndarray]:
-    x, _ = inputs(rounds, punches, None)
+    x, _ = inputs(rounds, punches, None, models[0].lead)
     dev = next(models[0].parameters()).device
     outs = [[torch.softmax(h, dim=1).cpu().numpy() for h in m(torch.from_numpy(x).to(dev))] for m in models]
     return [np.mean([o[k] for o in outs], axis=0) for k in range(4)]
@@ -453,11 +472,19 @@ def main() -> None:
         "--geom", action="store_true", help="arm geometry of the punching arm as extra inputs (with --mirror)"
     )
     ap.add_argument("--balanced", action="store_true", help="class weights for technique")
+    ap.add_argument("--lead", action="store_true", help="whether the punching hand leads (from the stance) as input")
     args = ap.parse_args()
     image = args.image == "dino"
     set_window(args.before, args.after)
     cfg = NetConfig(
-        args.channels, tuple(args.dilations), args.readout, args.ignore_unknown, args.mirror, args.geom, args.balanced
+        args.channels,
+        tuple(args.dilations),
+        args.readout,
+        args.ignore_unknown,
+        args.mirror,
+        args.geom,
+        args.balanced,
+        args.lead,
     )
     if args.oof is not None:
         oof(args.dataset, args.attr_set, args.oof, args.seeds[0], args.steps, image)
