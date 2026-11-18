@@ -6,6 +6,6 @@ pose = 6
 shot-boundary = 1
 strike-spotter = 3
 strike-attributes = 4
-round-events = 1
+round-events = 2
 person-reid = 3
 gong-detector = 1
