@@ -18,6 +18,8 @@ pub struct StrikeAttributes {
     pub before: usize,
     /// Steps after the start in the window.
     pub after: usize,
+    /// The model also wants `lead_flags` on every step (`params.lead`).
+    pub lead: bool,
 }
 
 impl StrikeAttributes {
@@ -31,15 +33,19 @@ impl StrikeAttributes {
         };
         let before = get("before_steps")? as usize;
         let after = get("after_steps")? as usize;
+        let lead = p.get("lead").is_some_and(|v| *v > 0.5);
+        let width = ATTR_WIDTH + if lead { 2 } else { 0 };
         Ok(Self {
             session: rt.session(model, ep, 1)?,
-            input: Array3::zeros((1, before + after + 1, ATTR_WIDTH)),
+            input: Array3::zeros((1, before + after + 1, width)),
             before,
             after,
+            lead,
         })
     }
 
-    /// Class probabilities for one flattened window of `attribute_window`.
+    /// Class probabilities for one flattened window of `attribute_window` (with `lead`: plus
+    /// `lead_flags` on every step, see `with_extra`).
     pub fn probs(&mut self, window: &[f32]) -> Result<AttributeProbs, VisionError> {
         let slice = self
             .input

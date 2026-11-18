@@ -7,7 +7,8 @@ use domain::pose::Pose;
 use domain::rounds::RoundSeg;
 use domain::strike_attributes::AttributeProbs;
 use domain::strike_features::{
-    LOOKAHEAD, N_FEAT, RATE_HZ, Seq30, WINDOW, attribute_window, features, resample, window_at,
+    ATTR_WIDTH, LOOKAHEAD, N_FEAT, RATE_HZ, Seq30, WINDOW, attribute_window, features, lead_flags,
+    resample, window_at, with_extra,
 };
 use vision::attributes::StrikeAttributes;
 use vision::strikes::StrikeSpotter;
@@ -135,7 +136,17 @@ pub fn run(
                 let fb = frames.index[(f + 6).min(n - 1)];
                 let attrs = match attributes.as_deref_mut() {
                     Some(m) => {
-                        let w = attribute_window(feat, i, g, hand, m.before, m.after);
+                        let mut w = attribute_window(feat, i, g, hand, m.before, m.after);
+                        if m.lead {
+                            // Stance of the last analysis frame at or before the step (as the
+                            // 30 Hz resampling of the workbench takes it).
+                            let fl = frames
+                                .t
+                                .partition_point(|&v| v <= seq.t[i])
+                                .saturating_sub(1)
+                                .min(n - 1);
+                            w = with_extra(&w, ATTR_WIDTH, &lead_flags(gr.stance[fl][g], hand));
+                        }
                         Some(m.probs(&w)?)
                     }
                     None => None,

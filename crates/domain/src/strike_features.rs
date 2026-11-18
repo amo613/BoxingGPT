@@ -224,10 +224,41 @@ pub fn attribute_window(
     w
 }
 
+/// The two extra inputs of `strike-attributes` with `params.lead`: whether the punching hand
+/// (0 left, 1 right) is the lead hand for `stance` (0 orthodox: the left leads, 1 southpaw),
+/// and whether the stance is known (-1 unknown). Both stay when a punch is mirrored.
+pub fn lead_flags(stance: i8, hand: usize) -> [f32; 2] {
+    if stance < 0 {
+        return [0.0, 0.0];
+    }
+    let lead = usize::from(stance != 0);
+    [if hand == lead { 1.0 } else { 0.0 }, 1.0]
+}
+
+/// `window` (steps of `width` values) with `extra` appended to every step.
+pub fn with_extra(window: &[f32], width: usize, extra: &[f32]) -> Vec<f32> {
+    let mut out = Vec::with_capacity(window.len() / width.max(1) * (width + extra.len()));
+    for step in window.chunks_exact(width) {
+        out.extend_from_slice(step);
+        out.extend_from_slice(extra);
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use ndarray::{Array3, Array4};
+
+    #[test]
+    fn lead_flags_follow_the_stance() {
+        assert_eq!(lead_flags(0, 0), [1.0, 1.0]); // orthodox, left hand leads
+        assert_eq!(lead_flags(0, 1), [0.0, 1.0]);
+        assert_eq!(lead_flags(1, 1), [1.0, 1.0]); // southpaw, right hand leads
+        assert_eq!(lead_flags(-1, 0), [0.0, 0.0]);
+        let w = with_extra(&[1.0, 2.0, 3.0, 4.0], 2, &[9.0, 8.0]);
+        assert_eq!(w, vec![1.0, 2.0, 9.0, 8.0, 3.0, 4.0, 9.0, 8.0]);
+    }
 
     #[test]
     fn attribute_window_puts_striker_first_and_stays_inside() {
