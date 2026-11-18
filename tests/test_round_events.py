@@ -43,3 +43,20 @@ def test_swap_twice_is_identity_and_mirrors_along() -> None:
     x[..., PRESENT] = 1.0
     assert torch.allclose(swap_fighters(swap_fighters(x)), x)
     assert torch.allclose(swap_fighters(x)[..., ALONG], 1.0 - x[..., ALONG])
+
+
+def test_lead_flags_match_the_worker() -> None:
+    """Same cases as `domain::strike_features::lead_flags` in the backend."""
+    from types import SimpleNamespace
+
+    from boxinggpt_ml.train.strike_attributes import lead_flags
+
+    def flags(stance: int, hand: int) -> list[float]:
+        rd = SimpleNamespace(seq=SimpleNamespace(stance=np.array([[stance, stance]])))
+        p = SimpleNamespace(rd=0, step=0, fighter=0, hand=hand)
+        return lead_flags([rd], [p])[0].tolist()  # type: ignore[list-item]
+
+    assert flags(0, 0) == [1.0, 1.0]
+    assert flags(0, 1) == [0.0, 1.0]
+    assert flags(1, 1) == [1.0, 1.0]
+    assert flags(-1, 0) == [0.0, 0.0]

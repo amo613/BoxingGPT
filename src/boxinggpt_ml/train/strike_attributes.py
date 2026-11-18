@@ -461,6 +461,11 @@ def main() -> None:
         help="attribute sets whose test labels are measured (default: --attr-set), to compare on the same labels",
     )
     ap.add_argument("--register", action="store_true", help="log to MLflow, export ONNX and register a version")
+    ap.add_argument(
+        "--models-from",
+        type=Path,
+        help="with --register: the trained weights of each seed (seed_<n>.pt, e.g. from Modal)",
+    )
     ap.add_argument("--before", type=int, default=WIN.before, help="window steps before the start (30 Hz)")
     ap.add_argument("--after", type=int, default=WIN.after, help="window steps after the start (30 Hz)")
     ap.add_argument("--channels", type=int, default=64)
@@ -513,7 +518,11 @@ def main() -> None:
         "net": json.dumps(cfg.__dict__),
     }
     with start_run("strike-attributes", "strike-attributes-v1", params, data_version(dvc_files)) as run:
-        models = [train(tr_rounds, tr, s, args.steps, image, cfg) for s in args.seeds]
+        if args.models_from is not None:
+            models = [load_weights(args.models_from / f"seed_{s}.pt", image, cfg) for s in args.seeds]
+            mlflow.log_param("trained_on", "modal")
+        else:
+            models = [train(tr_rounds, tr, s, args.steps, image, cfg) for s in args.seeds]
         te_rounds, te = load(args.dataset, args.attr_set, "test", image)
         result = evaluate(predict(models, te_rounds, te), te)
         mlflow.log_metrics({f"test_{k}": v for k, v in result.items() if np.isfinite(v)})
@@ -540,7 +549,12 @@ def main() -> None:
                 opset=OPSET,
                 preprocessing={
                     "window_s": WIN.steps / 30.0,
-                    "params": {"rate_hz": 30.0, "before_steps": float(WIN.before), "after_steps": float(WIN.after)},
+                    "params": {
+                        "rate_hz": 30.0,
+                        "before_steps": float(WIN.before),
+                        "after_steps": float(WIN.after),
+                        "lead": float(cfg.lead),
+                    },
                 },
             )
             write_manifest(d / "model.json", manifest)
@@ -549,6 +563,13 @@ def main() -> None:
             if got != version:
                 raise SystemExit(f"registry gave version {got}, expected {version}")
         print(f"registered strike-attributes version {version} (run {run.info.run_id})", flush=True)
+
+
+def load_weights(path: Path, image: bool, cfg: NetConfig) -> AttributeNet:
+    """A net trained elsewhere (state dict of `train`), for registering it here."""
+    model = AttributeNet(N_IN + (N_IMAGE if image else 0) + (2 if cfg.lead else 0), cfg=cfg)
+    model.load_state_dict(torch.load(path, map_location="cpu"))
+    return model.to(device()).eval()
 
 
 def oof(ds_path: Path, attr_set: str, out: Path, seed: int, steps: int, image: bool) -> None:
