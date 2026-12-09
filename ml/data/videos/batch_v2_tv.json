@@ -1,0 +1,74 @@
+[
+  {
+    "bout_video_id": "02dd32b7-242f-4658-86b5-5c9928ce55b9",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/02dd32b7-242f-4658-86b5-5c9928ce55b9/source.mp4",
+    "media_sha256": "23e69c64c11b8176e8ca76b4fe9b2efd3a66378e0be3ac102ad23ea22c6ddb81",
+    "url": "https://www.youtube.com/watch?v=SdyeBSX1GFA",
+    "title": "Hamzah Sheeraz vs Simon Zachenhuber | FULL FIGHT",
+    "channel": "Ring Magazine",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 3940.1,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Simon Zachenhuber",
+        "source": "germany_pro",
+        "boxer_id": "835207",
+        "stance": "southpaw"
+      },
+      {
+        "name": "Hamzah Sheeraz",
+        "source": "unmatched",
+        "boxer_id": "808683",
+        "stance": "orthodox"
+      }
+    ],
+    "bout": {
+      "date": "2026-07-25",
+      "scheduled_rounds": 12,
+      "round_length_s": 180,
+      "result": "L-MD 12/12 (Simon Zachenhuber)",
+      "location": "Jeddah, Jeddah Superdome"
+    },
+    "notes": "DAZN/Ring-Magazine-Übertragung (WBO-Supermittelgewicht-WM) aus dem Jeddah Superdome, 1080p 25 fps. Lange Vorberichte und Einmärsche, R1 beginnt ca. 10:13; Rundenuhr unten links ('2:43  1 of 12'), Pausen ca. 60 s mit Ecken und Grafiken (z. B. 'SHEERAZ CORNER'). Alle 12 Runden, Urteil am Ende. Zachenhuber Linksausleger, weiße Hose mit Aufschrift 'SIMON' und rotem Rand; Sheeraz Rechtsausleger, gelb-goldene Hose, rote Handschuhe. Blauer Ringboden mit Werbung."
+  },
+  {
+    "bout_video_id": "6ef5d89d-ac7a-4b7c-ad1a-473d0f5cb921",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/6ef5d89d-ac7a-4b7c-ad1a-473d0f5cb921/source.mp4",
+    "media_sha256": "e268f2a8ba8baebd9986d9124289737851eff385f8425e3f37046a9a0ab5ce38",
+    "url": "https://www.youtube.com/watch?v=jcnKZVZ37Ko",
+    "title": "FULL FIGHT: Abass Baraou vs Macaulay McGowan | Wasserman Boxing",
+    "channel": "Wasserman Boxing",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 3089.3,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Abass Baraou",
+        "source": "germany_pro",
+        "boxer_id": "832215",
+        "stance": "orthodox"
+      },
+      {
+        "name": "Macaulay McGowan",
+        "source": "unmatched",
+        "boxer_id": "686695",
+        "stance": "orthodox"
+      }
+    ],
+    "bout": {
+      "date": "2024-06-14",
+      "scheduled_rounds": 12,
+      "round_length_s": 180,
+      "result": "W-UD 12/12 (Abass Baraou)",
+      "location": "Lancashire, Bolton, Bolton Whites Hotel (De Vere Whites)"
+    },
+    "notes": "Wasserman Boxing auf Channel 5 (Logo '5' auf dem Ringboden), Bolton, roter Ladbrokes-Ringboden, 1080p 25 fps. Video beginnt direkt mit dem Kampf: R1 läuft ab ca. 0:02 (Gong vermutlich knapp abgeschnitten). Danach Rhythmus ca. 240 s je Runde plus Pause: R2 ca. 4:00, R3 ca. 8:00, R4 ca. 12:00. Pausen ca. 60 s vollständig mit Ecken (Team Abass in weinroten Shirts). Keine Rundenuhr eingeblendet. Baraou: weiße Hose mit weinrotem Bund 'ABASS'/'AB', blaue Handschuhe. McGowan: goldbraune Hose 'ALBIE'/'FLORENCE', rote Handschuhe. Beide Rechtsausleger. Alle 12 Runden, Urteil am Ende."
+  }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "bout_video_id": "1aee5404-dd13-476d-8159-854556166e57",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/1aee5404-dd13-476d-8159-854556166e57/source.mp4",
+    "media_sha256": "00ea32f20013b4851f6c0516302d855a3396f666870399e328b4820f6d722fbb",
+    "url": "https://www.youtube.com/watch?v=85or3aO2oBA",
+    "title": "Marie Bachmaier vs Anika Scheuermann",
+    "channel": "Gerhard Heubusch",
+    "width": 1920,
+    "height": 1080,
+    "fps": 29.97,
+    "duration_s": 518.034,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Marie Bachmaier",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Anika Scheuermann",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2014-08-30",
+      "scheduled_rounds": 3,
+      "round_length_s": 120,
+      "result": null,
+      "location": "Weißenburg in Bayern (Deutsche Meisterschaften der Frauen, weibl. Jugend und Juniorinnen)"
+    },
+    "cut": {
+      "from_s": 150,
+      "to_s": 668
+    },
+    "notes": "Deutsche Meisterschaften der Frauen 2014 in Weißenburg, Finale Bantamgewicht bis 51 kg der Juniorinnen, Frauen. Kamera fest auf Stativ erhöht hinter dem Kampfrichtertisch, ganzer Ring im Bild ohne Schnitte und ohne Zoom, Kämpferinnen eher klein (rote und blaue Kleidung, Kopfschutz). Runden zu 2 Minuten: R1 ca. 0:20, R2 ca. 3:10, R3 ca. 6:10, Ende R3 ca. 8:08, Pausen vollständig im Bild. Kampfrichterinnen sitzen im Vordergrund vor dem Ring."
+  },
+  {
+    "bout_video_id": "565cf5d5-7ab6-429e-b23a-2b3b4d43a3e4",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/565cf5d5-7ab6-429e-b23a-2b3b4d43a3e4/source.mp4",
+    "media_sha256": "1e9c280ab3e82db3631702b892b7af295f8b7cc6292464ff669d1d7df0cb6928",
+    "url": "https://www.youtube.com/watch?v=WBkSYMw0RTA",
+    "title": "Boxen * Dortmunder BS * 27.04.2019 * Ilayda Kocak BC Warendorf vs. Sara Suna Köksal BC Warendorf",
+    "channel": "Der Parteilose Preuße",
+    "width": 1280,
+    "height": 720,
+    "fps": 29.97,
+    "duration_s": 512.115,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Ilayda Kocak",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Sara Suna Köksal",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2019-04-27",
+      "scheduled_rounds": 3,
+      "round_length_s": 120,
+      "result": null,
+      "location": "Dortmund, Turnhalle der Tremonia-Schule (Westparkboxen, Dortmunder Boxsport 20/50)"
+    },
+    "cut": {
+      "from_s": 70,
+      "to_s": 582
+    },
+    "notes": "Vereinsveranstaltung Westparkboxen des Dortmunder Boxsport 20/50 am 27.04.2019, Frauen, Gewichtsklasse unbekannt; Ilayda Kocak rote Ecke, Sara Suna Köksal blaue Ecke (beide BC Warendorf). Eine Kamera leicht erhöht hinter dem Kampfrichtertisch, ganzer Ring im Bild, keine Schnitte, nur leichte Schwenks; Betreuer der roten Ecke und Zuschauerköpfe verdecken zeitweise den Vordergrund. Runden zu 2 Minuten: R1 ca. 0:25, R2 ca. 3:10, R3 ca. 6:10, Ende R3 ca. 8:12, Pausen vollständig. Vor dem Schnitt standen eingeblendete Namen und Kampfrichter, nach dem Schnitt die Siegerinnen-Einblendung."
+  },
+  {
+    "bout_video_id": "77175b1f-678f-4a05-9f72-5bb791e53216",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/77175b1f-678f-4a05-9f72-5bb791e53216/source.mp4",
+    "media_sha256": "98f76ea2588eee5d1c705c73ffc3ab70deaefdedea3a33b822c647e188b9d627",
+    "url": "https://www.youtube.com/watch?v=gEQfYC7BI8g",
+    "title": "Cecilie Aga Nm Gull Boksing 26.11.2011",
+    "channel": "Cecilie Aga",
+    "width": 1280,
+    "height": 720,
+    "fps": 25.0,
+    "duration_s": 432.04,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Cecilie Aga",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "unbekannt (Gegnerin)",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2011-11-26",
+      "scheduled_rounds": 3,
+      "round_length_s": null,
+      "result": null,
+      "location": "Norwegen (NM i boksing 2011)"
+    },
+    "cut": {
+      "from_s": 0,
+      "to_s": 432
+    },
+    "notes": "Norwegische Meisterschaft (NM) im Boxen 2011, Finalkampf von Cecilie Aga (laut Titel Gold), Frauen, Gewichtsklasse und Gegnerin unbekannt. Eine Kamera erhöht schräg über einer Ringecke, ganzer Ring im Bild, keine Schnitte; nur in den ersten ca. 10 s etwas näher gezoomt, ein Eckpfosten steht vorn links im Bild. Eine Kämpferin rot (rotes Trikot, roter Kopfschutz), die andere schwarzes Trikot mit blauem Kopfschutz; welche Cecilie Aga ist, ist nicht sicher. Runden kürzer als 2 Minuten (wohl 1:30 plus Unterbrechungen): R1 ca. 0:11, R2 ca. 2:52, R3 ca. 5:17, Ende R3 ca. 6:52, Video beginnt direkt mit der Ringmitte vor R1."
+  },
+  {
+    "bout_video_id": "fdb8bb28-8a53-46d5-b813-9f8dec04bef8",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/fdb8bb28-8a53-46d5-b813-9f8dec04bef8/source.mp4",
+    "media_sha256": "4b98133c04ff35008610ca40e0c88686c16b99e2d53d9a8b401fca79508fb5df",
+    "url": "https://www.youtube.com/watch?v=xXTZ2qZF_zg",
+    "title": "Zuzanna Skalimowska vs Wiktoria Pacholczyk",
+    "channel": "Boks",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "duration_s": 718.033,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Zuzanna Skalimowska",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Wiktoria Pacholczyk",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": null,
+      "location": "Ostrowiec Świętokrzyski, Polen (XXXIII Mistrzostwa Polski Juniorów / XXV MP Juniorek, Ring B)"
+    },
+    "cut": {
+      "from_s": 0,
+      "to_s": 718
+    },
+    "notes": "Polnische Meisterschaft der Juniorinnen 2026 in Ostrowiec Świętokrzyski (26.09. bis 02.10.2026), Ring B, Kampf 65, Frauen (Juniorinnen) 70 kg; Zuzanna Skalimowska (PDL) rote Ecke, Wiktoria Pacholczyk (WLP) blaue Ecke. Eine feste Kamera erhöht vor dem Ring, ganzer Ring gut im Bild, keine Schnitte; eingeblendete Namensleiste unten und Ringkennung oben links. Runden zu 3 Minuten: R1 ca. 0:02 (Video beginnt erst kurz vor dem Gong), R2 ca. 4:02, R3 ca. 8:11, Ende R3 ca. 11:38; R2 und R3 durch Unterbrechungen etwas länger. Pausen vollständig im Bild."
+  }
+]

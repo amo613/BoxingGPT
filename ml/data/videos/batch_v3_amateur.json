@@ -1,0 +1,722 @@
+[
+ {
+  "bout_video_id": "33f14098-9b33-4b79-a481-e9348e2d21f7",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/33f14098-9b33-4b79-a481-e9348e2d21f7/source.mp4",
+  "media_sha256": "a66c9724e6cf41f7d9d40dea9896a9fe931f54617710999e476f05ceec72db18",
+  "url": "https://www.youtube.com/watch?v=8PBEFWpj2NI",
+  "title": "Dmytro Moruzhenko Elite 62kg rot Ecke BCRvsKourosh Zadeh bl. Ecke FSV Prenzlau Henningsdorf 07.12.24",
+  "channel": "Holger Redtel",
+  "width": 1920,
+  "height": 1080,
+  "fps": 29.97,
+  "duration_s": 855.5,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Dmytro Moruzhenko",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   },
+   {
+    "name": "Kourosh Zadeh",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": "2024-12-07",
+   "scheduled_rounds": 3,
+   "round_length_s": 180,
+   "result": null,
+   "location": "Brandenburg, Hennigsdorf (Steinbrecher BC Germendorf)"
+  },
+  "notes": "Elite 62 kg, Veranstaltung Steinbrecher BC in Hennigsdorf am 07.12.2024. Handy fest auf Stativ an der Ringseite (Hallenboden), ganzer Ring im Bild, keine Schnitte; Zuschauer und Fotografen stehen zeitweise im Vordergrund, die Kämpfer bleiben meist über ihnen sichtbar. Einmarsch mit Lichtshow 0:00 bis ca. 1:30. R1 beginnt ca. 1:45, Pause 1 ca. 4:45 bis 5:40 (Rundenkarten '2' bei ca. 5:18), R2 ca. 5:40 bis 8:40, Pause 2 ca. 8:40 bis 9:45, R3 ca. 9:45 bis 12:45, danach Urteil. Pausen vollständig, nicht geschnitten. Moruzhenko rote Ecke (Boxclub Redtel), rechts im Bild: rotes Trikot, rote Hose. Zadeh blaue Ecke (FSV Prenzlau): schwarzes Trikot, schwarze Hose, blaue Handschuhe. Kein Kopfschutz. Auslage nicht sicher erkannt. Keiner der beiden in den Daten."
+ },
+ {
+  "bout_video_id": "b9fb65b8-4906-47ae-8284-45ea804d0d9c",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/b9fb65b8-4906-47ae-8284-45ea804d0d9c/source.mp4",
+  "media_sha256": "a791647d4514624d71a399ac26a6707dcbd9ea7c9fa13a9b22ac8dac0984cf2a",
+  "url": "https://www.youtube.com/watch?v=l9KzbE6u8DQ",
+  "title": "Sascha Stoika Jug 70kg rot Ecke BCRvs.Oliver Kowalski bl. Ecke Steinbrecher BC -Henningsdorf 7.12.24",
+  "channel": "Holger Redtel",
+  "width": 1920,
+  "height": 1080,
+  "fps": 29.97,
+  "duration_s": 917.7,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Sascha Stoika",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   },
+   {
+    "name": "Oliver Kowalski",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": "2024-12-07",
+   "scheduled_rounds": 3,
+   "round_length_s": 180,
+   "result": null,
+   "location": "Brandenburg, Hennigsdorf (Steinbrecher BC Germendorf)"
+  },
+  "notes": "Jugend 70 kg, gleiche Veranstaltung wie Moruzhenko gegen Zadeh (Hennigsdorf, 07.12.2024), Handy auf Stativ an der Ringseite, ganzer Ring im Bild, keine Schnitte. In den Pausen wird die Kamera kurz neu ausgerichtet (Bildausschnitt bei ca. 10:15 bis 10:45 etwas anders), in den Runden fest. Zuschauer und Fotografen zeitweise im Vordergrund. Einmarsch 0:00 bis ca. 1:30, Vorstellung im Ring bis ca. 2:50. R1 beginnt ca. 2:55, Pause 1 ca. 6:00 bis 7:00 (Rundenkarten '2' bei ca. 6:20), R2 ca. 7:00 bis 10:00, Pause 2 ca. 10:00 bis 11:00, R3 ca. 11:00 bis 14:00, danach Urteil bis Videoende. Pausen vollständig. Stoika rote Ecke (Boxclub Redtel): rotes Trikot, rote Hose, roter Kopfschutz. Kowalski blaue Ecke (Steinbrecher BC): schwarzes Trikot, schwarze Hose, blauer Kopfschutz, blaue Handschuhe. Auslage nicht sicher erkannt. Keiner der beiden in den Daten."
+ },
+ {
+  "bout_video_id": "13458f93-b564-4e19-bf52-e5e6c74c5bf1",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/13458f93-b564-4e19-bf52-e5e6c74c5bf1/source.mp4",
+  "media_sha256": "91eae9e922e22300c860674e6a80232be52abf769ac3cc15b086e0474bce1d39",
+  "url": "https://www.youtube.com/watch?v=cKRNPdR40Iw",
+  "title": "Joshua Lederhofer vs  Sulaiman Aslani  (-80Kg)",
+  "channel": "Alois Kraus",
+  "width": 1920,
+  "height": 1080,
+  "fps": 23.976,
+  "duration_s": 694.8,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Sulaiman Aslani",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   },
+   {
+    "name": "Joshua Lederhofer",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": "2025-11-09",
+   "scheduled_rounds": 3,
+   "round_length_s": 180,
+   "result": "W-PTS (Sulaiman Aslani)",
+   "location": "Bayern, Nürnberg (Bayerische Meisterschaft 2025, Finale -80 kg)"
+  },
+  "notes": "Bayerische Meisterschaft 09.11.2025 in Nürnberg, Finale bis 80 kg (laut Beschreibung gewinnt Aslani nach Punkten). Gleiche feste erhöhte Tribünenkamera wie die Alois-Kraus-Videos in start_v1 (Banner 1. FC Nürnberg), ganzer Ring schräg von oben, Kämpfer eher klein (ca. 200 bis 250 px hoch). R1 läuft ab ca. 0:01 (Video beginnt mit dem Rundenstart), Pause 1 ca. 3:20 bis 4:10 vollständig sichtbar (Kämpfer sitzen in den Ecken), R2 ca. 4:10 bis 7:37, dann harter Schnitt: Pause 2 vom Uploader herausgeschnitten, R3 beginnt direkt nach dem Schnitt bei 7:37 und läuft bis ca. 10:40, danach Urteil bis Videoende. Rote Ecke rechts hinten: rotes Trikot, rote Hose, rote Handschuhe, kurze dunkle Haare. Blaue Ecke links vorne: weiß-blaues Trikot, blaue Hose, blaue Handschuhe, Vollbart. Welcher Name zu welcher Ecke gehört, steht nicht im Titel. Kein Kopfschutz. Auslage nicht sicher erkannt. Keiner der beiden in den Daten."
+ },
+ {
+  "bout_video_id": "320b4c27-d4d9-47de-92a7-885ccf7fad8c",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/320b4c27-d4d9-47de-92a7-885ccf7fad8c/source.mp4",
+  "media_sha256": "95f4fc856476cd13e9d06859bcde4fca7587c6dd08fd740f5c0e01e421366302",
+  "url": "https://www.youtube.com/watch?v=Tr1iGo4CTwI",
+  "title": "Schweinfurt Kampf 29",
+  "channel": "Media VDB",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "duration_s": 812.8,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Aziz Qadiri",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   },
+   {
+    "name": "Fabio Klose",
+    "source": "germany_amateur",
+    "boxer_id": "1472625",
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": null,
+   "scheduled_rounds": 3,
+   "round_length_s": 180,
+   "result": "W-UD 3:0 (Aziz Qadiri)",
+   "location": "Bayern, Schweinfurt"
+  },
+  "notes": "Schweinfurt Boxen, Kampf 29, Ring 1, Livestream-Aufzeichnung (Upload 2026-03-04), gleiche erhöhte Kamera wie Schweinfurt Kampf 13, 26 und 30 aus batch_v2: Totale über den ganzen Ring in den Runden, keine Schnitte; in Pause 1 zoomt die Kamera auf die rote Ecke, in Pause 2 schwenkt sie kurz auf eine andere Totale. Titelkarte 0:00 bis ca. 0:05, Namensleiste mit Punktwertung unten, Ergebniskarte am Ende (Qadiri einstimmig, Rot). R1 ca. 0:20 bis 3:55, Pause 1 ca. 3:55 bis 4:45, R2 ca. 4:45 bis 7:55, Pause 2 ca. 7:55 bis 8:45, R3 ca. 8:45 bis 11:50, danach Urteil. Qadiri rote Ecke (Stallion Gym Stuttgart, 70,0 kg): ohne Trikot (Oberkörper frei), rote Hose mit weißem Bund, rote Handschuhe, dunkle Haare. Klose blaue Ecke (NewLevel Schweinfurt, 68,0 kg): ohne Trikot, blaue Hose, blaue Handschuhe, helle kurze Haare. Kein Kopfschutz. Klasse Halbmittelgewicht (M70kg). Auslage nicht sicher erkannt. Klose ist in germany_amateur (ohne Kampfliste; als Gegner von Robert Ellwanger 2026-03-28 Markt Erlbach geführt), dieser Kampf steht nicht in den Daten; Qadiri nicht in den Daten."
+ },
+ {
+  "bout_video_id": "3756d99a-7797-4f22-9ede-7dff00a7173c",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/3756d99a-7797-4f22-9ede-7dff00a7173c/source.mp4",
+  "media_sha256": "b8de4775a7f1441be1062ffe9ebf1a2309fc3b8fed3623a794cdcf62e2c01332",
+  "url": "https://www.youtube.com/watch?v=xjo7afJw9ZQ",
+  "title": "Schweinfurt Kampf 27",
+  "channel": "Media VDB",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "duration_s": 789.7,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Hakan Graf",
+    "source": "germany_amateur",
+    "boxer_id": "1479268",
+    "stance": null
+   },
+   {
+    "name": "Yassir Asrari",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": null,
+   "scheduled_rounds": 3,
+   "round_length_s": 180,
+   "result": "W-SD 2:1 (Hakan Graf)",
+   "location": "Bayern, Schweinfurt"
+  },
+  "notes": "Schweinfurt Boxen, Kampf 27, Ring 1, Livestream-Aufzeichnung (Upload 2026-03-04), gleiche erhöhte Kamera wie Kampf 29 und batch_v2 (Kampf 13, 26, 30): in den Runden feste Totale über den ganzen Ring, keine Schnitte; Pause 1 zoomt die Kamera auf die rote Ecke, Pause 2 schwenkt sie auf die blaue Ecke. Titelkarte 0:00 bis ca. 0:05, kurz Info-Box von Asrari bis ca. 0:50, Namensleiste unten, Ergebniskarte am Ende. R1 ca. 0:15 bis 3:25, Pause 1 ca. 3:25 bis 4:15, R2 ca. 4:15 bis 7:55, Pause 2 ca. 7:55 bis 8:45, R3 ca. 8:45 bis 11:50, danach Urteil (Graf 2:1, Wertung 30-27, 28-29, 30-27). Graf rote Ecke (DammPower Bad Homburg, 68,0 kg): schwarzes Trägershirt mit rotem Rand, rote Hose, rote Handschuhe, rote Schuhe. Asrari blaue Ecke (ETSV Bamberg, 66,0 kg): schwarzes Trägershirt mit Aufdruck, schwarze Hose mit weißen Streifen, blaue Handschuhe. Kein Kopfschutz. Klasse Halbmittelgewicht (M70kg). Auslage nicht sicher erkannt. Graf ist in germany_amateur (eine Kampfeintragung: W-UD gegen Abdul Fahim Azizi, Oberthulba 2026-07-11), dieser Kampf steht nicht in seiner Liste; Asrari nicht in den Daten."
+ },
+ {
+  "bout_video_id": "5a94a0fe-6a09-4ba0-a0db-df0c7542e7d2",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/5a94a0fe-6a09-4ba0-a0db-df0c7542e7d2/source.mp4",
+  "media_sha256": "7f01e8326b45b5d10f2ff32e8a7c0e5c3682f6495d6f9be58d33dd89625721c2",
+  "url": "https://www.youtube.com/watch?v=Ek1hxSj7-ek",
+  "title": "Anny Schulze Boxclub Redtel rot vs. Mara Eichhorn blau Schwerin",
+  "channel": "Holger Redtel",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "duration_s": 567.6,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Anny Schulze",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   },
+   {
+    "name": "Mara Eichhorn",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": "2024-09-14",
+   "scheduled_rounds": 3,
+   "round_length_s": 120,
+   "result": null,
+   "location": "Brandenburg, Perleberg (Vergleichskampf, Freiluftring)"
+  },
+  "notes": "Frauen/Juniorinnen, Vergleichskampf am 14.09.2024 in Perleberg (Freiluftring unter Plane). Handy fest an der Ringseite, ganzer Ring im Bild, keine Schnitte; Bildausschnitt verschiebt sich nur minimal (z. B. ca. 7:00 und 9:00). Rundenlänge 2 Minuten. Vorstellung bis ca. 1:15, R1 ca. 1:20 bis 3:20, Pause 1 ca. 3:20 bis 4:15 vollständig (Trainer in der blauen Ecke), R2 ca. 4:15 bis 6:10, Pause 2 ca. 6:10 bis 7:05 vollständig, R3 ca. 7:05 bis 9:05, danach Urteil bis Videoende (Ergebnis nicht lesbar). Schulze rote Ecke (Boxclub Redtel), links im Bild: rotes langärmliges Oberteil, rote Hose, roter Kopfschutz, rote Handschuhe. Eichhorn blaue Ecke (Schwerin): blaues Trikot mit weißer Vereinsaufschrift, blaue Hose, blauer Kopfschutz, blaue Handschuhe. Auslage nicht sicher erkannt. Daten enthalten keine Frauen."
+ },
+ {
+  "bout_video_id": "6d9eeefa-f0ce-4afb-847c-871f275c8ea4",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/6d9eeefa-f0ce-4afb-847c-871f275c8ea4/source.mp4",
+  "media_sha256": "9fa4a7fb8d439f6f0606af3105d939723bc60ae7449c4b791cd21761873ca47c",
+  "url": "https://www.youtube.com/watch?v=Srz7U-veBCo",
+  "title": "Markt Erlbach Kampf 21",
+  "channel": "Media VDB",
+  "width": 1920,
+  "height": 1080,
+  "fps": 25.0,
+  "duration_s": 957.8,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Robert Ellwanger",
+    "source": "germany_amateur",
+    "boxer_id": "1472624",
+    "stance": null
+   },
+   {
+    "name": "Fabio Klose",
+    "source": "germany_amateur",
+    "boxer_id": "1472625",
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": "2026-03-28",
+   "scheduled_rounds": 3,
+   "round_length_s": 180,
+   "result": "W-SD 3/3 (Robert Ellwanger)",
+   "location": "Bayern, Markt Erlbach (Rangauhalle)"
+  },
+  "notes": "Markt Erlbach Kampf 21, Ring 1, Livestream-Aufzeichnung (Upload 2026-04-26), gleiche feste erhöhte Tribünenkamera wie Markt Erlbach Kampf 08, 10, 17 und 24 in start_v1: ganzer Ring schräg von oben, keine Schnitte, Kamera fest auch in den Pausen. Titelkarte 0:00 bis ca. 0:05; die Einblendungen sind anfangs falsch (Infobox 'Walid Hanano' bei ca. 0:20, 'Kein aktiver Kampf' bis ca. 9:20, dann Infobox Klose und ab ca. 9:20 Namensleiste Ellwanger gegen Klose), das Bild selbst ist durchgehend der Kampf. Vorbereitung im Ring bis ca. 3:30, R1 ca. 3:35 bis 6:40, Pause 1 ca. 6:40 bis 7:35, R2 ca. 7:35 bis 10:40, Pause 2 ca. 10:40 bis 11:35, R3 ca. 11:35 bis 14:45, danach Urteil bis Videoende. Ellwanger rote Ecke (FBT Stahnsdorf): rotes Trikot, rote Hose, rote Handschuhe, kurze helle Haare. Klose blaue Ecke (NewLevel Schweinfurt): schwarzes Trikot mit gelbem Rand, schwarze Hose, blaue Handschuhe. Kein Kopfschutz. Klasse Halbmittelgewicht (M70kg). Auslage nicht sicher erkannt. Beide in germany_amateur; Kampf steht in Ellwangers Liste (2026-03-28 Markt Erlbach, W-SD 3/3). Klose ist auch in Schweinfurt Kampf 29 (dieser Batch)."
+ },
+ {
+  "bout_video_id": "39053215-2d53-4e5c-a8b9-96fbfa4de71d",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/39053215-2d53-4e5c-a8b9-96fbfa4de71d/source.mp4",
+  "media_sha256": "44f9d17b93b0011375573866d8a22fa07da96f545480fe6fc8a8558603abca01",
+  "url": "https://www.youtube.com/watch?v=6H-jKrj19Kk",
+  "title": "Schweinfurt Kampf 25",
+  "channel": "Media VDB",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "duration_s": 820.1,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Mohammad Bilal Ayyubi",
+    "source": "germany_amateur",
+    "boxer_id": "1472588",
+    "stance": null
+   },
+   {
+    "name": "Ali Waezi",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": null,
+   "scheduled_rounds": 3,
+   "round_length_s": 180,
+   "result": "W-UD 3:0 (Mohammad Bilal Ayyubi)",
+   "location": "Bayern, Schweinfurt"
+  },
+  "notes": "Schweinfurt Boxen, Kampf 25, Ring 1, Livestream-Aufzeichnung (Upload 2026-03-04), gleiche erhöhte Kamera wie Kampf 27 und 29: feste Totale in den Runden, keine Schnitte; in Pause 1 zoomt die Kamera auf die rote, dann die blaue Ecke, zu Beginn von Pause 2 auf die blaue Ecke. Titelkarte 0:00 bis ca. 0:05, Namensleiste mit Punktwertung unten, Ergebniskarte am Ende. R1 ca. 0:15 bis 3:40, Pause 1 ca. 3:40 bis 4:40, R2 ca. 4:40 bis 8:15 (Anzählen von Waezi bei ca. 7:50, Wertung 10-8), Pause 2 ca. 8:15 bis 9:10, R3 ca. 9:10 bis 12:10, danach Urteil (Ayyubi einstimmig, 30-26, 29-27, 29-26). Ayyubi rote Ecke (Boxclub Almaz Nürnberg): rotes Trikot, rote Hose, rote Handschuhe, dunkle Haare. Waezi blaue Ecke (Krasnyy Medwedj Aschaffenburg, 59,0 kg): blaues Trikot, blaue Hose, blaue Handschuhe. Kein Kopfschutz. Klasse Leichtgewicht (M60kg). Auslage nicht sicher erkannt. Ayyubi ist in germany_amateur (Kampf nicht in seiner Liste) und auch in start_v1 (Markt Erlbach Kampf 10); Waezi nicht in den Daten."
+ },
+ {
+  "bout_video_id": "39f0ac73-5114-4912-a6a7-1deb9b4e530a",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/39f0ac73-5114-4912-a6a7-1deb9b4e530a/source.mp4",
+  "media_sha256": "37e94702f3c0f6684975e8cb15315d2a5618efe5d04a41b7cc726ac7313d8dc7",
+  "url": "https://www.youtube.com/watch?v=v-q22SlFMRM",
+  "title": "Ismail Matuev rot BCR vs. Faradin Tajik LM Brandenburg Boxen, 26.03.2023 Eisenhüttenstadt",
+  "channel": "Holger Redtel",
+  "width": 2400,
+  "height": 1080,
+  "fps": 30.0,
+  "duration_s": 819.8,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Ismail Matuev",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   },
+   {
+    "name": "Faradin Tajik",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": "2023-03-26",
+   "scheduled_rounds": 3,
+   "round_length_s": 180,
+   "result": null,
+   "location": "Brandenburg, Eisenhüttenstadt (Landesmeisterschaft Brandenburg 2023, Finale Jugend 71 kg)"
+  },
+  "notes": "Landesmeisterschaft Brandenburg 26.03.2023 in Eisenhüttenstadt, Finale Jugend 71 kg (gleiche Meisterschaft wie Aliev gegen Akhmadov in start_v1). Handy fest auf Stativ an der Ringseite (Bild 2400x1080), ganzer Ring im Bild, keine Schnitte, Bildausschnitt durchgehend gleich; rote Ecke rechts vorne nah an der Kamera, Eckpfosten verdeckt dort zeitweise etwas. R1 beginnt ca. 1:25, Pause 1 ca. 4:25 bis 5:25 vollständig (Matuev in der roten Ecke), R2 ca. 5:25 bis 8:25, Pause 2 ca. 8:25 bis 9:25 vollständig, R3 ca. 9:25 bis 12:25, danach Urteil bis Videoende (Ergebnis nicht im Titel). Matuev rote Ecke (Boxclub Redtel): rotes Trikot, rote Hose, roter Kopfschutz, rote Handschuhe. Tajik blaue Ecke (CBV Cottbus): blaues Trikot, blaue Hose, blauer Kopfschutz, blaue Handschuhe. Auslage nicht sicher erkannt. Keiner der beiden in den Daten."
+ },
+ {
+  "bout_video_id": "f4b9d43d-5363-422b-84c9-930b18ae1d46",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/f4b9d43d-5363-422b-84c9-930b18ae1d46/source.mp4",
+  "media_sha256": "a299f3680cbfda2153868b0fbb15eab7dfdc6cd4c1e017f61f2a27c03dcc23d7",
+  "url": "https://www.youtube.com/watch?v=e18rFRjzJ-E",
+  "title": "Cedrik Feldmann rot BCR vs. Samuel Bürger USV LM Brandenburg Boxen, 26.03.2023 Eisenhüttenstadt",
+  "channel": "Holger Redtel",
+  "width": 2400,
+  "height": 1080,
+  "fps": 30.0,
+  "duration_s": 820.5,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Cedrik Feldmann",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   },
+   {
+    "name": "Samuel Bürger",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": "2023-03-26",
+   "scheduled_rounds": 3,
+   "round_length_s": 180,
+   "result": null,
+   "location": "Brandenburg, Eisenhüttenstadt (Landesmeisterschaft Brandenburg 2023, Finale Männer 80 kg)"
+  },
+  "notes": "Landesmeisterschaft Brandenburg 26.03.2023 in Eisenhüttenstadt, Finale Männer 80 kg. Gleiche feste Stativkamera wie Matuev gegen Tajik (Bild 2400x1080), ganzer Ring im Bild, keine Schnitte, Bildausschnitt durchgehend gleich; rote Ecke rechts vorne nah an der Kamera, Punktrichter im Vordergrund unten. R1 beginnt ca. 1:00, Pause 1 ca. 4:05 bis 5:00 vollständig (Feldmann in der roten Ecke), R2 ca. 5:00 bis 8:30, Pause 2 ca. 8:30 bis 9:30 vollständig, R3 ca. 9:30 bis 12:35, danach Urteil bis Videoende (Ergebnis nicht im Titel). Feldmann rote Ecke (Boxclub Redtel): rotes Trikot, rote Hose, rote Handschuhe, kein Kopfschutz, kurze dunkle Haare. Bürger blaue Ecke (USV): blaues Trikot, blaue Hose, blaue Handschuhe, kein Kopfschutz, kurze helle Haare. Auslage nicht sicher erkannt. Keiner der beiden in den Daten."
+ },
+ {
+  "bout_video_id": "2da0c1a2-1531-44ec-bee4-37164f2c1ec4",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/2da0c1a2-1531-44ec-bee4-37164f2c1ec4/source.mp4",
+  "media_sha256": "9aca4d73098ee66c3e4886e5984fdd2f56aba1a23d92119499d814f5e9c1e28b",
+  "url": "https://www.youtube.com/watch?v=6KVbXzYnRaM",
+  "title": "Tobias Schulz rot BCR vs. Zia Erfani blau BAB LM Brandenburg Boxen 11.03.2023 Eisenhüttenstadt",
+  "channel": "Holger Redtel",
+  "width": 2400,
+  "height": 1080,
+  "fps": 30.0,
+  "duration_s": 820.7,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Tobias Schulz",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   },
+   {
+    "name": "Zia Erfani",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": "2023-03-11",
+   "scheduled_rounds": 3,
+   "round_length_s": 180,
+   "result": null,
+   "location": "Brandenburg, Eisenhüttenstadt (Landesmeisterschaft Brandenburg 2023)"
+  },
+  "notes": "Landesmeisterschaft Brandenburg 11.03.2023 in Eisenhüttenstadt (andere Halle als die Finals). Bis ca. 0:50 Handaufnahmen nah an der roten Ecke, ab ca. 0:55 Handy fest auf Stativ an der Ringseite (Bild 2400x1080), ganzer Ring im Bild, danach keine Schnitte und gleicher Bildausschnitt; blaue Ecke links vorne direkt vor der Kamera, deren Trainer verdeckt in den Pausen einen Teil des Bildes. R1 beginnt ca. 1:15, Pause 1 ca. 4:30 bis 5:25 vollständig, R2 ca. 5:25 bis 8:35, Pause 2 ca. 8:35 bis 9:30 vollständig, R3 ca. 9:30 bis 12:40, danach Urteil bis Videoende (Ergebnis nicht im Titel). Schulz rote Ecke (Boxclub Redtel): rotes Trikot, rote Hose, rote Handschuhe, kein Kopfschutz. Erfani blaue Ecke (BAB): blaues Trikot, weiße Hose, kein Kopfschutz, dunkle Haare. Auslage nicht sicher erkannt. Keiner der beiden in den Daten."
+ },
+ {
+  "bout_video_id": "fbbd99e7-d302-49f4-82d3-7b46c65d849d",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/fbbd99e7-d302-49f4-82d3-7b46c65d849d/source.mp4",
+  "media_sha256": "50ce60c21b55291bd69ab1b79dd8b81f3f1251a737df50d7d83e61e38d3bf5e7",
+  "url": "https://www.youtube.com/watch?v=cmMDNOGyuwY",
+  "title": "Nassela Hasso Boxclub Redtel rot vs. Alissa Albrecht blau Schwerin",
+  "channel": "Holger Redtel",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "duration_s": 588.4,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Nassela Hasso",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   },
+   {
+    "name": "Alissa Albrecht",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": "2024-09-14",
+   "scheduled_rounds": 3,
+   "round_length_s": 120,
+   "result": null,
+   "location": "Brandenburg, Perleberg (Vergleichskampf, Freiluftring)"
+  },
+  "notes": "Frauen (Nachwuchs), Vergleichskampf am 14.09.2024 in Perleberg, gleicher Freiluftring und gleiche Handykamera wie Schulze gegen Eichhorn (dieser Batch). Kamera fest an der Ringseite, ganzer Ring im Bild, keine Schnitte; nur ganz am Anfang (bis ca. 0:20) etwas anderer Ausschnitt. Rundenlänge 2 Minuten. R1 beginnt ca. 1:25, Pause 1 ca. 3:30 bis 4:20 vollständig (Trainer in der blauen Ecke), R2 ca. 4:20 bis 6:05, Pause 2 ca. 6:05 bis 6:55 vollständig, R3 ca. 6:55 bis 8:55 (Albrecht bei ca. 8:15 am Boden), danach Urteil bis Videoende. Hasso rote Ecke (Boxclub Redtel), links: rotes Trikot, rote Hose, roter Kopfschutz, rote Handschuhe. Albrecht blaue Ecke (Schwerin), rechts: blaues Trikot mit weißer Aufschrift, blaue Hose, schwarzer Kopfschutz, ebenfalls rote Handschuhe (Unterscheidung über Trikotfarbe). Auslage nicht sicher erkannt. Daten enthalten keine Frauen."
+ },
+ {
+  "bout_video_id": "b928dba4-5410-4785-b6ad-c7a5f0bc804e",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/b928dba4-5410-4785-b6ad-c7a5f0bc804e/source.mp4",
+  "media_sha256": "921d4241c460c4cf9eb8528454ff989c5db7bc48fa0f2cca97498209042154c8",
+  "url": "https://www.youtube.com/watch?v=4AkzRej679E",
+  "title": "Dahab Balaki  Boxclub Redtel rot vs. Juli Kurreck Schwerin blau",
+  "channel": "Holger Redtel",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "duration_s": 651.0,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Dahab Balaki",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   },
+   {
+    "name": "Juli Kurreck",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": "2024-09-14",
+   "scheduled_rounds": 3,
+   "round_length_s": 120,
+   "result": null,
+   "location": "Brandenburg, Perleberg (Vergleichskampf, Freiluftring)"
+  },
+  "notes": "Frauen (Juniorinnen), Vergleichskampf am 14.09.2024 in Perleberg, gleicher Freiluftring wie Schulze gegen Eichhorn und Hasso gegen Albrecht. Handykamera an der Ringseite, ganzer Ring im Bild, keine Schnitte; der Bildausschnitt verschiebt sich einige Male leicht (u. a. ca. 3:00 und ca. 8:30 mit hellerer Belichtung), sonst fest. Rundenlänge 2 Minuten. R1 beginnt ca. 1:15, Pause 1 ca. 3:20 bis 4:10 vollständig (Trainer in den Ecken), R2 ca. 4:10 bis 6:30, Pause 2 ca. 6:30 bis 7:20 vollständig, R3 ca. 7:20 bis 9:30, danach Urteil bis Videoende. Balaki rote Ecke (Boxclub Redtel), links: rotes Trikot, rote Hose, roter Kopfschutz, rote Handschuhe. Kurreck blaue Ecke (Schwerin), rechts: hellblaues Trikot mit weißen Streifen, hellblaue Hose, blauer Kopfschutz, blaue Handschuhe. Auslage nicht sicher erkannt. Daten enthalten keine Frauen."
+ },
+ {
+  "bout_video_id": "98509d33-0e6e-4b80-8969-33de549b7809",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/98509d33-0e6e-4b80-8969-33de549b7809/source.mp4",
+  "media_sha256": "7c5b349d7e0ac4a223f0c1ae8a7ab298ba88cb6bc5cf6e813c296717b231df87",
+  "url": "https://www.youtube.com/watch?v=tFVleLpqB4Y",
+  "title": "Deni Aslakhanov blau BSW vs. Shakib Atai AEH LM Brandenburg Boxen 57kg 18.03.2023 Eisenhüttenstadt",
+  "channel": "Holger Redtel",
+  "width": 2400,
+  "height": 1080,
+  "fps": 30.0,
+  "duration_s": 861.9,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Shakib Atai",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   },
+   {
+    "name": "Deni Aslakhanov",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": "2023-03-18",
+   "scheduled_rounds": 3,
+   "round_length_s": 180,
+   "result": null,
+   "location": "Brandenburg, Eisenhüttenstadt (Landesmeisterschaft Brandenburg 2023, Jugend 57 kg)"
+  },
+  "notes": "Landesmeisterschaft Brandenburg 18.03.2023 in Eisenhüttenstadt, Jugend 57 kg. Handy auf Stativ an der Ringseite (Bild 2400x1080), ganzer Ring im Bild, Runden ohne Schnitte mit festem Ausschnitt; nur in Pause 2 (ca. 9:20 bis 9:45) und ganz am Ende nimmt der Filmer die Kamera kurz vom Stativ für Nahaufnahmen der Ecken, danach wieder gleicher Ausschnitt. Rote Ecke rechts vorne nah an der Kamera. R1 beginnt ca. 1:55, Pause 1 ca. 5:00 bis 6:00 vollständig, R2 ca. 6:00 bis 9:00, Pause 2 ca. 9:00 bis 10:00 (teils Nahaufnahmen), R3 ca. 10:00 bis 13:15, danach Urteil bis Videoende. Atai rote Ecke (AEH): schwarzes Trikot, schwarze Hose, roter Kopfschutz, rote Handschuhe. Aslakhanov blaue Ecke (BSW): schwarzes Trikot, schwarze Hose, blauer Kopfschutz, blaue Handschuhe. Auslage nicht sicher erkannt. Keiner der beiden in den Daten."
+ },
+ {
+  "bout_video_id": "5e349429-7b29-484d-b87a-8c097329402e",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/5e349429-7b29-484d-b87a-8c097329402e/source.mp4",
+  "media_sha256": "fdc5246f7308e835cd046c973dc746048062c6dbe635a4380c3fe52807c90660",
+  "url": "https://www.youtube.com/watch?v=SUnWt8tqNBI",
+  "title": "Brayan Bryks rot BCR vs. Jannis Lorenz BFÜ LM Brandenburg Boxen, 75kg, 18.03.2023 Eisenhüttenstadt",
+  "channel": "Holger Redtel",
+  "width": 2400,
+  "height": 1080,
+  "fps": 30.0,
+  "duration_s": 607.4,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Brayan Bryks",
+    "source": "unmatched",
+    "boxer_id": "1329217",
+    "stance": null
+   },
+   {
+    "name": "Jannis Lorenz",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": "2023-03-18",
+   "scheduled_rounds": 3,
+   "round_length_s": 90,
+   "result": null,
+   "location": "Brandenburg, Eisenhüttenstadt (Landesmeisterschaft Brandenburg 2023, Kadetten 75 kg)"
+  },
+  "notes": "Landesmeisterschaft Brandenburg 18.03.2023 in Eisenhüttenstadt, Kadetten 75 kg, gleiche Halle und gleiche Stativkamera wie Atai gegen Aslakhanov (Bild 2400x1080). Ganzer Ring im Bild, Runden und Pausen ohne Schnitte mit festem Ausschnitt; erst nach dem Kampf (ab ca. 8:40) Handaufnahmen der Siegerehrung. Rundenlänge vermutlich 90 s (Kadetten), aus den Pausen abgeleitet. R1 ca. 1:20 bis 3:00, Pause 1 ca. 3:00 bis 3:50 vollständig, R2 ca. 3:50 bis 5:20, Pause 2 ca. 5:20 bis 6:10 vollständig, R3 ca. 6:10 bis 7:50, danach Urteil. Bryks rote Ecke (Boxclub Redtel), rechts vorne nah an der Kamera: rotes Trikot, rote Hose, roter Kopfschutz, rote Handschuhe. Lorenz blaue Ecke (BFÜ): blaues Trikot, blaue Hose, blauer Kopfschutz, blaue Handschuhe. Auslage nicht sicher erkannt. Bryks erscheint in den Daten nur als Gegner (boxer_id 1329217, Kampf von 2025), dieser Kampf steht nicht drin; Lorenz nicht in den Daten."
+ },
+ {
+  "bout_video_id": "84ff2c37-9117-43e8-b9f4-cc05fe5d5758",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/84ff2c37-9117-43e8-b9f4-cc05fe5d5758/source.mp4",
+  "media_sha256": "d76621b3c709bd2b73e13fc09847c17e8d941ae89e8f2864bd39e3e81c677efa",
+  "url": "https://www.youtube.com/watch?v=ZFEszwg757g",
+  "title": "7. Dezember 2024",
+  "channel": "Holger Redtel",
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration_s": 637.8,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "unbekannt (rote Ecke)",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   },
+   {
+    "name": "unbekannt (blaue Ecke)",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": "2024-12-07",
+   "scheduled_rounds": 3,
+   "round_length_s": 120,
+   "result": null,
+   "location": null
+  },
+  "notes": "Video von Holger Redtel, Titel nur '7. Dezember 2024', keine Namen und keine Beschreibung; Halle mit Backsteinwänden und blauem Ring, Ort nicht angegeben. YouTube lieferte nur 720p. Handy fest auf Stativ an der Ringseite hinter dem Punktrichtertisch (Punktrichter unten im Bild), ganzer Ring im Bild, keine Schnitte, gleicher Ausschnitt durchgehend. Rundenlänge etwa 2 Minuten. R1 ca. 1:00 bis 3:10, Pause 1 ca. 3:10 bis 4:05 vollständig, R2 ca. 4:05 bis 6:10, Pause 2 ca. 6:10 bis 7:05 vollständig, R3 ca. 7:05 bis 9:30, danach Urteil bis Videoende. Rote Ecke rechts: rotes Trikot, rote Hose, roter Kopfschutz, rote Handschuhe, schlank und groß. Blaue Ecke links: blaues Trikot, blaue Hose, blauer Kopfschutz, blaue Handschuhe. Auslage nicht sicher erkannt. Namen unbekannt, daher kein Abgleich."
+ },
+ {
+  "bout_video_id": "8817ea0a-f311-4948-9caf-12c4962eaf2f",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/8817ea0a-f311-4948-9caf-12c4962eaf2f/source.mp4",
+  "media_sha256": "82805e6db24ed902f3ee512901da81439ddebeb875f40c1668390a57ad86cdbd",
+  "url": "https://www.youtube.com/watch?v=p4HAuhk1fXs",
+  "title": "7. Dezember 2024",
+  "channel": "Holger Redtel",
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration_s": 547.2,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "unbekannt (rote Ecke)",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   },
+   {
+    "name": "unbekannt (blaue Ecke)",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": "2024-12-07",
+   "scheduled_rounds": 3,
+   "round_length_s": 90,
+   "result": null,
+   "location": null
+  },
+  "notes": "Video von Holger Redtel, Titel nur '7. Dezember 2024', keine Namen; gleiche Halle (Backsteinwände, blauer Ring) und gleiche feste Stativkamera hinter dem Punktrichtertisch wie das andere Video '7. Dezember 2024' in diesem Batch, aber ein anderer Kampf (andere Kämpfer, anderer Ringrichter). YouTube lieferte nur 720p. Ganzer Ring im Bild, keine Schnitte. Runden kurz, vermutlich 90 s (Nachwuchs). R1 ca. 1:30 bis 3:15, Pause 1 ca. 3:15 bis 4:15 vollständig, R2 ca. 4:15 bis 5:50, Pause 2 ca. 5:50 bis 6:30 vollständig, R3 ca. 6:30 bis 8:10, danach Urteil bis Videoende. Rote Ecke rechts: rotes Trikot, rote Hose, roter Kopfschutz, rote Handschuhe, weiße Schuhe. Blaue Ecke links: blaues Trikot, blaue Hose, blauer Kopfschutz, blaue Handschuhe, dunkle Haut. Auslage nicht sicher erkannt. Namen unbekannt, daher kein Abgleich."
+ },
+ {
+  "bout_video_id": "1ac4f8e9-2164-4b6e-bf9a-6034e5aee1c9",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/1ac4f8e9-2164-4b6e-bf9a-6034e5aee1c9/source.mp4",
+  "media_sha256": "53193022d3096d6918a38a64fcaf51f9643782cf50fa592ab21a9f1fba330f7b",
+  "url": "https://www.youtube.com/watch?v=fZkFpPiByaE",
+  "title": "Rouhef Hasso 64 kg  Rote Ecke Boxclub Redtel vs. Mellisa Hellwig blaue Ecke BEB Berlin",
+  "channel": "Holger Redtel",
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration_s": 564.5,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Rouhef Hasso",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   },
+   {
+    "name": "Mellisa Hellwig",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": "2024-11-30",
+   "scheduled_rounds": 3,
+   "round_length_s": 90,
+   "result": null,
+   "location": "Berlin (Veranstaltung BEB Berlin, Eintracht-Halle)"
+  },
+  "notes": "Frauen/Nachwuchs 64 kg, Veranstaltung beim BEB Berlin am 30.11.2024. YouTube lieferte nur 720p. Handy fest auf Stativ tief an der Ringseite (blaue Ecke rechts vorne direkt vor der Kamera), ganzer Ring im Bild, keine Schnitte, gleicher Ausschnitt; Kämpferinnen eher klein (ca. 100 bis 150 px hoch), in den Pausen verdecken die Trainer der blauen Ecke einen Teil des Bildes. Runden ca. 90 s. R1 ca. 1:25 bis 3:15, Pause 1 ca. 3:15 bis 4:10 vollständig, R2 ca. 4:10 bis 5:45, Pause 2 ca. 5:45 bis 6:40 vollständig, R3 ca. 6:40 bis 8:10, danach Urteil bis Videoende. Hasso rote Ecke (Boxclub Redtel): rotes Trikot, rote Hose, roter Kopfschutz, rote Handschuhe, dunkle Zöpfe. Hellwig blaue Ecke (BEB Berlin): blaues Trikot, blaue Hose, blauer Kopfschutz, rote Handschuhe, pinke Schuhe. Auslage nicht sicher erkannt. Hasso ist auch in batch_v2 (DM U17 2025 Finale). Daten enthalten keine Frauen."
+ },
+ {
+  "bout_video_id": "3ba5abb7-cf51-4a1a-b1c0-7f433e4441eb",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/3ba5abb7-cf51-4a1a-b1c0-7f433e4441eb/source.mp4",
+  "media_sha256": "782b4f7af0d3c801d2825d5729a9cf3ab547cbf050f33b67ac76707599519277",
+  "url": "https://www.youtube.com/watch?v=JrS-H4eP12c",
+  "title": "Mansur Dzugiraev 50kg  Rote Ecke Boxclub Redtel vs. Albert Reinke blaue Ecke BEB Berlin",
+  "channel": "Holger Redtel",
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration_s": 504.2,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Mansur Dzugiraev",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   },
+   {
+    "name": "Albert Reinke",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": "2024-11-30",
+   "scheduled_rounds": 3,
+   "round_length_s": 90,
+   "result": null,
+   "location": "Berlin (Veranstaltung BEB Berlin, Eintracht-Halle)"
+  },
+  "notes": "Nachwuchs 50 kg, Veranstaltung beim BEB Berlin am 30.11.2024, gleiche Halle und gleiche tiefe Stativkamera wie Hasso gegen Hellwig (dieser Batch). YouTube lieferte nur 720p. Ganzer Ring im Bild, keine Schnitte; Kämpfer eher klein, Sonnenlicht von links, in den Pausen verdecken die Trainer der blauen Ecke rechts vorne einen Teil des Bildes. Runden ca. 90 s. R1 ca. 1:00 bis 2:35, Pause 1 ca. 2:35 bis 3:30 vollständig, R2 ca. 3:30 bis 5:10, Pause 2 ca. 5:10 bis 6:05 vollständig, R3 ca. 6:05 bis 7:35, danach Urteil bis Videoende. Dzugiraev rote Ecke (Boxclub Redtel): rotes Trikot, rote Hose, roter Kopfschutz, rote Handschuhe. Reinke blaue Ecke (BEB Berlin): blaues Trikot, blaue Hose, blauer Kopfschutz, blaue Handschuhe, rote Schuhe. Auslage nicht sicher erkannt. Keiner der beiden in den Daten."
+ },
+ {
+  "bout_video_id": "6fcbf573-5903-464a-8ae7-b6fbca0419da",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/6fcbf573-5903-464a-8ae7-b6fbca0419da/source.mp4",
+  "media_sha256": "454e22301e6c742669d46d85a1c1d0d3f168066356dfa4bb7db063253f75dc43",
+  "url": "https://www.youtube.com/watch?v=Yse-pBh0P6k",
+  "title": "Halbfinale Vanessa Strecker rote Ecke Brandenburg/ BCR vs. Zoe Soppa blau Sachsen (Delitsch)",
+  "channel": "Holger Redtel",
+  "width": 2400,
+  "height": 1080,
+  "fps": 30.0,
+  "duration_s": 705.8,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Vanessa Strecker",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   },
+   {
+    "name": "Zoe Soppa",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": "2023-04-20",
+   "scheduled_rounds": 3,
+   "round_length_s": 120,
+   "result": "W-PTS 4:1 (Vanessa Strecker)",
+   "location": "Mecklenburg-Vorpommern, Wittenburg, Alpincenter (Deutsche Meisterschaft Juniorinnen 2023, Halbfinale 46 kg)"
+  },
+  "notes": "Deutsche Meisterschaft Juniorinnen 2023, Halbfinale 46 kg, 20.04.2023 im Alpincenter Wittenburg (laut Beschreibung Strecker 4:1). Handy fest auf Stativ hinter den Zuschauern (Köpfe unten im Bild), ganzer Ring mit rotem Boden im Bild (Bild 2400x1080), keine Schnitte, gleicher Ausschnitt durchgehend; Kämpferinnen eher klein. Rundenlänge 2 Minuten. R1 ca. 1:25 bis 3:30, Pause 1 ca. 3:30 bis 4:30 vollständig (Trainer der blauen Ecke im Ring), R2 ca. 4:30 bis 7:05 mit Unterbrechung bei ca. 5:30 (Strecker wird in der roten Ecke behandelt, Nase), Pause 2 ca. 7:05 bis 7:55 vollständig, R3 ca. 7:55 bis 10:00, danach Urteil bis Videoende. Strecker rote Ecke (Brandenburg/Boxclub Redtel), links: rotes Trikot, rote Hose, roter Kopfschutz, rote Handschuhe, rote Schuhe. Soppa blaue Ecke (Sachsen, Delitzsch), rechts: blaues Trikot, blaue Hose, blauer Kopfschutz, blaue Handschuhe. Auslage nicht sicher erkannt. Daten enthalten keine Frauen."
+ }
+]

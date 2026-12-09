@@ -1,0 +1,28 @@
+dataset: data/datasets/strike_v4.json
+dvc_files:
+- data/labels.dvc
+- data/datasets.dvc
+model:
+  channels: 64
+  dilations:
+  - 1
+  - 2
+  - 4
+  - 8
+  - 16
+  dropout: 0.1
+  fuse: true
+train:
+  steps: 4000
+  cv_steps: 4000
+  batch: 256
+  lr: 0.001
+  weight_decay: 0.01
+  pos_share: 0.3
+  focal_gamma: 2.0
+  cv_folds: 4
+  seed: 7
+  ema: 0.999
+export:
+  tolerance: 0.001
+  tolerance_coreml: 0.01

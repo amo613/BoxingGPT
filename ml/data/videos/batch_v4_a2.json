@@ -1,0 +1,276 @@
+[
+  {
+    "bout_video_id": "a625e8f8-6595-49a9-9064-65dde288369c",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/a625e8f8-6595-49a9-9064-65dde288369c/source.mp4",
+    "media_sha256": "3770b059aaf30035d28192864d32ff88a609ea1f03f2b48982377b92466589dd",
+    "url": "https://www.youtube.com/watch?v=LDoRRxAiXKE",
+    "title": "USA BOXING NATIONALS FINALS (12/10/16): Stacia Suttles vs. Amelia Moore",
+    "channel": "Stacia The Natural",
+    "width": 1920,
+    "height": 1080,
+    "fps": 23.976,
+    "duration_s": 707.02,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Stacia Suttles",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Amelia Moore",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2016-12-10",
+      "scheduled_rounds": 4,
+      "round_length_s": 120,
+      "result": null,
+      "location": "Kansas City, Missouri, USA (USA Boxing National Championships)"
+    },
+    "cut": {
+      "from_s": 10.09,
+      "to_s": 717.0
+    },
+    "notes": "Finale der USA Boxing National Championships 2016 in Kansas City, Elite Frauen (Gewichtsklasse nicht genannt), hochgeladen von Stacia Suttles selbst. Eine feste, leicht erhöhte Kamera an der Ringseite ohne Schnitte, ganzer Ring im Bild, Wasserzeichen @StaciaSuttles unten links; Intro- und Abspanngrafik weggeschnitten. Frauenformat damals 4 Runden zu 2 Minuten: R1 ca. 0:29, R2 ca. 3:25, R3 ca. 6:25, R4 ca. 9:25 (Ende ca. 11:27); Pausen vollständig, Fotografen stehen in den Pausen teils vor der Ecke. Ecken: eine Boxerin rot, eine blau, Zuordnung zu den Namen nicht sicher; Urteil nicht im Ausschnitt."
+  },
+  {
+    "bout_video_id": "ed6905c6-0aa0-4b33-8130-1ebebe4c1568",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/ed6905c6-0aa0-4b33-8130-1ebebe4c1568/source.mp4",
+    "media_sha256": "46350a3229feef879224d9b89879508f7ab7908e9b86bb50da04a9487a802b3b",
+    "url": "https://www.youtube.com/watch?v=gvQuR_GsJhM",
+    "title": "Pugilato incontro elite 1 serie",
+    "channel": "Olivan boxe Academy ",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24.0,
+    "duration_s": 767.67,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "unbekannt (rote Ecke)",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "unbekannt (blaue Ecke)",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": null,
+      "location": "Italien (Ort unbekannt)"
+    },
+    "cut": null,
+    "notes": "Italienischer Amateurkampf Elite 1. Serie (Männer, Gewichtsklasse unbekannt), Upload 2022-03-01 vom Kanal Olivan boxe Academy, Namen nicht genannt. Handy fest auf Stativ hinter der roten Ecke, erhöht, ganzer Ring schräg im Bild, keine Schnitte; vorn rechts steht immer die rote Eckstange mit Papierrolle, in den Pausen verdeckt der Trainer der roten Ecke einen Teil des Bildes. Rot: rotes Trägershirt, schwarze Hose; Blau: blaues Trikot und blaue Hose; kein Kopfschutz. R1 ca. 0:46 (kurze Unterbrechung um 3:10, Ende ca. 4:07), R2 ca. 5:05, R3 ca. 9:05 (Ende ca. 12:08), danach Urteil."
+  },
+  {
+    "bout_video_id": "8c4e85ed-433b-4db1-a7b2-97cb99b76dd6",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/8c4e85ed-433b-4db1-a7b2-97cb99b76dd6/source.mp4",
+    "media_sha256": "10d934e60d1159abe18cb06adc0665bb3ba41b84ddb60bb35d51fc390f938611",
+    "url": "https://www.youtube.com/watch?v=KjG-Sy-Xrpo",
+    "title": "2021 USABOXING National Championships Elite Female 139lbs Sharahya-Taina Moréu vs Kenisha Johnson",
+    "channel": "Yoruba Moreu",
+    "width": 1280,
+    "height": 720,
+    "fps": 59.94,
+    "duration_s": 845.04,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Sharahya-Taina Moréu",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Kenisha Johnson",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": null,
+      "location": "Shreveport, Louisiana, USA (USA Boxing National Championships 2021)"
+    },
+    "cut": null,
+    "notes": "USA Boxing National Championships 2021 (Shreveport, Dezember 2021), Elite Frauen 139 lbs (63 kg). Aufnahme von Parkway Productions: eine feste, leicht erhöhte Kamera schräg von der Ringseite, ganzer Ring im Bild, keine Schnitte; Logos USA Boxing oben links und Parkway oben rechts, sonst keine Einblendungen. Moréu rote Ecke (Albuquerque, NM): rotes Trikot, roter Kopfschutz; Johnson blaue Ecke (Nashville, TN): blaues Trikot, blauer Kopfschutz. R1 ca. 0:45, R2 ca. 4:45, R3 ca. 9:00 (Ende ca. 12:05), danach Urteil ca. 13:30; Video ist nur dieser Kampf."
+  },
+  {
+    "bout_video_id": "4e1cdd63-8d97-420e-9565-2c0a9e5eb573",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/4e1cdd63-8d97-420e-9565-2c0a9e5eb573/source.mp4",
+    "media_sha256": "3e99cfe823bd81205c00baf94e9b9aa4aa452c5d95b08b30beb41fc123ffed13",
+    "url": "https://www.youtube.com/watch?v=elu2oQdrxw4",
+    "title": "Declan Beckett Vs Zack Whyte - Boxing Alliance Scotland REGIONS CLASH 2026",
+    "channel": "JATV Live",
+    "width": 1280,
+    "height": 720,
+    "fps": 60.0,
+    "duration_s": 517.21,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Declan Beckett",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Zack Whyte",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 3,
+      "round_length_s": 120,
+      "result": null,
+      "location": "Schottland (Boxing Alliance Scotland Regions Clash 2026, vermutlich Greenock)"
+    },
+    "cut": {
+      "from_s": 95.83,
+      "to_s": 613.0
+    },
+    "notes": "Boxing Alliance Scotland 'Regions Clash' 2026 (Upload 2026-02-01, JATV Live), Clubshow im Sporthallenformat, junge Männer (vermutlich Jugend), Gewichtsklasse unbekannt, 3 Runden zu 2 Minuten. Eine feste Kamera (Handy auf Stativ) leicht erhöht hinter den Punktrichtertischen, ganzer Ring im Bild, keine Schnitte; Logos oben (O'Connell's, Bout Time, JATV), Köpfe der Punktrichter am unteren Bildrand. Rot: rote Handschuhe und roter Kopfschutz, Blau: blaue Handschuhe und blauer Kopfschutz; Zuordnung der Namen zu den Ecken nicht sicher. R1 ca. 0:21, R2 ca. 3:14, R3 ca. 6:06 (Ende ca. 8:17), danach Trainer im Ring und Urteil."
+  },
+  {
+    "bout_video_id": "533319df-f208-4073-b544-ea482ebaf9dd",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/533319df-f208-4073-b544-ea482ebaf9dd/source.mp4",
+    "media_sha256": "0ab3761ae39f98b329f8835c3354b2aa2a563cd74e202ba871dc4ce89792f4f5",
+    "url": "https://www.youtube.com/watch?v=X_2ha9Q99U4",
+    "title": "Finał XV Młodzieżowych Mistrzostw Polski Kobiet (28/06/2026) Wejherowo – Nadia Formela vs. Weronika Kulak (51 kg)",
+    "channel": "bokserorg",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "duration_s": 715.01,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Nadia Formela",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Weronika Kulak",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2026-06-28",
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": null,
+      "location": "Wejherowo, Polen (Młodzieżowe Mistrzostwa Polski Kobiet)"
+    },
+    "cut": {
+      "from_s": 1540.0,
+      "to_s": 2255.0
+    },
+    "notes": "Finale der polnischen U23-Meisterschaft der Frauen 2026 in Wejherowo, 51 kg (zweiter Finalkampf des Livestreams von bokser.org, Ausschnitt ca. 25:40 bis 37:35 der Quelle; Namen nach der Kampfreihenfolge in der Beschreibung, der erste Kampf endete vorzeitig). Eine feste, erhöhte Totale von der Tribüne schräg auf den ganzen Ring, keine Schnitte und keine Einblendungen; Boxerinnen eher klein im Bild (720p). Rot: rotes Trikot und roter Kopfschutz, Blau: blaues Trikot und blauer Kopfschutz; Zuordnung der Namen zu den Ecken nicht sicher. R1 ca. 0:20, R2 ca. 4:30, R3 ca. 8:35 (Ende ca. 11:32), Urteil nach dem Ausschnitt."
+  },
+  {
+    "bout_video_id": "0f5e24e1-835b-41b0-8673-4618b7b2744d",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/0f5e24e1-835b-41b0-8673-4618b7b2744d/source.mp4",
+    "media_sha256": "552ead9ba4a13171dcf28a830ca1ba45fab79a0c3a157353d96bc4b7268a72e8",
+    "url": "https://www.youtube.com/watch?v=ZHQSJ57zQv0",
+    "title": "Чемпионат ПФО по боксу среди мужчин и женщин 19-40 лет. (Судейская запись) Оренбург. День 4. – Мордвинов Роман vs. Хусанов Мухаммадали (75 kg)",
+    "channel": "Russian boxing Federation",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "duration_s": 783.96,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Roman Mordvinov",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Mukhammadali Khusanov",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": null,
+      "location": "Orenburg, Russland (Meisterschaft des Wolga-Föderationskreises)"
+    },
+    "cut": {
+      "from_s": 13006.13,
+      "to_s": 13790.0
+    },
+    "notes": "Meisterschaft des Wolga-Föderationskreises (ПФО) 2022 in Orenburg, Tag 4, Männer 75 kg, Kampf 17-94 (Ausschnitt ca. 3:36:46 bis 3:49:50 der rund 4,8 Stunden langen Kampfrichteraufnahme der Federation, Upload 2022-03-11). Eine feste, erhöhte Kamera schräg auf den ganzen Ring, keine Schnitte; unten durchgehend eine Namensleiste mit Rundenanzeige, kurz vor Schluss eine Punkttafel. Mordvinov (Nischni Nowgorod) rote Ecke links: rotes Trikot; Khusanov (Uljanowsk) blaue Ecke: blaues Trikot; kein Kopfschutz. R1 ca. 0:24, R2 ca. 4:29, R3 ca. 8:52 (Ende ca. 12:00), Urteilsverkündung ca. 12:44."
+  },
+  {
+    "bout_video_id": "a4e14bcc-67f5-4fbe-bd43-ae95d5c6caa1",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/a4e14bcc-67f5-4fbe-bd43-ae95d5c6caa1/source.mp4",
+    "media_sha256": "67e308cacd05111ac954bb306626cac26c1c65e6485f64044e32e1c66fb55a14",
+    "url": "https://www.youtube.com/watch?v=zznz2056ZYY",
+    "title": "第80回全日本大学ボクシング王座決定戦 – 佐々木 鞍馬 (東京農業大学) vs. 上窪 星 (芦屋大学), フライ級② 50kg",
+    "channel": "日本ボクシング連盟",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "duration_s": 774.48,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Kurama Sasaki",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Sho Uekubo",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2026-08-11",
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": null,
+      "location": "Kyoto, Japan (Yamashiro Sports Park Taiyogaoka, Uji)"
+    },
+    "cut": {
+      "from_s": 3585.53,
+      "to_s": 4360.0
+    },
+    "notes": "80. All-Japan University Boxing Championship (Mannschaftsfinale Tokyo University of Agriculture gegen Ashiya University) am 11.08.2026, Männer Fliegengewicht 50 kg, zweiter Kampf des Livestreams des japanischen Verbands (Ausschnitt ca. 0:59:46 bis 1:12:40). Eine feste, leicht erhöhte Kamera von der Ringseite, ganzer Ring im Bild, keine Schnitte; Einblendungen: Punkttafel oben rechts, Namensleiste mit Rundenanzeige unten. Sasaki rote Ecke (Tokio Nodai, grünes Trikot), Uekubo blaue Ecke (Ashiya, lila-blaues Trikot). R1 ca. 0:25, R2 ca. 4:37, R3 ca. 8:43 (Ende ca. 11:50), Punkturteil 4:1 ca. 12:35."
+  }
+]

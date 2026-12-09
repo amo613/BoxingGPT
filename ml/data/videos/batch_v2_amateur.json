@@ -1,0 +1,146 @@
+[
+ {
+  "bout_video_id": "37c60624-df37-46f2-a2f3-f6436b8de883",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/37c60624-df37-46f2-a2f3-f6436b8de883/source.mp4",
+  "media_sha256": "857b69c5abc48413cf10712e8d7fa3d03aae5d538cbc97ff21f84ce0321bac50",
+  "url": "https://www.youtube.com/watch?v=EnRW-TSTHw0",
+  "title": "Schweinfurt Kampf 26",
+  "channel": "Media VDB",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "duration_s": 802.5,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Joseph Collier",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   },
+   {
+    "name": "Noa-Enes Finzel",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": null,
+   "scheduled_rounds": 3,
+   "round_length_s": 180,
+   "result": "W-UD 3:0 (Joseph Collier)",
+   "location": "Bayern, Schweinfurt"
+  },
+  "notes": "Schweinfurt Boxen, Kampf 26, Ring 1, Aufzeichnung eines Livestreams (Upload 2026-03-04). Eine erhöhte Kamera hinter der Ringseite, ganzer Ring sichtbar, keine Schnitte; in den Pausen schwenkt und zoomt die Kamera auf die jeweilige Ecke (Pause 1 rote Ecke, Pause 2 blaue Ecke), in den Runden feste Totale. Einblendungen: Titelkarte 0:00 bis ca. 0:15, Namensleiste unten, nach R2 kurz Rundenwertung, Ergebniskarte am Ende. R1 ca. 0:40 bis 3:46, Pause 3:46 bis 4:46, R2 4:46 bis 8:02, Pause 8:02 bis 9:00, R3 9:00 bis 12:12, danach Urteil (Collier einstimmig 3:0). Collier rote Ecke (Levelchange MMA Oberursel, 61,0 kg): schwarzes Trägershirt, schwarze Hose mit weiß-rotem Muster, rote Handschuhe. Finzel blaue Ecke (E. A. Boxing Hirschaid, 62,5 kg): blaues Trägershirt, schwarze Hose, blaue Handschuhe. Kein Kopfschutz. Klasse laut Einblendung Weltergewicht (M65kg). Auslage nicht sicher erkannt. Keiner der beiden in den Daten."
+ },
+ {
+  "bout_video_id": "ee6eccfc-e257-4e6d-93f7-f610a4299fbf",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/ee6eccfc-e257-4e6d-93f7-f610a4299fbf/source.mp4",
+  "media_sha256": "aa1e20e5c292c83d0a962661f48fe53e3ed471af7a69f7818107a8f3f37cbd87",
+  "url": "https://www.youtube.com/watch?v=z-PHFccOm4c",
+  "title": "Schweinfurt Kampf 13",
+  "channel": "Media VDB",
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration_s": 859.4,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Tamirlan Ermatov",
+    "source": "germany_amateur",
+    "boxer_id": "1472636",
+    "stance": null
+   },
+   {
+    "name": "Niklas Gerlitz",
+    "source": "germany_amateur",
+    "boxer_id": "1476858",
+    "stance": "orthodox"
+   }
+  ],
+  "bout": {
+   "date": null,
+   "scheduled_rounds": 3,
+   "round_length_s": 180,
+   "result": "W-UD 3:0 (Niklas Gerlitz)",
+   "location": "Bayern, Schweinfurt"
+  },
+  "notes": "Schweinfurt Boxen, Kampf 13, Ring 1, Livestream-Aufzeichnung (Upload 2026-03-01), gleiche erhöhte Kamera wie Schweinfurt Kampf 26: Totale über den ganzen Ring in den Runden, keine Schnitte; in den Pausen schwenkt und zoomt die Kamera auf eine Ecke (Pause 1 rote Ecke, Pause 2 blaue Ecke). Titelkarte 0:00 bis ca. 0:05, Namensleiste unten, Ergebniskarte am Ende. R1 ca. 0:26 bis 3:47, Pause 3:47 bis 4:50, R2 4:50 bis 7:55, Pause 7:55 bis 8:53, R3 8:53 bis 11:52, Urteil ca. 13:45 (Gerlitz einstimmig, 30-27, 30-27, 29-28). Ermatov rote Ecke (Boxclub Almaz Nürnberg, 71,0 kg): rotes Trikot, rote Hose, roter Kopfschutz, rote Handschuhe. Gerlitz blaue Ecke (NewLevel Schweinfurt, 70,0 kg): blaues Trikot mit Rückenaufdruck FIGHT CLUB, blauer Kopfschutz, blaue Handschuhe. Klasse Halbmittelgewicht (M70kg). Gerlitz boxt in Normalauslage (aus mehreren Bildern), Auslage von Ermatov nicht sicher erkannt. Beide Kämpfer in germany_amateur; die Daten führen Gerlitz W-UD 3/3 gegen Ermatov mit Ort Oberthulba und Datum 2026-07-11, das Video wurde aber schon am 2026-03-01 hochgeladen, daher Datum offen gelassen (Daten vermutlich falsch datiert oder Rückkampf). Ermatov ist auch in start_v1 (Markt Erlbach Kampf 24). YouTube lieferte hier nur 720p."
+ },
+ {
+  "bout_video_id": "542891fa-cfb8-47f1-8b70-944ae662455a",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/542891fa-cfb8-47f1-8b70-944ae662455a/source.mp4",
+  "media_sha256": "68758a29efa15de6b3fb802cf37ede1897afeea89c319021adcb4a0578b012d4",
+  "url": "https://www.youtube.com/watch?v=7rt2m_eojpk",
+  "title": "Schweinfurt Kampf 30",
+  "channel": "Media VDB",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "duration_s": 826.1,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Maik Ritter",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": "orthodox"
+   },
+   {
+    "name": "Carson Spencer",
+    "source": "germany_amateur",
+    "boxer_id": "1472635",
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": null,
+   "scheduled_rounds": 3,
+   "round_length_s": 180,
+   "result": "W-UD 3:0 (Maik Ritter)",
+   "location": "Bayern, Schweinfurt"
+  },
+  "notes": "Schweinfurt Boxen, Kampf 30, Ring 1, Livestream-Aufzeichnung, gleiche erhöhte feste Kamera wie Schweinfurt Kampf 13 und 26; hier bleibt die Totale auch in den Pausen (rote Ecke liegt vorne links nah an der Kamera, Trainer dort teils groß im Bild). Keine Schnitte. Titelkarte 0:00 bis ca. 0:05, Namensleiste unten, Ergebniskarte am Ende. R1 ca. 0:31 bis 3:34, Pause 3:34 bis 4:32, R2 4:32 bis ca. 8:12 (wirkt etwas länger, evtl. Unterbrechung), Pause 8:12 bis 9:12, R3 9:12 bis ca. 12:25, Urteil ca. 13:20 (Ritter einstimmig, 3x 30-27). Ritter rote Ecke (Levelchange MMA Oberursel, 73,0 kg): schwarzes Trägershirt, schwarze Hose mit grau-weißem Muster, rote Handschuhe, kurze blonde Haare. Spencer blaue Ecke (vereinslos, 72,0 kg): schwarzes Trägershirt mit gelbem Rand, schwarze Hose mit gelbem Bund, blaue Handschuhe, rotblonde Haare. Beide ohne Kopfschutz, beide schwarz gekleidet, Unterscheidung über Handschuhfarbe und gelben Bund. Klasse Mittelgewicht (M75kg). Ritter Normalauslage (aus Bildern). Spencer ist auch in start_v1 (Markt Erlbach Kampf 24); dieser Kampf steht nicht in seiner Kampfliste."
+ },
+ {
+  "bout_video_id": "cd838f16-54dc-4ad4-8944-1d2ee9c6d679",
+  "kind": "amateur_fixed",
+  "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/cd838f16-54dc-4ad4-8944-1d2ee9c6d679/source.mp4",
+  "media_sha256": "2a4d80a4004d22160e6531788ac63d3b385f6156d3ae4160abdd1befeaeab7ef",
+  "url": "https://www.youtube.com/watch?v=TABMggmxAmI",
+  "title": "DM 2025 Junioren U17 Bremerhaven Finale bis 70kg Rouhef Hasso, Boxclub Redtel",
+  "channel": "Holger Redtel",
+  "width": 2336,
+  "height": 1080,
+  "fps": 30.0,
+  "duration_s": 691.2,
+  "has_audio": true,
+  "fighters": [
+   {
+    "name": "Rouhef Hasso",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   },
+   {
+    "name": "unbekannt (Team NRW, blaue Ecke)",
+    "source": "unmatched",
+    "boxer_id": null,
+    "stance": null
+   }
+  ],
+  "bout": {
+   "date": null,
+   "scheduled_rounds": 3,
+   "round_length_s": 120,
+   "result": null,
+   "location": "Bremen, Bremerhaven (Deutsche Meisterschaft U17 2025, Finale)"
+  },
+  "notes": "DM 2025 Juniorinnen U17 in Bremerhaven, Finale bis 70 kg, Frauen. Feste Kamera (Handy auf Stativ) von der Tribüne, ganzer Ring im Bild, Kämpferinnen klein (ca. 150 bis 250 px hoch), untere Körperteile zeitweise von den Seilen überdeckt; keine Schnitte, erst ab ca. 11:00 leicht verschoben. Bild 2336x1080 (VP9). Rote Ecke rechts im Bild, blaue Ecke links. R1 ca. 1:20 bis 3:20, Pause 3:20 bis 4:15, R2 4:15 bis 6:20, lange Pause 6:20 bis ca. 7:55, R3 7:55 bis ca. 9:57, danach Urteil (Ergebnis im Bild nicht eindeutig). Rundenlänge 2 Minuten. Rote Ecke: Rouhef Hasso (Boxclub Redtel, Brandenburg, laut Titel), rotes Trikot, rote Hose, roter Kopfschutz, dunkle geflochtene Zöpfe. Blaue Ecke: Gegnerin von Team NRW (Name unbekannt), blaues Trikot mit Aufschrift TEAM NRW, blaue Hose, blauer Kopfschutz, blonde Haare. Daten enthalten keine Frauen; Finaltag laut Männerfinals in den Daten vermutlich 2025-04-05. Upload 2025-09-06."
+ }
+]

@@ -1,0 +1,722 @@
+[
+  {
+    "bout_video_id": "fa138eef-9f67-4619-be2f-e325a51fa5a9",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/fa138eef-9f67-4619-be2f-e325a51fa5a9/source.mp4",
+    "media_sha256": "e514b4758f5775c71f929d62e71da29f7573f52b0004183eeb644eb917f69173",
+    "url": "https://archive.org/details/cleveoh-Boxing_-_Pick_Up_The_Gloves_and_Put_Down_The_Guns_07.09.22",
+    "title": "Boxing: Pick Up The Gloves and Put Down The Guns 07.09.22 – Willie Hardy vs. Jose Jacinto",
+    "channel": "TV20 Cleveland (cleveoh, Internet Archive Community Media)",
+    "width": 1280,
+    "height": 720,
+    "fps": 59.94,
+    "duration_s": 701.8,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Willie Hardy",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Jose Jacinto",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2022-07-09",
+      "scheduled_rounds": 3,
+      "round_length_s": null,
+      "result": null,
+      "location": "Lonnie Burten Recreation Center, Cleveland, Ohio, USA"
+    },
+    "notes": "Ausschnitt 33:20–45:02 der Quellsendung (TV20 Sports, Cleveland PAL Amateurabend). Amateurkampf 175/176 lbs, Mehrkamera-Produktion mit Wiederholungen und Rundenuhr ('Round 1/2/3' unten rechts). Beginnt mit Ende der Siegerehrung des Vorkampfs (Braylon Lane), R1 beginnt ca. 1:10; Pausen vom Sender gekürzt; am Ende Ringsprecher mit Urteil (ca. 11:20). Hardy (24 J., blaue Ecke): blaues Trikot mit Aufschrift 'Free NuNu Dada & Hardy', blaue Hose, blaue Handschuhe, blauer Kopfschutz. Jacinto (24 J., rote Ecke): rotes Trägershirt 'DMC Boxing Team', schwarze Hose, rote Handschuhe, schwarzer Kopfschutz."
+  },
+  {
+    "bout_video_id": "2b3b9efa-750e-4600-85c6-282128f9bcd6",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/2b3b9efa-750e-4600-85c6-282128f9bcd6/source.mp4",
+    "media_sha256": "2fd0e7e2b5d2623a6c90e14534b76965ca558370ef68b4f4d3f94842526e5bc5",
+    "url": "https://archive.org/details/cleveoh-Boxing_-_Pick_Up_The_Gloves_and_Put_Down_The_Guns_07.09.22",
+    "title": "Boxing: Pick Up The Gloves and Put Down The Guns 07.09.22 – Andrew Zammit vs. Melvin Thomas Jr.",
+    "channel": "TV20 Cleveland (cleveoh, Internet Archive Community Media)",
+    "width": 1280,
+    "height": 720,
+    "fps": 59.94,
+    "duration_s": 943.3,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Andrew Zammit",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Melvin Thomas Jr.",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2022-07-09",
+      "scheduled_rounds": 3,
+      "round_length_s": null,
+      "result": "W (Andrew Zammit)",
+      "location": "Lonnie Burten Recreation Center, Cleveland, Ohio, USA"
+    },
+    "notes": "Ausschnitt 61:00–76:43 der Quellsendung (TV20 Sports, Cleveland PAL Amateurabend, 6 Kämpfe). Amateur-Hauptkampf, Mehrkamera-Produktion mit Wiederholungen ('Replay'-Einblendung) und Rundenuhr unten rechts. Vorstellung ab ca. 0:00, R1 beginnt ca. 1:30; Pausen vom Sender gekürzt. Zammit (22 J., 163 lbs, blaue Ecke): schwarzes Trägershirt 'DMC Boxing', schwarze Hose mit weißem Rand, blaue Handschuhe, blauer Kopfschutz. Thomas Jr. (29 J., 165 lbs, rote Ecke): Camouflage-Shirt und -Hose, rote Handschuhe, blauer Kopfschutz. Sieger laut Einblendung Andrew Zammit (ca. 15:00)."
+  },
+  {
+    "bout_video_id": "34124161-1671-408d-8402-2e4b59253473",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/34124161-1671-408d-8402-2e4b59253473/source.mp4",
+    "media_sha256": "002857f0378f2ad56bec1ada6364a290365671d8454a6c0b35279b7b4d8d1dfb",
+    "url": "https://archive.org/details/HBO-WCB-HOPKINS-x-CLOUD-and-THURMAN-x-ZAVECK-3.9.13",
+    "title": "HBO World Championship Boxing: Keith Thurman vs. Jan Zaveck (3.9.2013)",
+    "channel": "Internet Archive (opensource_movies, HBO-Mitschnitt)",
+    "width": 1280,
+    "height": 720,
+    "fps": 29.97,
+    "duration_s": 4104.8,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Keith Thurman",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": "orthodox"
+      },
+      {
+        "name": "Jan Zaveck",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": "orthodox"
+      }
+    ],
+    "bout": {
+      "date": "2013-03-09",
+      "scheduled_rounds": 12,
+      "round_length_s": 180,
+      "result": "W-UD 12/12 (Keith Thurman)",
+      "location": "Barclays Center, Brooklyn, New York, USA"
+    },
+    "notes": "Komplette HBO-Übertragung (720p, 29.97 fps) aus dem Barclays Center: Vorberichte, Tale of the Tape, Einmärsche, Ringsprecher Michael Buffer; R1 beginnt ca. 14:00 (Rundenuhr unten rechts zählt Restzeit, z. B. '1:30 5 of 12'). Alle 12 Runden mit Pausen in der Ecke, ab ca. 62:00 Urteil, Punktkarten, CompuBox und Interview. Zwischendurch kurzer Hinweis auf Hopkins vs. Cloud. Thurman: weiße Hose mit blau-rotem Muster ('ONE TIME'), blau-weiß-rote Handschuhe; Zaveck (Dejan Zavec): blaue Hose mit weißem Bund und Aufschrift 'DEJAN ZAVEC', silbergraue Handschuhe. Blauer Ringboden mit Corona-Werbung."
+  },
+  {
+    "bout_video_id": "29fb93ef-f671-473f-860c-5b4ac41034e9",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/29fb93ef-f671-473f-860c-5b4ac41034e9/source.mp4",
+    "media_sha256": "8a78e2b8c552fba161fa0b68dd4f1158f9ff83562103a62d2997af98fe2d61c1",
+    "url": "https://archive.org/details/Palolo_Boxing_Club_Presents_Amateur_Boxing_-_8_30_14",
+    "title": "Palolo Boxing Club Presents Amateur Boxing - 8/30/14 (Pacific Rim of Fire) – Kim Waechter vs. Delgado (Frauen)",
+    "channel": "Olelo Community Media (Internet Archive Community Media)",
+    "width": 1280,
+    "height": 720,
+    "fps": 29.97,
+    "duration_s": 781.3,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Kim Waechter",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Delgado",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2014-08-30",
+      "scheduled_rounds": 3,
+      "round_length_s": 120,
+      "result": null,
+      "location": "Palolo District Park Gym, Honolulu, Hawaii, USA"
+    },
+    "notes": "Frauen-Amateurkampf 140 lbs, Ausschnitt 63:30–76:31 der Quellsendung (Palolo BC und Kawano BC, 'Pacific Rim of Fire'). Mehrkamera-Produktion (Ringseite und erhöhte Totale), Einblendungen mit Namen und Rundenuhr unten rechts ('ROUND 1 2:00' zählt herunter, 2-Minuten-Runden). R1 beginnt ca. 2:00; Pausen teils gekürzt. Waechter (Palolo Boxing Club): schwarzes Trägershirt, schwarze Hose mit gelbem Bund, rote Handschuhe, dunkelblauer Kopfschutz. Delgado: dunkelblaues Trikot mit 'USA', dunkelblaue Hose, blaue Handschuhe, blauer Kopfschutz, tätowierter Arm. Am Ende Medaillen für beide, Sieger nicht erkannt."
+  },
+  {
+    "bout_video_id": "36f0a0d9-4a11-41ab-8149-197da9fcca0f",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/36f0a0d9-4a11-41ab-8149-197da9fcca0f/source.mp4",
+    "media_sha256": "fb02cdaa9c4e3d17faea6c06ea78f53bede0375afe7567722b984fe151f786d1",
+    "url": "https://archive.org/details/Palolo_Boxing_Club_Presents_Amateur_Boxing_-_8_30_14",
+    "title": "Palolo Boxing Club Presents Amateur Boxing - 8/30/14 (Pacific Rim of Fire) – Matthew Nainoa Perez vs. Fred Domingo",
+    "channel": "Olelo Community Media (Internet Archive Community Media)",
+    "width": 1280,
+    "height": 720,
+    "fps": 29.97,
+    "duration_s": 836.4,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Matthew Nainoa Perez",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Fred Domingo",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2014-08-30",
+      "scheduled_rounds": 3,
+      "round_length_s": 120,
+      "result": "W-SD (Matthew Nainoa Perez)",
+      "location": "Palolo District Park Gym, Honolulu, Hawaii, USA"
+    },
+    "notes": "Amateurkampf 125 lbs (Jugend/junge Männer), letzter Kampf des Abends, Ausschnitt 94:40–108:36 der Quellsendung. Mehrkamera-Produktion mit Namenseinblendungen und Rundenuhr ('ROUND 1 2:00', 2-Minuten-Runden). R1 beginnt ca. 1:20. Perez (Boxfit808 BC, rote Ecke): rotes Trikot 'HAWAII', rote Hose, weißer Title-Kopfschutz, rote Handschuhe. Domingo (Kawano BC, blaue Ecke): weißes Trikot mit blauem Rand, blaue Hose, blauer Kopfschutz, blaue Handschuhe. Sieger Perez nach Split Decision (Einblendung am Ende)."
+  },
+  {
+    "bout_video_id": "7e8711fe-e6f4-49ed-982e-e2c4da117ad9",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/7e8711fe-e6f4-49ed-982e-e2c4da117ad9/source.mp4",
+    "media_sha256": "bd15cbd6384c7b214b799143a9e507550f05e2c5eb11a2c9d6b65f38ae490202",
+    "url": "https://archive.org/details/HBO-WCB-HOPKINS-x-CLOUD-and-THURMAN-x-ZAVECK-3.9.13",
+    "title": "HBO World Championship Boxing: Bernard Hopkins vs. Tavoris Cloud (3.9.2013)",
+    "channel": "Internet Archive (opensource_movies, HBO-Mitschnitt)",
+    "width": 1280,
+    "height": 720,
+    "fps": 29.97,
+    "duration_s": 4491.2,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Bernard Hopkins",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": "orthodox"
+      },
+      {
+        "name": "Tavoris Cloud",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": "orthodox"
+      }
+    ],
+    "bout": {
+      "date": "2013-03-09",
+      "scheduled_rounds": 12,
+      "round_length_s": 180,
+      "result": "W-UD 12/12 (Bernard Hopkins)",
+      "location": "Barclays Center, Brooklyn, New York, USA"
+    },
+    "notes": "Komplette HBO-Übertragung (720p, 29.97 fps), IBF-Halbschwergewicht-WM. Vorberichte, Tale of the Tape, Einmärsche, Michael Buffer; R1 beginnt ca. 16:19 (Rundenuhr unten rechts zählt Restzeit, z. B. '2:49 1 of 12'). Alle 12 Runden mit Pausen, ab ca. 66:00 Urteil, CompuBox, Interview, Vorschau. Laut Einblendung 'Trunk colors': Cloud weiß, Hopkins lila. Hopkins: lila Hose mit weißem Bund ('B-HOP'), lila-weiße Handschuhe; Cloud: schwarz-weiß gemusterte Hose (Zebra-Muster), schwarze Handschuhe. Blauer Ringboden mit Corona-Werbung."
+  },
+  {
+    "bout_video_id": "3c5233b0-51fa-408d-b9a4-fba638751f81",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/3c5233b0-51fa-408d-b9a4-fba638751f81/source.mp4",
+    "media_sha256": "71319f119ecab83fa0174034a62134b06d9148c1e073ff24342b522a21f1088f",
+    "url": "https://www.dailymotion.com/video/x4flpz7",
+    "title": "2016 AIBA Women's World Boxing Championships - Session 1A – Mary Kom Hmangte (IND) vs. Juliana Söderström (SWE), Fliegengewicht 51 kg, Runde der letzten 32",
+    "channel": "IBA-Boxing (Dailymotion)",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 925.2,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Mary Kom Hmangte",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": "orthodox"
+      },
+      {
+        "name": "Juliana Söderström",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 4,
+      "round_length_s": 120,
+      "result": "W-PTS 3:0 (Mary Kom Hmangte), 40:36 auf allen Karten",
+      "location": "Astana, Kasachstan (AIBA Women's World Championships, Mai 2016)"
+    },
+    "notes": "Frauen-WM 2016 Astana, 51 kg, Ausschnitt 17:30–32:55 der Sessionaufzeichnung (1080p 25 fps). Offizielle TV-Produktion mit mehreren Kameras (Totale, Ringseite, Ecken); Einblendung oben links mit Flaggen, Runde und Restzeit ('1st 1:54'), 4 Runden à 2 Minuten mit 1 Minute Pause in der Ecke. Beginnt mit leerem Ring, Vorstellung ab ca. 1:40, R1 beginnt ca. 2:29; Ende mit Gesamtwertung. Mary Kom (IND, rote Ecke): rotes Trikot, rote Hose, roter Kopfschutz, rote Handschuhe. Söderström (SWE, blaue Ecke): blaues Trikot mit Schweden-Wappen, blaue Hose, blauer Kopfschutz, blaue Handschuhe. Ringrichterin Marcela Paula Souza (BRA)."
+  },
+  {
+    "bout_video_id": "4104e955-b9c0-4f77-9655-189764a2a9a7",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/4104e955-b9c0-4f77-9655-189764a2a9a7/source.mp4",
+    "media_sha256": "642e3301b93bdbca926549150a3b7f6236a870ca604e58f38195ad2021f5774a",
+    "url": "https://www.dailymotion.com/video/x4flpz7",
+    "title": "2016 AIBA Women's World Boxing Championships - Session 1A – Azize Nimani (GER) vs. Nandintsetseg Myagmardulam (MGL), Fliegengewicht 51 kg, Runde der letzten 32",
+    "channel": "IBA-Boxing (Dailymotion)",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 875.1,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Azize Nimani",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Nandintsetseg Myagmardulam",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 4,
+      "round_length_s": 120,
+      "result": "W-PTS 3:0 (Azize Nimani)",
+      "location": "Astana, Kasachstan (AIBA Women's World Championships, Mai 2016)"
+    },
+    "notes": "Frauen-WM 2016 Astana, 51 kg, Ausschnitt 32:55–47:30 der Sessionaufzeichnung (1080p 25 fps), direkt nach Kom vs. Söderström. Offizielle TV-Produktion mit mehreren Kameras; Einblendung oben links mit Flaggen, Runde und Restzeit, 4 Runden à 2 Minuten. Beginnt mit Wertung des Vorkampfs und Vorstellung, R1 beginnt ca. 2:25; am Ende Urteil 'Winner on Points (3:0)' für Nimani. Nimani (GER, rote Ecke): rotes Trikot 'GER', rote Hose, roter Kopfschutz, rote Handschuhe, kurze helle Haare. Myagmardulam (MGL, blaue Ecke): blaues Trikot 'MGL', blaue Hose, blauer Kopfschutz, blaue Handschuhe. Ringrichterin Julia Borisova Boteva (BUL). Nimani nicht in den BoxRec-Deutschlanddaten gefunden."
+  },
+  {
+    "bout_video_id": "8d49d290-0683-4b3c-bfc1-f69300947a6a",
+    "kind": "amateur_fixed",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/8d49d290-0683-4b3c-bfc1-f69300947a6a/source.mp4",
+    "media_sha256": "4a311f1c7aa1a939178e6d73669ccdc252ca98fb2a6983b18e16518cd1969ec0",
+    "url": "https://archive.org/details/bptvpa-Revolution_Championship_Boxing_-_8_7_21",
+    "title": "Revolution Championship Boxing - 8/7/21 – Jess Cimino vs. Tonya Hopkins",
+    "channel": "BPTV Bethel Park Public Access Television (Internet Archive Community Media)",
+    "width": 1280,
+    "height": 720,
+    "fps": 29.97,
+    "duration_s": 465.9,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Jess Cimino",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Tonya Hopkins",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2021-08-07",
+      "scheduled_rounds": null,
+      "round_length_s": 120,
+      "result": null,
+      "location": "Moundsville, West Virginia, USA (laut Beschreibung 'Taped at Moundsville Prison')"
+    },
+    "notes": "Frauen-Profikampf, Ausschnitt 31:20–39:05 der Quellsendung. Eine feste Kamera vom Publikum aus (schräg über Tische hinweg, ganzer Ring sichtbar, Ringpfosten und Seile im Vordergrund, gelegentlich stehende Zuschauer im Bild). Vom Sender geschnitten: Namenskarte (0:20), eingeblendete Rundenkarten ('Round 3'), Pausen herausgeschnitten, daher nur ca. 7,5 min. R1 beginnt ca. 0:30, danach mindestens 3 Runden à ca. 2 min, am Ende Urteilsverkündung in Ringmitte (ab ca. 7:00). Cimino blaue Ecke, Hopkins rote Ecke; eine Boxerin in schwarzem Top und schwarzer Hose (Tattoo am Rücken), die andere mit rot-weißer Hose – Zuordnung zu den Namen unsicher. Kämpferinnen klein im Bild (ca. 150–200 px hoch)."
+  },
+  {
+    "bout_video_id": "605efb0f-d5da-4b6b-b224-938c9d506bd8",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/605efb0f-d5da-4b6b-b224-938c9d506bd8/source.mp4",
+    "media_sha256": "8be48ef50ee5cf0ad02e34455be9c650f8264b6f43d75e4745a9171fd119a965",
+    "url": "https://archive.org/details/vasyl-lomachenko-vs-nicholas-walters-full-fight",
+    "title": "Vasyl Lomachenko vs Nicholas Walters Full Fight",
+    "channel": "Internet Archive (opensource_movies, HBO-Mitschnitt)",
+    "width": 1280,
+    "height": 720,
+    "fps": 29.97,
+    "duration_s": 2078.9,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Vasyl Lomachenko",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": "southpaw"
+      },
+      {
+        "name": "Nicholas Walters",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": "orthodox"
+      }
+    ],
+    "bout": {
+      "date": "2016-11-26",
+      "scheduled_rounds": 12,
+      "round_length_s": 180,
+      "result": "W-RTD 7/12 (Vasyl Lomachenko)",
+      "location": "The Cosmopolitan, Las Vegas, Nevada, USA"
+    },
+    "notes": "HBO-Übertragung (720p, 29.97 fps), WBO-Superfedergewicht-WM. Beginnt mit Einmärschen und Regeln, R1 beginnt ca. 3:26 (Rundenuhr unten rechts zählt Restzeit, z. B. '2:26 1 of 12'). 7 Runden mit Pausen in der Ecke, Walters gibt nach R7 in der Ecke auf, danach Urteil und Schlagstatistik (Ende ca. 34:30). Lomachenko (Rechtsausleger): blau-gelbe Hose, lila-weiße Handschuhe, Tattoo auf der Schulter; Walters: schwarze Hose mit grün-gelbem Jamaika-Muster, schwarze Handschuhe. Ringboden blau mit Top-Rank-/Tecate-Logos."
+  },
+  {
+    "bout_video_id": "0df8983c-2975-4cd8-a569-9827fc1dfe33",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/0df8983c-2975-4cd8-a569-9827fc1dfe33/source.mp4",
+    "media_sha256": "43b1d858e681ce879b7f30932e2b335265006e1ef52dea1e3d05116c1ee9a95d",
+    "url": "https://archive.org/details/label-boxe-2023-06-22-23",
+    "title": "Label Boxe 2023 teofimo vs josh taylor",
+    "channel": "Internet Archive (beIN Sports France 'Label Boxe Retro'-Mitschnitt)",
+    "width": 1920,
+    "height": 1080,
+    "fps": 50.0,
+    "duration_s": 3367.8,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Teofimo Lopez",
+        "source": "usa_pro",
+        "boxer_id": "776269",
+        "stance": "orthodox"
+      },
+      {
+        "name": "Josh Taylor",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": "southpaw"
+      }
+    ],
+    "bout": {
+      "date": "2023-06-10",
+      "scheduled_rounds": 12,
+      "round_length_s": 180,
+      "result": "W-UD 12/12 (Teofimo Lopez)",
+      "location": "Madison Square Garden (Theater), New York, USA"
+    },
+    "notes": "beIN-Sports-Wiederholung ('Label Boxe Retro', französischer Kommentar) der Top-Rank/ESPN-Produktion, WBO-Halbweltergewicht-WM, 1080p 50 fps. Kurze Studio-Anmoderation und Einmärsche, R1 beginnt ca. 3:25 (Top-Rank-Einblendung unten links mit Runde und Restzeit, z. B. 'ROUND 1 OF 12'). Pausen in der Ecke sichtbar; eingefügte Werbeblöcke ('PUB', ca. 30:00–33:00), Senderlogo oben rechts. Aufzeichnung endet während R12 (kein Urteil im Video). Lopez: mintgrün-weiße Hose, goldene Handschuhe, großes Rückentattoo; Taylor (Linksausleger): grau-grün karierte Hose (Tartan, Aufschrift 'TAYLOR'), weiße Handschuhe. Blauer Ringboden mit Bud-Light-Logo."
+  },
+  {
+    "bout_video_id": "4945d083-afbe-4a3b-9253-beebff312a1a",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/4945d083-afbe-4a3b-9253-beebff312a1a/source.mp4",
+    "media_sha256": "ed8039161b6be355befc7b2deed63872b74e841eb62524abc56959ee26d84a8f",
+    "url": "https://archive.org/details/finales-homme-boxe-jeux-des-iles-de-l-ocean-indien-2023",
+    "title": "Finales Homme Boxe, Jeux des Îles de l'Océan Indien 2023 – Finale 57 kg: Niven Chemben (MRI) vs. Maoulana Ali (REU)",
+    "channel": "Internet Archive (opensource_movies)",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 905.0,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Niven Chemben",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Maoulana Ali",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": "W (Niven Chemben)",
+      "location": "Antananarivo, Madagaskar (Jeux des Îles de l'Océan Indien, Sept. 2023)"
+    },
+    "notes": "Amateur-Finale 57 kg, Ausschnitt 24:00–39:05 der Aufzeichnung (1080p 25 fps). TV-Produktion, überwiegend feste erhöhte Totale aus einer Ringecke, dazwischen Nahaufnahmen von Ringseite; Einblendung unten links mit Flaggen und Rundennummer ('MRI/REU 1'). Kampfrichter-/Publikumsbilder vor dem Kampf, Namenseinblendungen ca. 1:20, R1 beginnt ca. 1:20–1:30; Pausen mit Ecken sichtbar; Siegerverkündung ab ca. 14:00. Chemben (Mauritius, rote Ecke): rotes Trikot 'MRI', rote Hose, rote Handschuhe, kein Kopfschutz. Ali (Réunion, blaue Ecke): blaues Trikot, blaue Hose, blaue Handschuhe, rot gefärbte Haare. Männer-Elite ohne Kopfschutz."
+  },
+  {
+    "bout_video_id": "ce10fb37-13d3-4fa5-915f-f84e29ee6518",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/ce10fb37-13d3-4fa5-915f-f84e29ee6518/source.mp4",
+    "media_sha256": "4f392fd94875139096edf3568c690abe0877a571f2ffd0b0184c52fc5ce4c2a5",
+    "url": "https://archive.org/details/junto-nakatani-vs.-ryosuke-nishida-08-06-2025-full-fight-1280x-720",
+    "title": "Junto Nakatani vs. Ryosuke Nishida (08-06-2025) Full Fight",
+    "channel": "Internet Archive (opensource_movies, ESPN/Top-Rank-Mitschnitt)",
+    "width": 1280,
+    "height": 720,
+    "fps": 29.97,
+    "duration_s": 1632.6,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Junto Nakatani",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": "southpaw"
+      },
+      {
+        "name": "Ryosuke Nishida",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": "southpaw"
+      }
+    ],
+    "bout": {
+      "date": "2025-06-08",
+      "scheduled_rounds": 12,
+      "round_length_s": 180,
+      "result": "W-RTD 6/12 (Junto Nakatani)",
+      "location": "Ariake Arena, Tokio, Japan"
+    },
+    "notes": "ESPN/Top-Rank-Übertragung (720p, 29.97 fps) der Bantamgewicht-Vereinigung WBC/IBF. Beginnt mit Tale of the Tape, R1 beginnt ca. 0:35 (Top-Rank-Einblendung unten links: 'ROUND 1 OF 12' mit Restzeit). Zwischen den Runden oft 'COMMERCIAL BREAK'-Tafel statt Pause; 6 Runden, Nishida gibt nach R6 in der Ecke auf (Augenverletzung), danach Gürtelübergabe (Ende ca. 27:00). Beide Linksausleger. Nakatani: bordeauxrot-weiße Hose (Farbchip in der Einblendung bordeaux); Nishida: weiß-silberne Hose (Farbchip weiß). Weißer Ringboden mit Prime-/Darts-Up-Logos."
+  },
+  {
+    "bout_video_id": "fce6ef83-e5ff-4366-8f4f-e7a6ad755588",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/fce6ef83-e5ff-4366-8f4f-e7a6ad755588/source.mp4",
+    "media_sha256": "5b8b6122e5425111cd39416682859bed2f912bc0678c593f988e2363b90285cd",
+    "url": "https://www.dailymotion.com/video/x8637hz",
+    "title": "Boks Grand Prix - 2021.12.04 – Edin Sejdinovic (SLO) vs. Filip Kolar (CRO), bis 71 kg",
+    "channel": "AGATIN_TV (Dailymotion)",
+    "width": 1920,
+    "height": 1080,
+    "fps": 50.0,
+    "duration_s": 900.0,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Edin Sejdinovic",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Filip Kolar",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2021-12-04",
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": null,
+      "location": "Zagreb, Kroatien (Grand Prix Zagreb 2021)"
+    },
+    "notes": "Amateurkampf bis 71 kg beim Grand Prix Zagreb, Ausschnitt 68:00–83:00 der Livestream-Aufzeichnung (1080p 50 fps). Mehrkamera-TV-Produktion (Totale, Ringseite, Handkamera), Rundenuhr unten links zählt Restzeit ('2:46 1. RUNDA'). Beginnt mit Tanzshow und Ringvorstellung (Namenseinblendung ca. 2:00), R1 beginnt ca. 2:05; Pausen mit Ecken sichtbar, kurze Grafik-Wischblenden; Siegerehrung mit Blumen am Ende (ab ca. 13:30). Sejdinovic (rote Ecke, Slowenien): rotes Trikot 'SLO', rote Hose, rote Handschuhe. Kolar (blaue Ecke, Kroatien): blaues Trikot, blaue Hose mit Karomuster, blaue Handschuhe. Kein Kopfschutz. Blauer Ringboden, dunkle Halle."
+  },
+  {
+    "bout_video_id": "e66a1daa-8e5f-4051-9032-e315032b811b",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/e66a1daa-8e5f-4051-9032-e315032b811b/source.mp4",
+    "media_sha256": "d808d19aeac176199447900a5691ac94dfc1825738bfd9eb18c3523106fb503b",
+    "url": "https://archive.org/details/finales-homme-boxe-jeux-des-iles-de-l-ocean-indien-2023",
+    "title": "Finales Homme Boxe, Jeux des Îles de l'Océan Indien 2023 – Finale 63,5 kg: Ryan Bieou (REU) vs. Richarno Colin (MRI)",
+    "channel": "Internet Archive (opensource_movies)",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 860.0,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Ryan Bieou",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Richarno Colin",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": "W (Richarno Colin)",
+      "location": "Antananarivo, Madagaskar (Jeux des Îles de l'Océan Indien, Sept. 2023)"
+    },
+    "notes": "Amateur-Finale 63,5 kg, Ausschnitt 56:30–70:50 derselben Aufzeichnung wie Chemben vs. Ali (1080p 25 fps). TV-Produktion, überwiegend feste erhöhte Totale aus einer Ringecke, dazwischen Nahaufnahmen; Einblendung unten links mit Flaggen und Rundennummer ('REU/MRI 1'). Namenseinblendungen ca. 0:24–0:45, R1 beginnt ca. 1:15; Pausen mit Ecken sichtbar; Siegereinblendung 'VAINQUEUR Richarno Colin' ca. 13:30. Bieou (Réunion, rote Ecke): rotes Trikot, rote Hose, rote Handschuhe, lockige Haare. Colin (Mauritius, blaue Ecke): blaues Trikot 'MRI COLIN', blaue Hose, blaue Handschuhe. Kein Kopfschutz."
+  },
+  {
+    "bout_video_id": "1c1ff5d5-c003-4dea-b851-dfb7a8c23d0a",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/1c1ff5d5-c003-4dea-b851-dfb7a8c23d0a/source.mp4",
+    "media_sha256": "0eb51f833bb88c0dbcd2ba1a9ac70b2d3182452969f1a3f2546fb089c07d654b",
+    "url": "https://www.dailymotion.com/video/x4ja9z3",
+    "title": "AIBA 2016 World Qualification Event Session 16A – Halbfinale Fliegengewicht 52 kg: Daniel Asenov (BUL) vs. Antonio Vargas (USA)",
+    "channel": "IBA-Boxing (Dailymotion)",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 860.0,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Daniel Asenov",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Antonio Vargas",
+        "source": "usa_pro",
+        "boxer_id": "785689",
+        "stance": "orthodox"
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 3,
+      "round_length_s": 180,
+      "result": "W-PTS 3:0 (Daniel Asenov)",
+      "location": "Sarhadchi Sport Olympic Center, Baku, Aserbaidschan (AIBA World Olympic Qualification, Juni 2016)"
+    },
+    "notes": "Olympia-Qualifikation 2016 Baku, Herren 52 kg Halbfinale, Ausschnitt 2:20–16:40 der Sessionaufzeichnung (1080p 25 fps). Offizielle TV-Produktion mit mehreren Kameras (Totale, Ringseite, Ecken); Einblendung oben links mit Flaggen, Runde und Restzeit ('1st 2:45'), 3 Runden à 3 Minuten, Pausen in der Ecke sichtbar. Einmarsch, R1 beginnt ca. 2:00; Gesamtwertung ca. 14:00, danach Siegerverkündung 'Winner on Points (3:0)' Asenov. Asenov (BUL, rote Ecke): rotes Trikot, rote Hose, rote Handschuhe. Vargas (USA, blaue Ecke): blaues Trikot 'USA', blaue Hose, blaue Handschuhe. Kein Kopfschutz. Hellblauer Ringboden, Ringrichterin."
+  },
+  {
+    "bout_video_id": "29cf8219-4c82-4f21-b624-9fe366cd22d5",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/29cf8219-4c82-4f21-b624-9fe366cd22d5/source.mp4",
+    "media_sha256": "69c12311de7a1aa7012e5794e95672c2008f9c6e6643518203bb8454a7765543",
+    "url": "https://archive.org/details/carl-froch-vs-george-groves-full-fight-hd",
+    "title": "Carl Froch vs George Groves Full Fight HD",
+    "channel": "Internet Archive (opensource_movies, Sky-Sports-Box-Office-Mitschnitt)",
+    "width": 1280,
+    "height": 720,
+    "fps": 29.97,
+    "duration_s": 3425.4,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Carl Froch",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": "orthodox"
+      },
+      {
+        "name": "George Groves",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": "orthodox"
+      }
+    ],
+    "bout": {
+      "date": "2013-11-23",
+      "scheduled_rounds": 12,
+      "round_length_s": 180,
+      "result": "W-TKO 9/12 (Carl Froch)",
+      "location": "Phones 4u Arena, Manchester, England"
+    },
+    "notes": "Sky-Sports-Box-Office-Übertragung (720p, 29.97 fps), IBF/WBA-Supermittelgewicht-WM; Einblendung 'HD STREAMING' oben rechts (Mitschnitt-Logo). Einmärsche und Vorstellung, R1 beginnt ca. 2:50 (Rundenuhr unten links, z. B. '2:20 RND 1 of 12'). 9 Runden mit Pausen in der Ecke, Abbruch in R9 (ca. 37:30), danach Wiederholungen, Tumult im Ring und lange Interviews bis Ende. Laut Einblendung 'Trunks: Froch black, Groves blue'. Froch: schwarze Hose mit weißem Rand, schwarz-weiße Handschuhe; Groves: blaue Hose mit Union-Jack-Muster, blau-weiße Handschuhe, Tattoos am Arm. Blauer Ringboden mit bet365-Werbung."
+  },
+  {
+    "bout_video_id": "262d9c68-7214-48a6-8c30-af88e520b0f7",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/262d9c68-7214-48a6-8c30-af88e520b0f7/source.mp4",
+    "media_sha256": "317678c268d2a88d8c4adbffa9b130dcce6e0e9f9bcaa4e584c7059a5116a274",
+    "url": "https://archive.org/details/William_Sarge_Anderson_Boxing_Classic",
+    "title": "William Sarge Anderson Boxing Classic – Applewhite vs. Green",
+    "channel": "STLTV St. Louis (Internet Archive Community Media)",
+    "width": 1280,
+    "height": 720,
+    "fps": 23.976,
+    "duration_s": 491.6,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Applewhite",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Green",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 3,
+      "round_length_s": null,
+      "result": null,
+      "location": "St. Louis, Missouri, USA (Upload Mai 2017)"
+    },
+    "notes": "Amateurkampf (Erwachsene) beim William Sarge Anderson Boxing Classic, Ausschnitt 57:40–65:50 der Quellsendung (720p 23.976 fps). Mehrkamera-Produktion (feste Totale vom Saalende, zwei Kameras an Ringseite), Bauchbinde unten rechts mit Namen und Runde ('AppleWhite VS Green Round 1'). Vorstellung in den Ecken ab ca. 0:20, R1 beginnt ca. 0:55; Pausen vom Sender herausgeschnitten, Ende nach R3 ca. 8:00 (Urteil nicht gezeigt). Ein Boxer: weißes Trikot, weiße Hose, blauer Kopfschutz, rote Handschuhe; der andere: schwarzes Trikot, schwarze Hose mit weißen Sternen, schwarzer Kopfschutz, blaue Handschuhe. Zuordnung der Namen unsicher. Weißer Ringboden."
+  },
+  {
+    "bout_video_id": "b4471c30-0d2a-45c3-a2aa-3cf439fd3548",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/b4471c30-0d2a-45c3-a2aa-3cf439fd3548/source.mp4",
+    "media_sha256": "d26ca951c3b72a7fc1531f6f5b474b37d6a218996cdfa8c292d4abbf51b2f984",
+    "url": "https://archive.org/details/HBO-WCB-KOVALEV-x-SHABRANSKYY-and-SOSA-x-GAMBOA-11.25.17",
+    "title": "HBO World Championship Boxing: Jason Sosa vs Yuriorkis Gamboa (11.25.17)",
+    "channel": "Internet Archive (opensource_movies, HBO-Mitschnitt)",
+    "width": 854,
+    "height": 480,
+    "fps": 29.97,
+    "duration_s": 3199.5,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Jason Sosa",
+        "source": "usa_pro",
+        "boxer_id": "516570",
+        "stance": "orthodox"
+      },
+      {
+        "name": "Yuriorkis Gamboa",
+        "source": "unmatched",
+        "boxer_id": "391770",
+        "stance": "orthodox"
+      }
+    ],
+    "bout": {
+      "date": "2017-11-25",
+      "scheduled_rounds": 10,
+      "round_length_s": 180,
+      "result": "L-MD 10/10 (Jason Sosa)",
+      "location": "Madison Square Garden Theater, New York, USA"
+    },
+    "notes": "HBO-Übertragung (854x480, 29.97 fps). Beginnt mit HBO-Intro und Vorberichten (auch zu Kovalev vs. Shabranskyy), Tale of the Tape, Einmärsche, Michael Buffer; R1 beginnt ca. 7:20 (Rundenuhr unten rechts zählt Restzeit, z. B. '2:53 1st'). Alle 10 Runden mit Pausen in der Ecke, Gamboa in R7 am Boden, Urteil gegen Ende (ca. 50:00), danach HBO-Vorschau. Laut Einblendung 'Trunk colors': Gamboa rot, Sosa bordeaux mit Gold. Gamboa: rote Hose mit weißem Bund ('Y. GA'), rote Handschuhe; Sosa: bordeauxrote Hose mit Gold, rot-goldene Handschuhe, viele Tattoos. Blauer Ringboden (Medoff/Leon)."
+  },
+  {
+    "bout_video_id": "8d1e6712-a337-4adb-ba86-04255b9f3b7e",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/8d1e6712-a337-4adb-ba86-04255b9f3b7e/source.mp4",
+    "media_sha256": "9cc7984fbb0c70e52f8a45f0678655b19c8d43453e952a750d624c0ab724d115",
+    "url": "https://archive.org/details/hbo-bad-aka-hbo-boxings-final-broadcast-shields-x-hermans-estrada-x-mendez-and-b",
+    "title": "HBO Boxing After Dark [Final Broadcast] – Claressa Shields vs. Femke Hermans",
+    "channel": "Internet Archive (opensource_movies, HBO-Mitschnitt)",
+    "width": 854,
+    "height": 480,
+    "fps": 29.97,
+    "duration_s": 2241.0,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Claressa Shields",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": "orthodox"
+      },
+      {
+        "name": "Femke Hermans",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": "orthodox"
+      }
+    ],
+    "bout": {
+      "date": "2018-12-08",
+      "scheduled_rounds": 10,
+      "round_length_s": 120,
+      "result": "W-UD 10/10 (Claressa Shields)",
+      "location": "StubHub Center, Carson, Kalifornien, USA"
+    },
+    "notes": "Frauen-Profikampf (Mittelgewicht, WBA/WBC/IBF), Ausschnitt 4:00–41:20 der letzten HBO-Boxing-Sendung (854x480, 29.97 fps). Beginnt mit Moderation (Lampley), Einmärschen und Gürteln; R1 beginnt ca. 4:15 (Rundenkarte, dann Rundenuhr unten links mit Namen 'SHIELDS/HERMANS' und Restzeit, 2-Minuten-Runden). Alle 10 Runden mit Pausen in der Ecke, einzelne Zeitlupen-Wiederholungen zwischen den Runden; am Ende Punch-Stats/Punch-Zone-Grafik (Urteil selbst kaum gezeigt). Shields: weißes Top (Nike), goldene Hose, weiß-rote Handschuhe, blaue Zöpfe; Hermans (Belgien): blaues Top, blaue Hose mit Aufschrift 'Femke' und Flaggenmuster, blaue Handschuhe, Zopf. Blauer Ringboden (Tecate)."
+  }
+]

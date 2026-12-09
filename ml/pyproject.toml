@@ -1,0 +1,63 @@
+[project]
+name = "boxinggpt-ml"
+version = "0.1.0"
+description = "BoxingGPT ML workbench"
+readme = "README.md"
+authors = [
+    { name = "arminajdarpasic", email = "arminajdarpasic6@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.6.0",
+    "dvc>=3.67.1",
+    "mlflow>=3.18.0",
+    "numpy>=2.5.4",
+    "onnx>=1.23.2",
+    "onnxruntime==1.31.*",
+    "onnxscript>=0.7.2",
+    "opencv-python-headless>=5.0.0.93",
+    "pydantic>=2.14.3",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.3",
+    "scipy>=1.18.1",
+    "torch>=2.15.0",
+]
+
+[project.scripts]
+contracts-sync = "boxinggpt_ml.contracts_tool:sync"
+contracts-check = "boxinggpt_ml.contracts_tool:check"
+pretrain-strike-encoder = "boxinggpt_ml.train.pretrain_encoder:main"
+train-strike-spotter = "boxinggpt_ml.train.strike_spotter:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "datamodel-code-generator>=0.90.0",
+    "onnxsim>=0.8.1",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.4",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "SIM", "RUF"]
+
+[tool.pyright]
+include = ["src", "scripts", "tests"]
+exclude = ["src/boxinggpt_ml/contracts"]
+typeCheckingMode = "strict"
+pythonVersion = "3.12"
+reportMissingTypeStubs = false
+reportUnknownMemberType = false
+reportUnknownVariableType = false
+reportUnknownArgumentType = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

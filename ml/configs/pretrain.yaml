@@ -1,0 +1,19 @@
+# Self supervised pretraining of the strike-spotter encoder (masked motion prediction).
+# Test videos of the strike datasets stay out.
+exclude_videos:
+  - 94cd4b28-a3f4-4e75-be21-c2ee8187b355
+  - 9a9d8265-21da-4ae0-bc26-7c8590a04092
+  - 4bd3c88e-b817-4625-a776-b460a7548e59
+  - 78279853-972e-43ec-a14f-dd92c4612cad
+model:
+  channels: 96
+  dilations: [1, 2, 4, 8, 16]
+  dropout: 0.1
+train:
+  steps: 20000
+  batch: 256
+  lr: 0.002
+  weight_decay: 0.02
+  mask_share: 0.4
+  mask_span: [4, 12]
+  seed: 3

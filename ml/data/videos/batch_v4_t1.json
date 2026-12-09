@@ -1,0 +1,322 @@
+[
+  {
+    "bout_video_id": "97a3ae19-cca4-4574-9e3e-afd373dedfb5",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/97a3ae19-cca4-4574-9e3e-afd373dedfb5/source.mp4",
+    "media_sha256": "a8c3556fc371425a886a998d60999957a1bb13a459672ed0946421a9cedc5477",
+    "url": "https://www.youtube.com/watch?v=5m2yvGBjz_8",
+    "title": "Станислав Калицкий vs Лэнди Крис Леон | Май, 18 2019 | RCC Boxing Promotions | Полный бой",
+    "channel": "RCC: MMA & Boxing",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 937.04,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Stanislav Kalitskiy",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Landy Cris Leon",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2019-05-18",
+      "scheduled_rounds": 8,
+      "round_length_s": 180,
+      "result": null,
+      "location": "Jekaterinburg, Russland"
+    },
+    "cut": {
+      "from_s": 61,
+      "to_s": 998
+    },
+    "notes": "RCC Boxing Promotions (Jekaterinburg, Russland), Profikampf der Männer über 8 Runden bis 59 kg (Superfedergewicht), Russland gegen Philippinen. TV-Produktion mit mehreren Kameras, Schnitten, Rundenuhr unten rechts ('ROUND x/8', zählt von 3:00 herunter) und Wiederholungen in den Pausen; meist ganzer Ring oder halbnahe Einstellung. Kalitskiy rot-schwarze Hose mit Tattoos, Leon rot-weiße Hose ('CRIS LEON') mit hellblauen Handschuhen. R1 ca. 0:20, R2 ca. 4:18, R3 ca. 8:18, R4 ca. 12:17 (Ende R4 ca. 15:17), Pausen vollständig."
+  },
+  {
+    "bout_video_id": "56975dbe-ccf2-4309-b090-5f3a717f001d",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/56975dbe-ccf2-4309-b090-5f3a717f001d/source.mp4",
+    "media_sha256": "b8c70126d6043eb0bcab0d782d82f62f4e6c531507d9a601035273b59a5a034a",
+    "url": "https://www.youtube.com/watch?v=tDAHioWo8N4",
+    "title": "Ahmad Rheda vs Jake Wyllie| Full Fight | No Limit Boxing | 📅 Nov 6, 2026",
+    "channel": "No Limit Boxing AU",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 921.02,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Ahmad Reda",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Jake Wyllie",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2026-11-06",
+      "scheduled_rounds": 10,
+      "round_length_s": 180,
+      "result": null,
+      "location": "Tik Tok Arena, Sydney, Australien"
+    },
+    "cut": {
+      "from_s": 0,
+      "to_s": 921
+    },
+    "notes": "No Limit Boxing (Main Event, Australien), Profikampf der Männer im Superleichtgewicht (63,5 kg) über 10 x 3 Minuten. TV-Produktion mit vielen Schnitten zwischen Totale und Nahaufnahmen, Score-Bug unten mit Rundenuhr ('x of 10', zählt von 3:00 herunter); Pausen mit Eckenbildern und Ringgirl. Reda schwarz-rote Hose mit Schriftzug 'REDA', Wyllie hellblau-graue Hose. Das Video beginnt direkt mit dem ersten Gong, daher kein Vorlauf: R1 ca. 0:01, R2 ca. 4:01, R3 ca. 8:01, R4 ca. 12:01 (Ende R4 ca. 15:01)."
+  },
+  {
+    "bout_video_id": "90536457-3735-4247-a1c8-28ec6f770efc",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/90536457-3735-4247-a1c8-28ec6f770efc/source.mp4",
+    "media_sha256": "d5b5215cf7de8aa15e8ad22be11bf77c0b2b6b0993b766ef385e521aa21b9a46",
+    "url": "https://www.youtube.com/watch?v=iJO0MRn5D_k",
+    "title": "A Bloodbath 🩸💥 Lauren Price v Stephanie Pineiro | FULL FIGHT",
+    "channel": "BOXXER",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 522.01,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Lauren Price",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Stephanie Pineiro",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 10,
+      "round_length_s": 120,
+      "result": null,
+      "location": "Utilita Arena, Cardiff, Wales"
+    },
+    "cut": {
+      "from_s": 13,
+      "to_s": 535
+    },
+    "notes": "BOXXER-Abend in Cardiff (live auf BBC Two), WM-Titelverteidigung im Weltergewicht der Frauen über 10 x 2 Minuten. TV-Produktion mit Schnitten zwischen Totale und Halbnahen, Score-Bug unten links mit Rundenuhr (zählt von 2:00 herunter); die Pausen sind im Upload fast vollständig herausgeschnitten (nur wenige Sekunden Ecke oder Nahaufnahme). Price weißes Oberteil und weiße Hose mit roten Handschuhen, Pineiro schwarz-goldenes Outfit ('PIÑEIRO'). R1 ca. 0:20, R2 ca. 2:27, R3 ca. 4:31, R4 ca. 6:37 (Ende R4 ca. 8:37, Schnitt kurz vor Beginn R5)."
+  },
+  {
+    "bout_video_id": "9f387cda-524a-4338-b75a-5760953f0a51",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/9f387cda-524a-4338-b75a-5760953f0a51/source.mp4",
+    "media_sha256": "d45e3070c2a261aef0b5e79f881f3a58c09ab18f08ea1637ced5e0f81b2a8a59",
+    "url": "https://www.youtube.com/watch?v=vnDREC2aDW4",
+    "title": "Leonardo Sánchez vs. Touba Niang - Boxeo de Primera - TyCSports",
+    "channel": "Boxeo de Primera Oficial",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "duration_s": 786.01,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Leonardo Sánchez",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Touba Niang",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2026-09-26",
+      "scheduled_rounds": 8,
+      "round_length_s": 180,
+      "result": null,
+      "location": "Estadio FAB (Federación Argentina de Box), Buenos Aires, Argentinien"
+    },
+    "cut": {
+      "from_s": 4,
+      "to_s": 790
+    },
+    "notes": "Boxeo de Primera (TyC Sports, Argentinien), Hauptkampf im Weltergewicht der Männer über 8 Runden um den WBA-Kontinentaltitel der Amerikas, Venezuela gegen Senegal. TV-Produktion mit Totale von oben, Halbnahen und Schnitten, Rundenuhr unten links (zählt von 3:00 herunter); die Pausen sind im Upload fast ganz herausgeschnitten. Sánchez schwarz-goldene Hose und blaue Handschuhe, Niang schwarz-pinke Hose mit blondierten Haaren. R1 ca. 0:20, R2 ca. 3:24, R3 ca. 6:38, R4 ca. 9:46 (Ende R4 ca. 12:46)."
+  },
+  {
+    "bout_video_id": "dd5c1b28-16d0-400e-a01b-5f92a9e6fad3",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/dd5c1b28-16d0-400e-a01b-5f92a9e6fad3/source.mp4",
+    "media_sha256": "b7702e08c04c6a546c0658b58206ffdf184ff9026728d5f5a6500cb7cbfa95ee",
+    "url": "https://www.youtube.com/watch?v=rzMvLxgBcJk",
+    "title": "Naoya Inoue vs MJ Akhmadaliev | FULL FIGHT",
+    "channel": "Top Rank Boxing",
+    "width": 1920,
+    "height": 1080,
+    "fps": 29.97,
+    "duration_s": 922.02,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Naoya Inoue",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Murodjon Akhmadaliev",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2025-09-14",
+      "scheduled_rounds": 12,
+      "round_length_s": 180,
+      "result": null,
+      "location": "IG Arena, Nagoya, Japan"
+    },
+    "cut": {
+      "from_s": 15,
+      "to_s": 937
+    },
+    "notes": "Top-Rank-Übertragung (ESPN-Feed) aus Nagoya, unumstrittene WM im Superbantamgewicht der Männer über 12 Runden, Japan gegen Usbekistan (Akhmadaliev Linksausleger). Viele Kameras mit Totalen von schräg oben, Halbnahen am Seil und Eckenbildern; Score-Bug unten links mit 'ROUND x OF 12' und Restzeit (in R4 ausgeblendet), Pausen im Upload auf ca. 45 bis 60 s gekürzt. Inoue schwarzer Bund mit weißer Hose ('docomo', 'Lemino'), Akhmadaliev weiße Hose mit rotem Wappen. R1 ca. 0:20, R2 ca. 4:17, R3 ca. 8:03, R4 ca. 12:02 (Ende R4 ca. 15:02)."
+  },
+  {
+    "bout_video_id": "964c0059-569b-42d8-95a6-cbb6783794e2",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/964c0059-569b-42d8-95a6-cbb6783794e2/source.mp4",
+    "media_sha256": "9d5926c81bde1381f99147e03dd6d93802f16037d669a5fe91564e8de3277cc6",
+    "url": "https://www.youtube.com/watch?v=eYUkUBE-2Wk",
+    "title": "FULL FIGHT | Seniesa Estrada vs. Marlen Esparza",
+    "channel": "DAZN Boxing",
+    "width": 1920,
+    "height": 1080,
+    "fps": 29.97,
+    "duration_s": 768.02,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Seniesa Estrada",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Marlen Esparza",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": "2019-11-02",
+      "scheduled_rounds": 10,
+      "round_length_s": 180,
+      "result": null,
+      "location": "MGM Grand Garden Arena, Las Vegas, USA"
+    },
+    "cut": {
+      "from_s": 141,
+      "to_s": 909
+    },
+    "notes": "DAZN-Übertragung (Golden Boy, Vorprogramm Canelo vs. Kovalev), Kampf der Frauen im Fliegengewicht über 10 Runden zu je 3 Minuten. TV-Produktion mit Totalen von oben, Halbnahen und Schnitten, Score-Bug unten links ('Round x of 10' und Restzeit ab 3:00, dazu Hosenfarben); die Pausen sind im Upload fast vollständig herausgeschnitten. Estrada schwarz-goldene Hose, Esparza schwarz-rote Hose. R1 ca. 0:20, R2 ca. 3:38, R3 ca. 6:39, R4 ca. 9:44 (Ende R4 ca. 12:44, Schnitt kurz vor Beginn R5)."
+  },
+  {
+    "bout_video_id": "bb155d85-4158-45c7-8628-a581a2426512",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/bb155d85-4158-45c7-8628-a581a2426512/source.mp4",
+    "media_sha256": "66f1a621f1d475b4b35fdcec59d6c173f67314a1b4c5fcd14d006b0c8e33db55",
+    "url": "https://www.youtube.com/watch?v=MePt_Pd8IXo",
+    "title": "FULL FIGHT: Jai Opetaia vs. Brandon Glanton | Zuffa Cruiserweight World Title Match: Zuffa Boxing 04",
+    "channel": "Zuffa Boxing",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "duration_s": 958.02,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Jai Opetaia",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Brandon Glanton",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 12,
+      "round_length_s": 180,
+      "result": null,
+      "location": "Las Vegas, USA"
+    },
+    "cut": {
+      "from_s": 416,
+      "to_s": 1374
+    },
+    "notes": "Zuffa Boxing 04 (Paramount+), Hauptkampf um den Zuffa-WM-Titel im Cruisergewicht der Männer über 12 Runden, Australien gegen USA. TV-Produktion mit vielen Kameras (Totale, Halbnahe, Eckenbilder), Score-Bug unten mit Runde und Restzeit ab 3:00 sowie gelegentlichen Statistik-Einblendungen; Pausen vollständig (ca. 60 s). Opetaia (Linksausleger) weiße Hose, Glanton schwarze Hose mit 'Z'. R1 ca. 0:20, R2 ca. 4:26, R3 ca. 8:32, R4 ca. 12:38 (Ende R4 ca. 15:38)."
+  },
+  {
+    "bout_video_id": "b51a3651-07dc-4598-bcf1-edbf9c493b9d",
+    "kind": "tv",
+    "path": "/Users/arminajdarpasic/BoxingGPT-data/videos/b51a3651-07dc-4598-bcf1-edbf9c493b9d/source.mp4",
+    "media_sha256": "1d90e2a43a5e7b1a38703cae863e3ce3c081895a32286e40248465d38439198f",
+    "url": "https://www.youtube.com/watch?v=XeGvFyry-sA",
+    "title": "Fabio Wardley vs Daniel Dubois FULL FIGHT | A Brutal Heavyweight War",
+    "channel": "Frank Warren's Queensberry Promotions",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration_s": 940.01,
+    "has_audio": true,
+    "fighters": [
+      {
+        "name": "Fabio Wardley",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      },
+      {
+        "name": "Daniel Dubois",
+        "source": "unmatched",
+        "boxer_id": null,
+        "stance": null
+      }
+    ],
+    "bout": {
+      "date": null,
+      "scheduled_rounds": 12,
+      "round_length_s": 180,
+      "result": null,
+      "location": null
+    },
+    "cut": {
+      "from_s": 0,
+      "to_s": 940
+    },
+    "notes": "Queensberry-Kampf (DAZN-Produktion) um die WBO-WM im Schwergewicht der Männer über 12 Runden, Wardley gegen Dubois (Kampf 1). Mehrkamera-TV-Bild mit Totalen, Halbnahen und Eckenbildern, Score-Bug unten links ('ROUND x OF 12' und Restzeit ab 3:00), Pausen vollständig mit Ecken und Zeitlupen; in R1 läuft das Video ca. 12 s länger als die Uhr (Unterbrechung oder Wiederholung). Wardley weiß-blaue Hose mit Tattoos, Dubois schwarze Hose ('DYNAMITE DUBOIS'). Das Video beginnt direkt mit dem ersten Gong: R1 ca. 0:01, R2 ca. 4:15, R3 ca. 8:14, R4 ca. 12:15 (Ende R4 ca. 15:15)."
+  }
+]
