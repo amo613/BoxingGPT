@@ -6,13 +6,13 @@ Stand: Phase 1, die Bilderkennung. Web, Konten und Prognose folgen danach.
 
 ## Aufbau
 
-Das Projekt besteht aus drei Teilen, jeder in einem eigenen Zweig dieses Repositorys:
-
-| Zweig | Inhalt |
+| Ordner | Inhalt |
 |---|---|
-| [`main`](https://github.com/amo613/BoxingGPT/tree/main) | Planung: Konzept, Scope, Specs und Gestaltung unter [`docs/`](docs/) |
-| [`backend`](https://github.com/amo613/BoxingGPT/tree/backend) | Analysekette in Rust: Video rein, Ereignisse und Kontrollvideo raus |
-| [`ml`](https://github.com/amo613/BoxingGPT/tree/ml) | Training der Modelle in Python, Ausgabe als ONNX für das Backend |
+| [`docs/`](docs/) | Planung: Konzept, Scope, Specs und Gestaltung |
+| [`backend/`](backend/) | Analysekette in Rust: Video rein, Ereignisse und Kontrollvideo raus |
+| [`ml/`](ml/) | Training der Modelle in Python, Ausgabe als ONNX für das Backend |
+
+`backend/` und `ml/` werden als eigene Repositorys entwickelt (Zweige [`backend`](https://github.com/amo613/BoxingGPT/tree/backend) und [`ml`](https://github.com/amo613/BoxingGPT/tree/ml)); `main` enthält ihren aktuellen Stand.
 
 ## Einstieg
 

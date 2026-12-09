@@ -1,7 +1,8 @@
 # Geheimnisse
 .env*
 
-# Eigene Git Repositories im Planungsordner (Spec 0001)
+# Eigene Git Repositories im Planungsordner (Spec 0001). Ihr Stand liegt zusätzlich als Ordner auf main:
+# git fetch ./ml <zweig> && git rm -r -q --cached ml && git read-tree --prefix=ml/ FETCH_HEAD (ebenso backend)
 backend/
 web/
 ml/
